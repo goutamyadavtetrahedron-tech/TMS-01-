@@ -250,7 +250,7 @@ export default function Menu() {
                   }}
                 >
                   <Link
-                    href="/?page_id=25434"
+                    href="/iso-certification-consultants"
                     style={{ color: "var(--elitecons-black)" }}
                   >
                     ISO 31000:2018 Enterprise Risk Management System
@@ -265,7 +265,7 @@ export default function Menu() {
                   }}
                 >
                   <Link
-                    href="/?page_id=23985"
+                    href="/iso-certification-consultants"
                     style={{ color: "var(--elitecons-black)" }}
                   >
                     ISO 14001:2015 (Environmental Management System)
@@ -732,7 +732,7 @@ export default function Menu() {
                   }}
                 >
                   <Link
-                    href="/?page_id=12632"
+                    href="/corporate-training-companies/technical-trainings"
                     style={{ color: "var(--elitecons-black)" }}
                   >
                     Quality Control System
@@ -967,7 +967,7 @@ export default function Menu() {
                   }}
                 >
                   <Link
-                    href="/?page_id=12379"
+                    href="/corporate-training-companies/behavioural-training"
                     style={{ color: "var(--elitecons-black)" }}
                   >
                     Presentation Skills Training Courses
@@ -1023,7 +1023,7 @@ export default function Menu() {
                   }}
                 >
                   <Link
-                    href="/?page_id=13155"
+                    href="/corporate-training-companies/behavioural-training"
                     style={{ color: "var(--elitecons-black)" }}
                   >
                     Non Verbal Communication Online Training

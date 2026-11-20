@@ -106,7 +106,25 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  return {};
+  const formattedTitle = slug
+    .replace(/-/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+  const fallbackCanonical = `https://www.tetrahedron.in/${slug}`;
+
+  return {
+    title: `${formattedTitle} | Tetrahedron`,
+    description: "Manufacturing Consulting Firm In India",
+    alternates: {
+      canonical: fallbackCanonical,
+    },
+    openGraph: {
+      title: `${formattedTitle} | Tetrahedron`,
+      description: "Manufacturing Consulting Firm In India",
+      url: fallbackCanonical,
+      siteName: "Tetrahedron",
+      type: "website",
+    },
+  };
 }
 
 export default function SlugLayout({ children }) {

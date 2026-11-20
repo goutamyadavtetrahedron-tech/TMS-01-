@@ -23,6 +23,7 @@ const outfit = Outfit({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://www.tetrahedron.in"),
   title: "Tetrahedron",
   description: "Manufacturing Consulting Firm In India",
 };
