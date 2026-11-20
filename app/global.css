@@ -1,16 +1,46 @@
 @import "tailwindcss";
 
-/* Prevent inline SVGs from expanding before Tailwind/CSS fully mounts (FOUC defense) */
+/* ==============================================================
+   ANTI-FOUC (Flash of Unstyled Content) DEFENSE GUARDS
+   ============================================================== */
+/* 1. Prevent inline SVGs from expanding before stylesheets mount */
 svg {
   max-width: 100%;
+  box-sizing: border-box;
 }
+
 .top-link svg,
 nav svg,
 header svg,
-.main-header svg {
+.main-header svg,
+.tetra-navbar svg {
   max-width: 24px !important;
   max-height: 24px !important;
   width: auto;
+}
+
+/* 2. Prevent FontAwesome icons from showing as raw giant characters */
+.fa, .fas, .fab, .far, .fal, .fad, [class^="icon-"], [class*=" icon-"] {
+  display: inline-block;
+  line-height: 1;
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 3. Prevent WOW.js hidden flash: elements remain visible before JS scroll animation triggers */
+.wow {
+  visibility: visible !important;
+}
+
+/* 4. Page Wrapper baseline structure */
+.page-wrapper {
+  position: relative;
+  margin: 0 auto;
+  width: 100%;
+  min-width: 300px;
+  overflow: hidden;
 }
 
 

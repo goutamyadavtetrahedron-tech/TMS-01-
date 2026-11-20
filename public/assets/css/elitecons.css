@@ -17,11 +17,14 @@
 /*--------------------------------------------------------------
 # Common
 --------------------------------------------------------------*/
+/* Note: Vendor stylesheets (bootstrap, fontawesome, elitecons-icons, animate) are loaded directly in <head> via app/layout.js for zero-FOUC parallel streaming */
+/*
 @import url('../vendors/elitecons-icons/style.css');
 @import url('../vendors/bootstrap/css/bootstrap.min.css');
 @import url('../vendors/animate/animate.min.css');
 @import url('../vendors/animate/custom-animate.css');
 @import url('../vendors/fontawesome/css/all.min.css');
+*/
 
 .industries-we-serve {
   padding: 40px 0;
