@@ -61,8 +61,6 @@ export async function GET(request) {
     "privacy-policy",
     "testimonials",
     "our-team",
-    "services",
-    "projects",
     "faq",
     "contact-us",
     "manufacturing-operational-excellence-consulting",

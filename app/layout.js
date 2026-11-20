@@ -22,6 +22,12 @@ const outfit = Outfit({
   display: "swap",
 });
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#001b3d",
+};
+
 export const metadata = {
   metadataBase: new URL("https://www.tetrahedron.in"),
   title: {
@@ -49,31 +55,88 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Tetrahedron Manufacturing Solutions",
-    "url": "https://www.tetrahedron.in",
-    "logo": "https://www.tetrahedron.in/assets/images/Tetrahedron%20Logo.png",
-    "description": "Leading manufacturing consulting firm in India delivering operational excellence, lean consulting, DOJO training, and smart factory automation.",
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+91-7503949144",
-      "contactType": "Customer Support",
-      "areaServed": "IN"
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": ["Organization", "ProfessionalService"],
+      "name": "Tetrahedron Manufacturing Solutions",
+      "alternateName": "Tetrahedron",
+      "url": "https://www.tetrahedron.in",
+      "logo": "https://www.tetrahedron.in/assets/images/Tetrahedron%20Logo.png",
+      "image": "https://www.tetrahedron.in/assets/images/home_client.jpeg",
+      "description": "Leading manufacturing consulting firm in India delivering operational excellence, lean consulting, DOJO training, and smart factory automation.",
+      "telephone": "+91-8984189814",
+      "email": "marketing@tetrahedron.in",
+      "priceRange": "$$$",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "09:00",
+          "closes": "18:00"
+        }
+      ],
+      "address": [
+        {
+          "@type": "PostalAddress",
+          "streetAddress": "204, Block A, Ecotech III",
+          "addressLocality": "Greater Noida",
+          "addressRegion": "Uttar Pradesh",
+          "postalCode": "201306",
+          "addressCountry": "IN"
+        },
+        {
+          "@type": "PostalAddress",
+          "streetAddress": "Unit 630, DLF Cybercity, Infocity Park, Patia",
+          "addressLocality": "Bhubaneswar",
+          "addressRegion": "Odisha",
+          "postalCode": "751024",
+          "addressCountry": "IN"
+        }
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+91-8984189814",
+          "contactType": "Sales and Consulting",
+          "areaServed": "IN",
+          "availableLanguage": ["English", "Hindi"]
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+91-7503949144",
+          "contactType": "Customer Support",
+          "areaServed": "IN",
+          "availableLanguage": ["English", "Hindi"]
+        }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/company/tetrahedronmanufacturingservicesprivatelimited/",
+        "https://x.com/tetrahedrontms"
+      ]
     },
-    "sameAs": [
-      "https://www.linkedin.com/company/tetrahedronmanufacturingservicesprivatelimited/",
-      "https://x.com/tetrahedrontms"
-    ]
-  };
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Tetrahedron Manufacturing Solutions",
+      "url": "https://www.tetrahedron.in",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://www.tetrahedron.in/blog?search={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ];
 
   return (
     <html lang="en" className={`${poppins.variable} ${outfit.variable}`}>
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         <Script id="gtm-script" strategy="afterInteractive">
           {`

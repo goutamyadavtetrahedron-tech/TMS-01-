@@ -54,12 +54,22 @@ const nextConfig = {
       },
       {
         source: '/service-details',
-        destination: '/services',
+        destination: '/manufacturing-operational-excellence-consulting',
+        permanent: true,
+      },
+      {
+        source: '/services',
+        destination: '/manufacturing-operational-excellence-consulting',
         permanent: true,
       },
       {
         source: '/project-details',
-        destination: '/projects',
+        destination: '/case-studies',
+        permanent: true,
+      },
+      {
+        source: '/projects',
+        destination: '/case-studies',
         permanent: true,
       },
       {
@@ -75,6 +85,11 @@ const nextConfig = {
       {
         source: '/gallery',
         destination: '/case-studies',
+        permanent: true,
+      },
+      {
+        source: '/blog/:slug',
+        destination: '/:slug',
         permanent: true,
       },
       // WordPress Legacy Query Redirects

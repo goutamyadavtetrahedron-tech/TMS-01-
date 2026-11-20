@@ -526,7 +526,7 @@ export default function About() {
                       </li>
                     </ul>
                     <div className="success-one__btn-box" style={{marginTop: '12px'}}>
-                      <Link href="/services" className="success-one__btn thm-btn"
+                      <Link href="/manufacturing-operational-excellence-consulting" className="success-one__btn thm-btn"
                         ref={node => { if (node) node.style.setProperty("font-size", "14px", "important"); }}
                       >
                         Read more<span className="icon-dabble-arrow-right"></span>

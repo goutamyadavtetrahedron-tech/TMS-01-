@@ -59,7 +59,7 @@ export default function Home() {
   }
   return (
     <>
-      <Layout headerStyle={6} footerStyle={6} breadcrumbTitle="Contact">
+      <Layout headerStyle={6} footerStyle={6} breadcrumbTitle="Contact Us">
         {/*Contact Page Start*/}
         <section className="contact-page">
           <div className="container">

@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* Prevent inline SVGs from expanding before Tailwind/CSS fully mounts (FOUC defense) */
+svg {
+  max-width: 100%;
+}
+.top-link svg,
+nav svg,
+header svg,
+.main-header svg {
+  max-width: 24px !important;
+  max-height: 24px !important;
+  width: auto;
+}
+
 
 :root {
     --font-poppins: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;

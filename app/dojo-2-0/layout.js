@@ -86,8 +86,8 @@ export default function Dojo2Layout({ children }) {
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Services",
-            "item": "https://www.tetrahedron.in/services",
+            "name": "Skill Training & DOJO",
+            "item": "https://www.tetrahedron.in/corporate-training-companies",
           },
           {
             "@type": "ListItem",
