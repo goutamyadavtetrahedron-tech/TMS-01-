@@ -39,7 +39,7 @@ export default function VideoPopup({ style, text }) {
             {style === 4 &&
                 <div className="video-btn">
                     <a onClick={() => setOpen(true)} className="lightbox-image">
-                        <img src="/assets/images-4/icons/video-btn-1.png" alt="" /></a>
+                        <img src="/assets/images-4/icons/video-btn-1.png" alt="Play Video" /></a>
                 </div>
             }
             {style === 5 &&

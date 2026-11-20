@@ -494,9 +494,9 @@ export default function CaseStudies() {
         <Layout headerStyle={6} footerStyle={6}>
             {/* Full-width section for "200+ SUCCESSFUL CASE STUDIES" */}
             <div style={{ backgroundColor: "#1A3B73", color: "#ffffff", textAlign: "center", padding: "60px 20px", width: "100vw", marginLeft: "calc(-50vw + 50%)", borderRadius: "10px" }}>
-                <h2 style={{ fontSize: "40px", marginBottom: "20px", fontWeight: "bold", color: "#FFFFFF" }}>
+                <h1 style={{ fontSize: "40px", marginBottom: "20px", fontWeight: "bold", color: "#FFFFFF" }}>
                     200+ SUCCESSFUL CASE STUDIES
-                </h2>
+                </h1>
                 <p style={{ fontSize: "22px", maxWidth: "800px", margin: "0 auto", fontWeight: "bold" }}>
                     Discover how Tetrahedron Manufacturing Services has helped businesses optimize their operations, build trust, and drive sustainable outcomes.
                 </p>

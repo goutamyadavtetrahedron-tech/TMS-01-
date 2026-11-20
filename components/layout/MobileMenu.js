@@ -125,8 +125,8 @@ const MobileMenu = ({ handleMobileMenu }) => {
                                     <ul style={{ display: isActive.key == 2 && isActive.subMenuKey == "sub3" ? "block" : "none" }}>
                                         <li><Link href="/iso-9001-qms/" onClick={handleLinkClick}>ISO 9001:2015 (Quality Management System)</Link></li>
                                         <li><Link href="/iso-45001-consultancy/" onClick={handleLinkClick}>ISO for Safety Management | ISO 45001 Consultancy | ISO 45001 Safety Management System</Link></li>
-                                        <li><Link href="/?page_id=25434" onClick={handleLinkClick}>ISO 31000:2018 Enterprise Risk Management System Implementation ERM</Link></li>
-                                        <li><Link href="/?page_id=23985" onClick={handleLinkClick}>ISO 14001:2015 (Environmental Management System)</Link></li>
+                                        <li><Link href="/iso-certification-consultants" onClick={handleLinkClick}>ISO 31000:2018 Enterprise Risk Management System Implementation ERM</Link></li>
+                                        <li><Link href="/iso-certification-consultants" onClick={handleLinkClick}>ISO 14001:2015 (Environmental Management System)</Link></li>
                                         <li><Link href="/iso-50001-enms/" onClick={handleLinkClick}>ISO 50001 EnMS (Energy Management System)</Link></li>
                                     </ul>
                                 </li> */}
@@ -190,7 +190,7 @@ const MobileMenu = ({ handleMobileMenu }) => {
                                         <li><Link href="/corporate-training-companies/process-improvement-training-courses/value-engineering-value-analysis/" onClick={handleLinkClick}>Value Engineering & Value Analysis Training</Link></li>
                                         <li><Link href="/corporate-training-companies/process-improvement-training-courses/performance-management-and-improvement-plan/" onClick={handleLinkClick}>Performance Management and Improvement Plan</Link></li>
                                         <li><Link href="/corporate-training-companies/process-improvement-training-courses/total-quality-management-tqm/" onClick={handleLinkClick}>Total Quality Management (TQM) Training Course in India</Link></li>
-                                        <li><Link href="/?page_id=12632" onClick={handleLinkClick}>Quality Control System</Link></li>
+                                        <li><Link href="/corporate-training-companies/technical-trainings" onClick={handleLinkClick}>Quality Control System</Link></li>
                                         <li><Link href="/corporate-training-companies/process-improvement-training-courses/cost-reduction-by-lean-manufacturing/" onClick={handleLinkClick}>Cost Reduction by Lean Manufacturing</Link></li>
                                         <li><Link href="/corporate-training-companies/process-improvement-training-courses/why-why-analysis-fish-born-5-why-training/" onClick={handleLinkClick}>Why Why Analysis | Fish-born | 5 why training</Link></li>
                                         <li><Link href="/corporate-training-companies/process-improvement-training-courses/kaizen-training-program/" onClick={handleLinkClick}>Kaizen Training Program| Kaizen Certification</Link></li>
@@ -226,11 +226,11 @@ const MobileMenu = ({ handleMobileMenu }) => {
                                         <span className="fa fa-angle-right" />
                                     </button>
                                     <ul style={{ display: isActive.key == 3 && isActive.subMenuKey == "sub4" ? "block" : "none" }}>
-                                        <li><Link href="/?page_id=12379" onClick={handleLinkClick}>Presentation Skills Training Courses</Link></li>
+                                        <li><Link href="/corporate-training-companies/behavioural-training" onClick={handleLinkClick}>Presentation Skills Training Courses</Link></li>
                                         <li><Link href="/corporate-training-companies/behavioural-training/art-of-delegation-training/" onClick={handleLinkClick}>The Art of Delegation Training</Link></li>
                                         <li><Link href="/corporate-training-companies/behavioural-training/planning-and-prioritization-skill/" onClick={handleLinkClick}>Planning & Prioritization Skills Training</Link></li>
                                         <li><Link href="/corporate-training-companies/behavioural-training/team-time-and-task-management/" onClick={handleLinkClick}>Team, Time and Task Management Training & Seminars</Link></li>
-                                        <li><Link href="/?page_id=13155" onClick={handleLinkClick}>Non Verbal Communication Online Training</Link></li>
+                                        <li><Link href="/corporate-training-companies/behavioural-training" onClick={handleLinkClick}>Non Verbal Communication Online Training</Link></li>
                                         <li><Link href="/corporate-training-companies/behavioural-training/team-development-motivation/" onClick={handleLinkClick}>Team Development & Motivation Training Programmes</Link></li>
                                     </ul>
                                 </li>

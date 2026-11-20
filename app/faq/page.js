@@ -38,7 +38,7 @@ export default function Home() {
 
     return (
         <>
-            <Layout headerStyle={6} footerStyle={6} breadcrumbTitle="Faq">
+            <Layout headerStyle={6} footerStyle={6} breadcrumbTitle="Frequently Asked Questions (FAQ)">
                 {/*Faq Page Start*/}
                 <section className="faq-page">
                     <div className="container">
@@ -49,57 +49,31 @@ export default function Home() {
                                         <div className="accrodion-grp faq-one-accrodion" data-grp-name="faq-one-accrodion-1">
                                             <div className={isActive.key == 1 ? "accrodion active" : "accrodion"} onClick={() => handleToggle(1)}>
                                                 <div className="accrodion-title">
-                                                    <h4>What is construction?</h4>
+                                                    <h4>What consulting services does Tetrahedron provide?</h4>
                                                 </div>
                                                 <div className="accrodion-content">
                                                     <div className="inner">
-                                                        <p>Et purus duis sollicitudin dignissim ha. Egest nulla quis venenatis
-                                                            cras
-                                                            sed
-                                                            eu massa eu faucibus. Urna fusce aenea tortor pretium Et purus duis
-                                                            sollicitudin dignissim habitant</p>
+                                                        <p>Tetrahedron provides end-to-end manufacturing consulting services including Total Productive Maintenance (TPM), Lean Manufacturing, Six Sigma, Plant Layout Optimization, World Class Manufacturing (WCM), and Industry 4.0 automation.</p>
                                                     </div>{/* /.inner */}
                                                 </div>
                                             </div>
                                             <div className={isActive.key == 2 ? "accrodion active" : "accrodion"} onClick={() => handleToggle(2)}>
                                                 <div className="accrodion-title">
-                                                    <h4>How long does project typically take?</h4>
+                                                    <h4>What is DOJO 2.0 and how does it help manufacturers?</h4>
                                                 </div>
                                                 <div className="accrodion-content">
                                                     <div className="inner">
-                                                        <p>Et purus duis sollicitudin dignissim ha. Egest nulla quis venenatis
-                                                            cras
-                                                            sed
-                                                            eu massa eu faucibus. Urna fusce aenea tortor pretium Et purus duis
-                                                            sollicitudin dignissim habitant</p>
+                                                        <p>DOJO 2.0 is an experiential training academy featuring AR/VR industrial simulations, 5-sense sensory training rigs, and digital skill matrices that cut shop-floor operator onboarding time by up to 80% while establishing zero-defect habits.</p>
                                                     </div>{/* /.inner */}
                                                 </div>
                                             </div>
                                             <div className={isActive.key == 3 ? "accrodion active" : "accrodion"} onClick={() => handleToggle(3)}>
                                                 <div className="accrodion-title">
-                                                    <h4>What different of construction projects?</h4>
+                                                    <h4>What automated material handling solutions do you offer?</h4>
                                                 </div>
                                                 <div className="accrodion-content">
                                                     <div className="inner">
-                                                        <p>Et purus duis sollicitudin dignissim ha. Egest nulla quis venenatis
-                                                            cras
-                                                            sed
-                                                            eu massa eu faucibus. Urna fusce aenea tortor pretium Et purus duis
-                                                            sollicitudin dignissim habitant</p>
-                                                    </div>{/* /.inner */}
-                                                </div>
-                                            </div>
-                                            <div className={isActive.key == 4 ? "accrodion active" : "accrodion"} onClick={() => handleToggle(4)}>
-                                                <div className="accrodion-title">
-                                                    <h4>What is the role of a construction manager?</h4>
-                                                </div>
-                                                <div className="accrodion-content">
-                                                    <div className="inner">
-                                                        <p>Et purus duis sollicitudin dignissim ha. Egest nulla quis venenatis
-                                                            cras
-                                                            sed
-                                                            eu massa eu faucibus. Urna fusce aenea tortor pretium Et purus duis
-                                                            sollicitudin dignissim habitant</p>
+                                                        <p>Tetrahedron manufactures heavy-duty Automated Guided Vehicles (AGVs), Autonomous Mobile Robots (AMRs), and Rail Guided Vehicles (RGVs) capable of payloads up to 50 tons for turnkey smart factory logistics.</p>
                                                     </div>{/* /.inner */}
                                                 </div>
                                             </div>
@@ -111,59 +85,33 @@ export default function Home() {
                                 <div className="faq-page__right">
                                     <div className="faq-one__right">
                                         <div className="accrodion-grp faq-one-accrodion" data-grp-name="faq-one-accrodion-2">
-                                            <div className={isActive.key == 5 ? "accrodion active" : "accrodion"} onClick={() => handleToggle(5)}>
+                                            <div className={isActive.key == 4 ? "accrodion active" : "accrodion"} onClick={() => handleToggle(4)}>
                                                 <div className="accrodion-title">
-                                                    <h4>What is construction?</h4>
+                                                    <h4>Which industry sectors does Tetrahedron work with?</h4>
                                                 </div>
                                                 <div className="accrodion-content">
                                                     <div className="inner">
-                                                        <p>Et purus duis sollicitudin dignissim ha. Egest nulla quis venenatis
-                                                            cras
-                                                            sed
-                                                            eu massa eu faucibus. Urna fusce aenea tortor pretium Et purus duis
-                                                            sollicitudin dignissim habitant</p>
+                                                        <p>We actively partner with enterprise manufacturers across Automotive, Heavy Engineering, Steel &amp; Metallurgy, Pharmaceuticals, FMCG, Electronics, and Defense sectors across India.</p>
+                                                    </div>{/* /.inner */}
+                                                </div>
+                                            </div>
+                                            <div className={isActive.key == 5 ? "accrodion active" : "accrodion"} onClick={() => handleToggle(5)}>
+                                                <div className="accrodion-title">
+                                                    <h4>What measurable ROI can manufacturing plants expect?</h4>
+                                                </div>
+                                                <div className="accrodion-content">
+                                                    <div className="inner">
+                                                        <p>Through structured lean diagnostics, waste elimination, energy cost reduction, and zero-defect orientation, our client plants consistently realize 10% to 20% operational cost reductions and significant productivity gains.</p>
                                                     </div>{/* /.inner */}
                                                 </div>
                                             </div>
                                             <div className={isActive.key == 6 ? "accrodion active" : "accrodion"} onClick={() => handleToggle(6)}>
                                                 <div className="accrodion-title">
-                                                    <h4>How long does project typically take?</h4>
+                                                    <h4>How do we begin a consulting engagement with Tetrahedron?</h4>
                                                 </div>
                                                 <div className="accrodion-content">
                                                     <div className="inner">
-                                                        <p>Et purus duis sollicitudin dignissim ha. Egest nulla quis venenatis
-                                                            cras
-                                                            sed
-                                                            eu massa eu faucibus. Urna fusce aenea tortor pretium Et purus duis
-                                                            sollicitudin dignissim habitant</p>
-                                                    </div>{/* /.inner */}
-                                                </div>
-                                            </div>
-                                            <div className={isActive.key == 7 ? "accrodion active" : "accrodion"} onClick={() => handleToggle(7)}>
-                                                <div className="accrodion-title">
-                                                    <h4>What different of construction projects?</h4>
-                                                </div>
-                                                <div className="accrodion-content">
-                                                    <div className="inner">
-                                                        <p>Et purus duis sollicitudin dignissim ha. Egest nulla quis venenatis
-                                                            cras
-                                                            sed
-                                                            eu massa eu faucibus. Urna fusce aenea tortor pretium Et purus duis
-                                                            sollicitudin dignissim habitant</p>
-                                                    </div>{/* /.inner */}
-                                                </div>
-                                            </div>
-                                            <div className={isActive.key == 8 ? "accrodion active" : "accrodion"} onClick={() => handleToggle(8)}>
-                                                <div className="accrodion-title">
-                                                    <h4>What is the role of a construction manager?</h4>
-                                                </div>
-                                                <div className="accrodion-content">
-                                                    <div className="inner">
-                                                        <p>Et purus duis sollicitudin dignissim ha. Egest nulla quis venenatis
-                                                            cras
-                                                            sed
-                                                            eu massa eu faucibus. Urna fusce aenea tortor pretium Et purus duis
-                                                            sollicitudin dignissim habitant</p>
+                                                        <p>You can begin with an initial diagnostic plant audit by our expert consultants, followed by a customized roadmap and hands-on shop-floor execution. Contact us directly via our website form or call +91-7503949144.</p>
                                                     </div>{/* /.inner */}
                                                 </div>
                                             </div>
@@ -218,7 +166,7 @@ export default function Home() {
                                     color: "white"
                                 }}
                             >
-                                Crafting Digital Experiences That Inspire
+                                Driving Operational &amp; Manufacturing Excellence
                             </h3>
                             <div className="cta-one__from-box">
                                 <form className="cta-one__form">
@@ -244,7 +192,7 @@ export default function Home() {
                                 display: "flex",
                                 flexDirection: "column",
                                 alignItems: "flex-end",
-                                justifyContent: "center",
+                                justifyCenter: "center",
                                 height: "80%",
                                 gap: "16px",
                                 paddingRight: "24px",
@@ -252,7 +200,7 @@ export default function Home() {
                         >
                             <img
                                 src="assets/images/services/business2.jpg"
-                                alt="Inspiring Digital Experience"
+                                alt="Tetrahedron Manufacturing Solutions &amp; Capability Building"
                                 style={{
                                     marginBottom: "8px",
                                     zIndex: 2,

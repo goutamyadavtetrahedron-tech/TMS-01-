@@ -95,12 +95,12 @@ export default function CareerPage() {
           }
         }}
       >
-        <h4
+        <h1
           className="section-title__title"
-          style={{ fontSize: "30px", margin: "0 auto" }}
+          style={{ fontSize: "30px", margin: "0 auto", fontWeight: 700 }}
         >
           Welcome to Careers at Tetrahedron
-        </h4>
+        </h1>
       </div>
 
       {/* Career Images Grid */}

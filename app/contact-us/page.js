@@ -69,7 +69,7 @@ export default function Home() {
                   <div className="contact-page__img">
                     <img
                       src="assets/images/resources/contact-page-img-2.jpg"
-                      alt=""
+                      alt="Contact Tetrahedron Manufacturing Solutions"
                     />
                   </div>
                 </div>

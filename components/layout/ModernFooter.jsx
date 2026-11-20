@@ -132,7 +132,7 @@ export default function ModernFooter() {
               <ul className="space-y-3">
                 <li>
                   <Link
-                    href="/manufacturing-operational-excellence-consulting/"
+                    href="/manufacturing-operational-excellence-consulting"
                     className="group inline-flex items-center gap-2 text-[14.5px] sm:text-[15px] text-slate-300 hover:text-white transition-colors"
                   >
                     <ChevronRight className="w-4 h-4 text-[#ff5722] shrink-0 group-hover:translate-x-0.5 transition-transform" />
@@ -141,7 +141,7 @@ export default function ModernFooter() {
                 </li>
                 <li>
                   <Link
-                    href="/corporate-training-companies/"
+                    href="/corporate-training-companies"
                     className="group inline-flex items-center gap-2 text-[14.5px] sm:text-[15px] text-slate-300 hover:text-white transition-colors"
                   >
                     <ChevronRight className="w-4 h-4 text-[#ff5722] shrink-0 group-hover:translate-x-0.5 transition-transform" />
@@ -150,7 +150,7 @@ export default function ModernFooter() {
                 </li>
                 <li>
                   <Link
-                    href="/automated-guided-vehicle-manufacturers/"
+                    href="/automated-guided-vehicle-manufacturers"
                     className="group inline-flex items-center gap-2 text-[14.5px] sm:text-[15px] text-slate-300 hover:text-white transition-colors"
                   >
                     <ChevronRight className="w-4 h-4 text-[#ff5722] shrink-0 group-hover:translate-x-0.5 transition-transform" />
@@ -184,7 +184,7 @@ export default function ModernFooter() {
                 </li>
                 <li>
                   <Link
-                    href="/about-us/"
+                    href="/about-us"
                     className="group inline-flex items-center gap-2 text-[14.5px] sm:text-[15px] text-slate-300 hover:text-white transition-colors"
                   >
                     <ChevronRight className="w-4 h-4 text-[#ff5722] shrink-0 group-hover:translate-x-0.5 transition-transform" />
@@ -193,7 +193,7 @@ export default function ModernFooter() {
                 </li>
                 <li>
                   <Link
-                    href="/contact-us/"
+                    href="/contact-us"
                     className="group inline-flex items-center gap-2 text-[14.5px] sm:text-[15px] text-slate-300 hover:text-white transition-colors"
                   >
                     <ChevronRight className="w-4 h-4 text-[#ff5722] shrink-0 group-hover:translate-x-0.5 transition-transform" />
@@ -202,16 +202,16 @@ export default function ModernFooter() {
                 </li>
                 <li>
                   <Link
-                    href="/gallery/"
+                    href="/case-studies"
                     className="group inline-flex items-center gap-2 text-[14.5px] sm:text-[15px] text-slate-300 hover:text-white transition-colors"
                   >
                     <ChevronRight className="w-4 h-4 text-[#ff5722] shrink-0 group-hover:translate-x-0.5 transition-transform" />
-                    <span>Gallery</span>
+                    <span>Case Studies</span>
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="/blog/"
+                    href="/blog"
                     className="group inline-flex items-center gap-2 text-[14.5px] sm:text-[15px] text-slate-300 hover:text-white transition-colors"
                   >
                     <ChevronRight className="w-4 h-4 text-[#ff5722] shrink-0 group-hover:translate-x-0.5 transition-transform" />
@@ -274,15 +274,15 @@ export default function ModernFooter() {
               Copyright © {new Date().getFullYear()} Tetrahedron Manufacturing Services Pvt. Ltd. All Rights Reserved.
             </span>
             <div className="flex items-center gap-5">
-              <Link href="/terms-of-service/" className="hover:text-white transition-colors">
+              <Link href="/terms-of-service" className="hover:text-white transition-colors">
                 Terms &amp; Condition
               </Link>
               <span className="text-slate-600">•</span>
-              <Link href="/privacy-policy/" className="hover:text-white transition-colors">
+              <Link href="/privacy-policy" className="hover:text-white transition-colors">
                 Privacy Policy
               </Link>
               <span className="text-slate-600">•</span>
-              <Link href="/contact-us/" className="hover:text-white transition-colors">
+              <Link href="/contact-us" className="hover:text-white transition-colors">
                 Contact Us
               </Link>
             </div>

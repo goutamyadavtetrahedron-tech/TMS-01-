@@ -33,7 +33,7 @@ export default function Home() {
                                     </div>
                                     <div className="testimonial-two__client-info">
                                         <div className="testimonial-two__client-img">
-                                            <img src="assets/images/testimonial/testimonial-two-client-1-1.jpg" alt=""/>
+                                            <img src="assets/images/testimonial/testimonial-two-client-1-1.jpg" alt="James Anderson - Client Testimonial"/>
                                         </div>
                                         <div className="testimonial-two__client-content">
                                             <h4 className="testimonial-two__client-name">James Anderson</h4>
@@ -54,7 +54,7 @@ export default function Home() {
                                     </div>
                                     <div className="testimonial-two__client-info">
                                         <div className="testimonial-two__client-img">
-                                            <img src="assets/images/testimonial/testimonial-two-client-1-2.jpg" alt=""/>
+                                            <img src="assets/images/testimonial/testimonial-two-client-1-2.jpg" alt="James Vince - Client Testimonial"/>
                                         </div>
                                         <div className="testimonial-two__client-content">
                                             <h4 className="testimonial-two__client-name">James Vince</h4>
@@ -75,7 +75,7 @@ export default function Home() {
                                     </div>
                                     <div className="testimonial-two__client-info">
                                         <div className="testimonial-two__client-img">
-                                            <img src="assets/images/testimonial/testimonial-two-client-1-3.jpg" alt=""/>
+                                            <img src="assets/images/testimonial/testimonial-two-client-1-3.jpg" alt="Alisa Brown - Client Testimonial"/>
                                         </div>
                                         <div className="testimonial-two__client-content">
                                             <h4 className="testimonial-two__client-name">Alisa Brown</h4>
@@ -96,7 +96,7 @@ export default function Home() {
                                     </div>
                                     <div className="testimonial-two__client-info">
                                         <div className="testimonial-two__client-img">
-                                            <img src="assets/images/testimonial/testimonial-two-client-1-4.jpg" alt=""/>
+                                            <img src="assets/images/testimonial/testimonial-two-client-1-4.jpg" alt="Mike Hardson - Client Testimonial"/>
                                         </div>
                                         <div className="testimonial-two__client-content">
                                             <h4 className="testimonial-two__client-name">Mike Hardson</h4>
@@ -117,7 +117,7 @@ export default function Home() {
                                     </div>
                                     <div className="testimonial-two__client-info">
                                         <div className="testimonial-two__client-img">
-                                            <img src="assets/images/testimonial/testimonial-two-client-1-5.jpg" alt=""/>
+                                            <img src="assets/images/testimonial/testimonial-two-client-1-5.jpg" alt="Mike Hussie - Client Testimonial"/>
                                         </div>
                                         <div className="testimonial-two__client-content">
                                             <h4 className="testimonial-two__client-name">Mike Hussie</h4>
@@ -138,7 +138,7 @@ export default function Home() {
                                     </div>
                                     <div className="testimonial-two__client-info">
                                         <div className="testimonial-two__client-img">
-                                            <img src="assets/images/testimonial/testimonial-two-client-1-6.jpg" alt=""/>
+                                            <img src="assets/images/testimonial/testimonial-two-client-1-6.jpg" alt="Marco Jaonson - Client Testimonial"/>
                                         </div>
                                         <div className="testimonial-two__client-content">
                                             <h4 className="testimonial-two__client-name">Marco Jaonson</h4>

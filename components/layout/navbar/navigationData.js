@@ -168,12 +168,12 @@ export const navigationData = [
           },
           {
             title: "ISO 14001:2015 (EMS)",
-            href: "/?page_id=23985",
+            href: "/iso-certification-consultants",
             description: "Environmental Management System",
           },
           {
             title: "ISO 31000:2018 (ERM)",
-            href: "/?page_id=25434",
+            href: "/iso-certification-consultants",
             description: "Enterprise Risk Management",
           },
         ],
@@ -364,7 +364,7 @@ export const navigationData = [
           },
           {
             title: "Quality Control System",
-            href: "/?page_id=12632",
+            href: "/corporate-training-companies/technical-trainings",
             description: "End-to-end inspection & QA architecture",
           },
         ],
@@ -450,7 +450,7 @@ export const navigationData = [
           },
           {
             title: "Presentation Skills",
-            href: "/?page_id=12379",
+            href: "/corporate-training-companies/behavioural-training",
             description: "High-impact executive & shopfloor presentations",
           },
           {
@@ -460,7 +460,7 @@ export const navigationData = [
           },
           {
             title: "Non Verbal Communication",
-            href: "/?page_id=13155",
+            href: "/corporate-training-companies/behavioural-training",
             description: "Body language & interpersonal workplace skills",
           },
         ],

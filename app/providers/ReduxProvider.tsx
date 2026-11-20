@@ -13,6 +13,10 @@ interface ReduxProviderProps {
 }
 
 export default function ReduxProvider({ children }: ReduxProviderProps) {
+  if (typeof window === 'undefined') {
+    return <Provider store={store}>{children}</Provider>;
+  }
+
   return (
     <Provider store={store}>
       <PersistGate loading={<Preloader />} persistor={persistor}>

@@ -52,6 +52,68 @@ const nextConfig = {
         destination: '/dojo-training-center',
         permanent: true,
       },
+      {
+        source: '/service-details',
+        destination: '/services',
+        permanent: true,
+      },
+      {
+        source: '/project-details',
+        destination: '/projects',
+        permanent: true,
+      },
+      {
+        source: '/blog-details',
+        destination: '/blog',
+        permanent: true,
+      },
+      {
+        source: '/pricing',
+        destination: '/contact-us',
+        permanent: true,
+      },
+      {
+        source: '/gallery',
+        destination: '/case-studies',
+        permanent: true,
+      },
+      // WordPress Legacy Query Redirects
+      {
+        source: '/',
+        has: [{ type: 'query', key: 'page_id', value: '23985' }],
+        destination: '/iso-certification-consultants',
+        permanent: true,
+      },
+      {
+        source: '/',
+        has: [{ type: 'query', key: 'page_id', value: '25434' }],
+        destination: '/iso-certification-consultants',
+        permanent: true,
+      },
+      {
+        source: '/',
+        has: [{ type: 'query', key: 'page_id', value: '12632' }],
+        destination: '/corporate-training-companies/technical-trainings',
+        permanent: true,
+      },
+      {
+        source: '/',
+        has: [{ type: 'query', key: 'page_id', value: '12063' }],
+        destination: '/corporate-training-companies/strategic-training',
+        permanent: true,
+      },
+      {
+        source: '/',
+        has: [{ type: 'query', key: 'page_id', value: '12379' }],
+        destination: '/corporate-training-companies/behavioural-training',
+        permanent: true,
+      },
+      {
+        source: '/',
+        has: [{ type: 'query', key: 'page_id', value: '13155' }],
+        destination: '/corporate-training-companies/behavioural-training',
+        permanent: true,
+      },
     ];
   },
 }

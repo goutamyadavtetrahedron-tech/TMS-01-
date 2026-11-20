@@ -29,15 +29,15 @@ export default function Home() {
                     <div className="col-xl-4 col-lg-4 col-md-6">
                         <div className="services-four__single">
                             <div className="services-four__img">
-                                <img src="assets/images/services/services-4-1.jpg" alt=""/>
+                                <img src="assets/images/services/services-4-1.jpg" alt="Manufacturing Management Consulting Services - Tetrahedron"/>
                             </div>
                             <div className="services-four__content">
-                                <h5 className="services-four__title"><Link href="service-details">Elite Structures</Link>
+                                <h5 className="services-four__title"><Link href="/manufacturing-operational-excellence-consulting">Management Consulting</Link>
                                 </h5>
-                                <p className="services-four__text">Et purus duis sollicit udin pur <br/> us duis sollicitudin
+                                <p className="services-four__text">Comprehensive shop-floor advisory driving Lean, TPM, plant layout optimization, and 10%–20% operational margin gains.
                                 </p>
                                 <div className="services-four__btn-box">
-                                    <Link href="service-details" className="services-four__btn">Read more <span
+                                    <Link href="/manufacturing-operational-excellence-consulting" className="services-four__btn">Read more <span
                                             className="icon-dabble-arrow-right"></span></Link>
                                 </div>
                             </div>
@@ -48,15 +48,15 @@ export default function Home() {
                     <div className="col-xl-4 col-lg-4 col-md-6">
                         <div className="services-four__single">
                             <div className="services-four__img">
-                                <img src="assets/images/services/services-4-2.jpg" alt=""/>
+                                <img src="assets/images/services/services-4-2.jpg" alt="Corporate Training and DOJO Skilling - Tetrahedron"/>
                             </div>
                             <div className="services-four__content">
-                                <h5 className="services-four__title"><Link href="service-details">Pixel Craft</Link>
+                                <h5 className="services-four__title"><Link href="/corporate-training-companies">Skill Training &amp; DOJO</Link>
                                 </h5>
-                                <p className="services-four__text">Et purus duis sollicit udin pur <br/> us duis sollicitudin
+                                <p className="services-four__text">Practical capability building with 400+ targeted training modules and turnkey experiential DOJO skilling center setup.
                                 </p>
                                 <div className="services-four__btn-box">
-                                    <Link href="service-details" className="services-four__btn">Read more <span
+                                    <Link href="/corporate-training-companies" className="services-four__btn">Read more <span
                                             className="icon-dabble-arrow-right"></span></Link>
                                 </div>
                             </div>
@@ -67,16 +67,15 @@ export default function Home() {
                     <div className="col-xl-4 col-lg-4 col-md-6">
                         <div className="services-four__single">
                             <div className="services-four__img">
-                                <img src="assets/images/services/services-4-1.jpg" alt=""/>
+                                <img src="assets/images/services/services-4-3.jpg" alt="Automated Guided Vehicle AGV AMR Manufacturing - Tetrahedron"/>
                             </div>
                             <div className="services-four__content">
-                                <h5 className="services-four__title"><Link href="service-details">Pro Build
-                                        Innovations</Link>
+                                <h5 className="services-four__title"><Link href="/automated-guided-vehicle-manufacturers">Automation &amp; AGV/AMR</Link>
                                 </h5>
-                                <p className="services-four__text">Et purus duis sollicit udin pur <br/> us duis sollicitudin
+                                <p className="services-four__text">Heavy-duty autonomous mobile robots up to 50 tons with SLAM &amp; QR navigation for turnkey smart factory logistics.
                                 </p>
                                 <div className="services-four__btn-box">
-                                    <Link href="service-details" className="services-four__btn">Read more <span
+                                    <Link href="/automated-guided-vehicle-manufacturers" className="services-four__btn">Read more <span
                                             className="icon-dabble-arrow-right"></span></Link>
                                 </div>
                             </div>
@@ -87,15 +86,15 @@ export default function Home() {
                     <div className="col-xl-4 col-lg-4 col-md-6">
                         <div className="services-four__single">
                             <div className="services-four__img">
-                                <img src="assets/images/services/services-4-4.jpg" alt=""/>
+                                <img src="assets/images/services/services-4-4.jpg" alt="Industrial Energy Efficiency Services - Tetrahedron"/>
                             </div>
                             <div className="services-four__content">
-                                <h5 className="services-four__title"><Link href="service-details">Pixel Craft</Link>
+                                <h5 className="services-four__title"><Link href="/energy-audit-and-efficiency-services">Energy Cost Reduction</Link>
                                 </h5>
-                                <p className="services-four__text">Et purus duis sollicit udin pur <br/> us duis sollicitudin
+                                <p className="services-four__text">Comprehensive energy audits, ISO 50001 EnMS advisory, and targeted carbon reduction strategies for industrial plants.
                                 </p>
                                 <div className="services-four__btn-box">
-                                    <Link href="service-details" className="services-four__btn">Read more <span
+                                    <Link href="/energy-audit-and-efficiency-services" className="services-four__btn">Read more <span
                                             className="icon-dabble-arrow-right"></span></Link>
                                 </div>
                             </div>
@@ -106,16 +105,15 @@ export default function Home() {
                     <div className="col-xl-4 col-lg-4 col-md-6">
                         <div className="services-four__single">
                             <div className="services-four__img">
-                                <img src="assets/images/services/services-4-5.jpg" alt=""/>
+                                <img src="assets/images/services/services-4-5.jpg" alt="ISO Certification and Quality Consulting - Tetrahedron"/>
                             </div>
                             <div className="services-four__content">
-                                <h5 className="services-four__title"><Link href="service-details">Pro Build
-                                        Innovations</Link>
+                                <h5 className="services-four__title"><Link href="/iso-certification-consultants">ISO Implementation</Link>
                                 </h5>
-                                <p className="services-four__text">Et purus duis sollicit udin pur <br/> us duis sollicitudin
+                                <p className="services-four__text">End-to-end consulting for ISO 9001, ISO 14001, ISO 45001, and ISO 31000 enterprise risk management systems.
                                 </p>
                                 <div className="services-four__btn-box">
-                                    <Link href="service-details" className="services-four__btn">Read more <span
+                                    <Link href="/iso-certification-consultants" className="services-four__btn">Read more <span
                                             className="icon-dabble-arrow-right"></span></Link>
                                 </div>
                             </div>
@@ -126,15 +124,15 @@ export default function Home() {
                     <div className="col-xl-4 col-lg-4 col-md-6">
                         <div className="services-four__single">
                             <div className="services-four__img">
-                                <img src="assets/images/services/services-4-6.jpg" alt=""/>
+                                <img src="assets/images/services/services-4-6.jpg" alt="Industry 4.0 and Smart Automation - Tetrahedron"/>
                             </div>
                             <div className="services-four__content">
-                                <h5 className="services-four__title"><Link href="service-details">Elite Structures</Link>
+                                <h5 className="services-four__title"><Link href="/corporate-training-companies/technical-trainings/industry-4-0-courses">Industry 4.0 Transformation</Link>
                                 </h5>
-                                <p className="services-four__text">Et purus duis sollicit udin pur <br/> us duis sollicitudin
+                                <p className="services-four__text">Digital factory transformation integrating IoT sensors, predictive analytics, and automated material handling.
                                 </p>
                                 <div className="services-four__btn-box">
-                                    <Link href="service-details" className="services-four__btn">Read more <span
+                                    <Link href="/corporate-training-companies/technical-trainings/industry-4-0-courses" className="services-four__btn">Read more <span
                                             className="icon-dabble-arrow-right"></span></Link>
                                 </div>
                             </div>
@@ -188,7 +186,7 @@ export default function Home() {
                             color: "white"
                         }}
                     >
-                        Crafting Digital Experiences That Inspire
+                        Driving Operational &amp; Manufacturing Excellence
                     </h3>
                     <div className="cta-one__from-box">
                         <form className="cta-one__form">
@@ -222,12 +220,12 @@ export default function Home() {
                 >
                     {/* Use the existing images from the original selection */}
                     <div className="cta-one__shape-1" style={{ marginBottom: "16px" }}>
-                        <img src="assets/images/shapes/cta-one-shape-1.png" alt="" style={{ maxWidth: "120px", width: "100%" }} />
+                        <img src="assets/images/shapes/cta-one-shape-1.png" alt="Decorative Shape" style={{ maxWidth: "120px", width: "100%" }} />
                     </div>
                     <div className="cta-one__img">
                         <img
                             src="assets/images/resources/cta-one-img.png"
-                            alt=""
+                            alt="Tetrahedron Manufacturing Solutions"
                             style={{
                                 marginBottom: "8px",
                                 zIndex: 2,

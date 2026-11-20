@@ -283,16 +283,16 @@ export default function About() {
               <div className="counter-two__top">
                 <div className="section-title text-left">
                   <div className="section-title__tagline-box">
-                    <span className="section-title__tagline">Best roof repairing</span>
+                    <span className="section-title__tagline">Operational Excellence</span>
                   </div>
                   <h2 className="section-title__title"
                     ref={node => { if (node) { node.style.setProperty("font-size", "26px", "important"); } }}
                   >
-                    Crafting Structures That the Test of Time
+                    Empowering High-Performance Manufacturing
                   </h2>
                 </div>
                 <p className="counter-two__top-text">
-                  We are dedicated to building structures that last, using the highest quality materials and expert craftsmanship to ensure durability and excellence.
+                  We are dedicated to driving measurable improvements in manufacturing productivity, quality, and profitability through proven Lean, TPM, and smart automation methodologies.
                 </p>
               </div>
               <div className="counter-two__bottom" style={{ marginTop: '40px' }}>
@@ -343,10 +343,10 @@ export default function About() {
                         style={{ zoom: "90%" }}
                         ref={node => { if (node) { node.style.setProperty("font-size", "24px", "important"); } }}
                       >
-                        Crafting Perfection from Foundation to Finish
+                        Accelerate Your Plant&apos;s Productivity &amp; Profitability
                       </h2>
                     </div>
-                    <p className="contact-two__text">We handle every detail with precision. Contact us today to discuss your project and see how we can bring your vision to life.</p>
+                    <p className="contact-two__text">Partner with India&apos;s leading manufacturing consultants. Schedule a diagnostic assessment to unlock 10%–20% operational margin improvements.</p>
                     <div className="contact-two__call-box" style={{zoom:"95%"}}>
                       <div className="icon"><span className="icon-call"></span></div>
                       <div className="content">
@@ -372,7 +372,7 @@ export default function About() {
           {/* Success One Start */}
           <section className="success-one section-padding">
             <div className="success-one__shape-1">
-              <img src="assets/images/shapes/success-one-shape-1.png" alt="" />
+              <img src="assets/images/shapes/success-one-shape-1.png" alt="Decorative Background Shape" aria-hidden="true" />
             </div>
             <div className="container">
               <div className="row align-items-center"
@@ -412,7 +412,7 @@ export default function About() {
                             node.style.setProperty('margin-left', '0', 'important');
                         }}}
                     >
-                      <img src="assets/images/resources/g.jpg" alt="Construction Success"
+                      <img src="assets/images/resources/g.jpg" alt="Manufacturing Excellence and Factory Optimization"
                         style={{ transform: 'scale(1.5)' }}
                         ref={node => {
                           if (node) {
@@ -480,7 +480,7 @@ export default function About() {
                             node.style.setProperty('margin-top', '0', 'important');
                         }}}
                     >
-                      <div className="section-title__tagline-box"><span className="section-title__tagline" ref={node => { if (node) node.style.setProperty("font-size", "14px", "important"); }}>Best Services</span></div>
+                      <div className="section-title__tagline-box"><span className="section-title__tagline" ref={node => { if (node) node.style.setProperty("font-size", "14px", "important"); }}>Our Capabilities</span></div>
                       <h2 className="section-title__title"
                         ref={node => { if (node) {
                           node.style.setProperty("font-size", "22px", "important");
@@ -491,7 +491,7 @@ export default function About() {
                           node.style.setProperty("text-overflow", "ellipsis", "important");
                         }}}
                       >
-                        Creating Innovative and Sustainable Places
+                        Driving World-Class Manufacturing Excellence
                       </h2>
                     </div>
                     <p className="success-one__text"
@@ -501,7 +501,7 @@ export default function About() {
                         node.style.setProperty("width", "100%", "important");
                       }}}
                     >
-                      We specialize in building environments that are not only modern and innovative but also sustainable and built to last. Our commitment is to excellence and forward-thinking design.
+                      We specialize in manufacturing operations, lean management, industrial automation, and comprehensive workforce training programs that transform factories into smart, efficient facilities.
                     </p>
                     <ul className="list-unstyled success-one__points"
                         style={{margin: 0, padding: 0}}
@@ -516,17 +516,17 @@ export default function About() {
                         }}}
                       >
                         <div className="success-one__points-icon" style={{marginRight: '6px'}}><span className="icon-constructo-pro"></span></div>
-                        <p className="success-one__points-text" style={{display: 'inline'}}><Link href="/service-details" ref={node => { if (node) node.style.setProperty("font-size", "14px", "important"); }}>Master Craft Construction</Link></p>
+                        <p className="success-one__points-text" style={{display: 'inline'}}><Link href="/automated-guided-vehicle-manufacturers" ref={node => { if (node) node.style.setProperty("font-size", "14px", "important"); }}>Smart Factory Automation</Link></p>
                       </li>
                       <li
                         ref={node => { if (node) node.style.setProperty("font-size", "14px", "important"); }}
                       >
                         <div className="success-one__points-icon" style={{marginRight: '6px'}}><span className="icon-proconstruct"></span></div>
-                        <p className="success-one__points-text" style={{display: 'inline'}}><Link href="/service-details" ref={node => { if (node) node.style.setProperty("font-size", "14px", "important"); }}>Quality Construction Co</Link></p>
+                        <p className="success-one__points-text" style={{display: 'inline'}}><Link href="/corporate-training-companies" ref={node => { if (node) node.style.setProperty("font-size", "14px", "important"); }}>Lean Manufacturing &amp; DOJO</Link></p>
                       </li>
                     </ul>
                     <div className="success-one__btn-box" style={{marginTop: '12px'}}>
-                      <Link href="/about-us" className="success-one__btn thm-btn"
+                      <Link href="/services" className="success-one__btn thm-btn"
                         ref={node => { if (node) node.style.setProperty("font-size", "14px", "important"); }}
                       >
                         Read more<span className="icon-dabble-arrow-right"></span>
@@ -550,10 +550,10 @@ export default function About() {
                       <h2 className="section-title__title"
                         ref={node => { if (node) { node.style.setProperty("font-size", "26px", "important"); } }}
                       >
-                        Creating Structures That <br /> Stand the Test of Time
+                        Frequently Asked Questions
                       </h2>
                     </div>
-                    <p className="faq-one__text">Here are answers to some of the most common questions we receive. If you have other questions, feel free to get in touch with our team.</p>
+                    <p className="faq-one__text">Here are answers to some of the most common questions regarding our manufacturing consulting and capability transformation services.</p>
                     <div className="faq-one__btn-box">
                       <Link href="/contact-us/" className="faq-one__btn thm-btn">Learn more<span className="icon-dabble-arrow-right"></span></Link>
                     </div>
@@ -563,20 +563,20 @@ export default function About() {
                   <div className="faq-one__right">
                      <div className="accrodion-grp faq-one-accrodion" data-grp-name="faq-one-accrodion-3">
                         <div className={isActive.key == 7 ? "accrodion active" : "accrodion"} onClick={() => handleToggle(7)}>
-                            <div className="accrodion-title"><h4 ref={node => { if (node) node.style.setProperty("font-family", "var(--font-poppins)", "important"); }}>What is construction?</h4></div>
-                            <div className="accrodion-content"><div className="inner"><p ref={node => { if (node) node.style.setProperty("font-family", "var(--font-poppins)", "important"); }}>Construction is the process of creating and building infrastructure or a facility. It involves planning, designing, financing, and building structures.</p></div></div>
+                            <div className="accrodion-title"><h4 ref={node => { if (node) node.style.setProperty("font-family", "var(--font-poppins)", "important"); }}>What manufacturing consulting services does Tetrahedron provide?</h4></div>
+                            <div className="accrodion-content"><div className="inner"><p ref={node => { if (node) node.style.setProperty("font-family", "var(--font-poppins)", "important"); }}>Tetrahedron provides end-to-end manufacturing advisory including Lean Manufacturing, Total Productive Maintenance (TPM), Six Sigma, Plant Layout Optimization, and Industry 4.0 automation.</p></div></div>
                         </div>
                         <div className={isActive.key == 8 ? "accrodion active" : "accrodion"} onClick={() => handleToggle(8)}>
-                            <div className="accrodion-title"><h4 ref={node => { if (node) node.style.setProperty("font-family", "var(--font-poppins)", "important"); }}>How long does a project typically take?</h4></div>
-                            <div className="accrodion-content"><div className="inner"><p ref={node => { if (node) node.style.setProperty("font-family", "var(--font-poppins)", "important"); }}>The duration of a project depends on its scope, size, and complexity. We provide a detailed timeline after the initial consultation and planning phase.</p></div></div>
+                            <div className="accrodion-title"><h4 ref={node => { if (node) node.style.setProperty("font-family", "var(--font-poppins)", "important"); }}>What is a DOJO 2.0 Training Center?</h4></div>
+                            <div className="accrodion-content"><div className="inner"><p ref={node => { if (node) node.style.setProperty("font-family", "var(--font-poppins)", "important"); }}>DOJO 2.0 is an experiential training facility incorporating sensory kits, simulated workstations, and digital skill matrices to accelerate worker onboarding and quality consistency.</p></div></div>
                         </div>
                         <div className={isActive.key == 9 ? "accrodion active" : "accrodion"} onClick={() => handleToggle(9)}>
-                            <div className="accrodion-title"><h4 ref={node => { if (node) node.style.setProperty("font-family", "var(--font-poppins)", "important"); }}>What different types of construction projects do you handle?</h4></div>
-                            <div className="accrodion-content"><div className="inner"><p ref={node => { if (node) node.style.setProperty("font-family", "var(--font-poppins)", "important"); }}>We handle a wide range of projects, including residential, commercial, and industrial construction, as well as renovations and remodeling.</p></div></div>
+                            <div className="accrodion-title"><h4 ref={node => { if (node) node.style.setProperty("font-family", "var(--font-poppins)", "important"); }}>What automated material handling solutions do you build?</h4></div>
+                            <div className="accrodion-content"><div className="inner"><p ref={node => { if (node) node.style.setProperty("font-family", "var(--font-poppins)", "important"); }}>We design and manufacture heavy-duty Automated Guided Vehicles (AGVs) and Autonomous Mobile Robots (AMRs) capable of transporting up to 50 tons for seamless smart factory intralogistics.</p></div></div>
                         </div>
                         <div className={isActive.key == 10 ? "accrodion active" : "accrodion"} onClick={() => handleToggle(10)}>
-                            <div className="accrodion-title"><h4 ref={node => { if (node) node.style.setProperty("font-family", "var(--font-poppins)", "important"); }}>What is the role of a construction manager?</h4></div>
-                            <div className="accrodion-content"><div className="inner"><p ref={node => { if (node) node.style.setProperty("font-family", "var(--font-poppins)", "important"); }}>A construction manager oversees the planning, coordination, and execution of a project, ensuring it is completed on time, within budget, and to the required quality standards.</p></div></div>
+                            <div className="accrodion-title"><h4 ref={node => { if (node) node.style.setProperty("font-family", "var(--font-poppins)", "important"); }}>What tangible ROI can our manufacturing plant expect?</h4></div>
+                            <div className="accrodion-content"><div className="inner"><p ref={node => { if (node) node.style.setProperty("font-family", "var(--font-poppins)", "important"); }}>Our clients typically achieve 10% to 20% improvements in operational margins, up to 30% reduction in cycle time, and substantial waste minimization within 10 to 12 weeks of implementation.</p></div></div>
                         </div>
                      </div>
                   </div>
@@ -625,7 +625,7 @@ export default function About() {
                   }
                 }}
               >
-                  Crafting Digital Experiences That Inspire
+                  Driving Operational &amp; Manufacturing Excellence
                 </h3>
                 <div className="cta-one__from-box">
                   <form className="cta-one__form">
@@ -649,7 +649,7 @@ export default function About() {
                     node.style.setProperty('padding-right', '24px', 'important');
                 }}}
               >
-                <img src="/assets/images/case-studies/CS2.jpg" alt="Inspiring Digital Experience"
+                <img src="/assets/images/case-studies/CS2.jpg" alt="Tetrahedron Manufacturing Plant Advisory Case Study"
                   style={{ marginBottom: '8px', zIndex: 2 }}
                   ref={node => {
                     if (node) {
@@ -663,7 +663,7 @@ export default function About() {
                     }
                   }}
                 />
-                <img src="/assets/images/case-studies/CS6.jpg" alt="Inspiring Digital Experience 2"
+                <img src="/assets/images/case-studies/CS6.jpg" alt="Tetrahedron Industrial Automation Implementation"
                   style={{ zIndex: 2 }}
                   ref={node => {
                     if (node) {

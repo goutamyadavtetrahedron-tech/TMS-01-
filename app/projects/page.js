@@ -30,17 +30,16 @@ export default function Home() {
                             <div className="project-three__single">
                                 <div className="project-three__img-box">
                                     <div className="project-three__img">
-                                        <img src="assets/images/project/project-3-1.jpg" alt=""/>
+                                        <img src="assets/images/project/project-3-1.jpg" alt="Factory Layout Optimization Project - Merino Laminates"/>
                                     </div>
                                 </div>
                                 <div className="project-three__content">
                                     <div className="project-three__title-box">
-                                        <h3 className="project-three__title"><Link href="project-details">Build
-                                                Construction</Link></h3>
-                                        <p className="project-three__sub-title">Et purus duis sollicit</p>
+                                        <h3 className="project-three__title"><Link href="/case-studies">Plant Layout Optimization</Link></h3>
+                                        <p className="project-three__sub-title">Merino Laminates (33% Distance Reduction)</p>
                                     </div>
                                     <div className="project-three__plus">
-                                        <Link href="assets/images/project/project-3-1.jpg" className="img-popup"><span
+                                        <Link href="/case-studies"><span
                                                 className="icon-plus"></span></Link>
                                     </div>
                                 </div>
@@ -52,17 +51,16 @@ export default function Home() {
                             <div className="project-three__single">
                                 <div className="project-three__img-box">
                                     <div className="project-three__img">
-                                        <img src="assets/images/project/project-3-2.jpg" alt=""/>
+                                        <img src="assets/images/project/project-3-2.jpg" alt="Manufacturing Excellence Implementation - Romsons"/>
                                     </div>
                                 </div>
                                 <div className="project-three__content">
                                     <div className="project-three__title-box">
-                                        <h3 className="project-three__title"><Link href="project-details">Precision
-                                                Craftsmen</Link></h3>
-                                        <p className="project-three__sub-title">Et purus duis sollicit</p>
+                                        <h3 className="project-three__title"><Link href="/case-studies">Manufacturing Excellence</Link></h3>
+                                        <p className="project-three__sub-title">Romsons Medical (22% Productivity Boost)</p>
                                     </div>
                                     <div className="project-three__plus">
-                                        <Link href="assets/images/project/project-3-2.jpg" className="img-popup"><span
+                                        <Link href="/case-studies"><span
                                                 className="icon-plus"></span></Link>
                                     </div>
                                 </div>
@@ -74,17 +72,16 @@ export default function Home() {
                             <div className="project-three__single">
                                 <div className="project-three__img-box">
                                     <div className="project-three__img">
-                                        <img src="assets/images/project/project-3-3.jpg" alt=""/>
+                                        <img src="assets/images/project/project-3-3.jpg" alt="Lean Manufacturing TPM Implementation - Apollo Pipes"/>
                                     </div>
                                 </div>
                                 <div className="project-three__content">
                                     <div className="project-three__title-box">
-                                        <h3 className="project-three__title"><Link href="project-details">Hammer
-                                                Construction</Link></h3>
-                                        <p className="project-three__sub-title">Et purus duis sollicit</p>
+                                        <h3 className="project-three__title"><Link href="/case-studies">Lean Manufacturing &amp; TPM</Link></h3>
+                                        <p className="project-three__sub-title">Apollo Pipes (59% Waste Reduction)</p>
                                     </div>
                                     <div className="project-three__plus">
-                                        <Link href="assets/images/project/project-3-3.jpg" className="img-popup"><span
+                                        <Link href="/case-studies"><span
                                                 className="icon-plus"></span></Link>
                                     </div>
                                 </div>
@@ -96,17 +93,16 @@ export default function Home() {
                             <div className="project-three__single">
                                 <div className="project-three__img-box">
                                     <div className="project-three__img">
-                                        <img src="assets/images/project/project-3-4.jpg" alt=""/>
+                                        <img src="assets/images/project/project-3-4.jpg" alt="Automated Guided Vehicle Deployment - Hindalco"/>
                                     </div>
                                 </div>
                                 <div className="project-three__content">
                                     <div className="project-three__title-box">
-                                        <h3 className="project-three__title"><Link href="project-details">MasterCraft
-                                                Construction</Link></h3>
-                                        <p className="project-three__sub-title">Et purus duis sollicit</p>
+                                        <h3 className="project-three__title"><Link href="/automated-guided-vehicle-manufacturers">AGV &amp; Material Logistics</Link></h3>
+                                        <p className="project-three__sub-title">Hindalco Operations</p>
                                     </div>
                                     <div className="project-three__plus">
-                                        <Link href="assets/images/project/project-3-4.jpg" className="img-popup"><span
+                                        <Link href="/automated-guided-vehicle-manufacturers"><span
                                                 className="icon-plus"></span></Link>
                                     </div>
                                 </div>
@@ -118,17 +114,16 @@ export default function Home() {
                             <div className="project-three__single">
                                 <div className="project-three__img-box">
                                     <div className="project-three__img">
-                                        <img src="assets/images/project/project-3-5.jpg" alt=""/>
+                                        <img src="assets/images/project/project-3-5.jpg" alt="Industrial Energy Cost Reduction - IPCL"/>
                                     </div>
                                 </div>
                                 <div className="project-three__content">
                                     <div className="project-three__title-box">
-                                        <h3 className="project-three__title"><Link href="project-details">BuildTech
-                                                Solutions</Link></h3>
-                                        <p className="project-three__sub-title">Et purus duis sollicit</p>
+                                        <h3 className="project-three__title"><Link href="/energy-audit-and-efficiency-services">Energy Cost Reduction</Link></h3>
+                                        <p className="project-three__sub-title">IPCL (40% Energy Bill Optimization)</p>
                                     </div>
                                     <div className="project-three__plus">
-                                        <Link href="assets/images/project/project-3-5.jpg" className="img-popup"><span
+                                        <Link href="/energy-audit-and-efficiency-services"><span
                                                 className="icon-plus"></span></Link>
                                     </div>
                                 </div>
@@ -140,17 +135,16 @@ export default function Home() {
                             <div className="project-three__single">
                                 <div className="project-three__img-box">
                                     <div className="project-three__img">
-                                        <img src="assets/images/project/project-3-6.jpg" alt=""/>
+                                        <img src="assets/images/project/project-3-6.jpg" alt="Smart IoT Factory Security - Fenesta"/>
                                     </div>
                                 </div>
                                 <div className="project-three__content">
                                     <div className="project-three__title-box">
-                                        <h3 className="project-three__title"><Link href="project-details">Renovate Right</Link>
-                                        </h3>
-                                        <p className="project-three__sub-title">Et purus duis sollicit</p>
+                                        <h3 className="project-three__title"><Link href="/case-studies">IoT &amp; Smart Security</Link></h3>
+                                        <p className="project-three__sub-title">Fenesta Doors &amp; Windows</p>
                                     </div>
                                     <div className="project-three__plus">
-                                        <Link href="assets/images/project/project-3-6.jpg" className="img-popup"><span
+                                        <Link href="/case-studies"><span
                                                 className="icon-plus"></span></Link>
                                     </div>
                                 </div>
@@ -204,7 +198,7 @@ export default function Home() {
                                 color: "white"
                             }}
                         >
-                            Crafting Digital Experiences That Inspire
+                            Driving Operational &amp; Manufacturing Excellence
                         </h3>
                         <div className="cta-one__from-box">
                             <form className="cta-one__form">
@@ -238,7 +232,7 @@ export default function Home() {
                     >
                         <img
                             src="assets/images/case-studies/CS2.jpg"
-                            alt="Inspiring Digital Experience"
+                            alt="Tetrahedron Manufacturing Consulting Case Study"
                             style={{
                                 marginBottom: "8px",
                                 zIndex: 2,
@@ -253,7 +247,7 @@ export default function Home() {
                         />
                         <img
                             src="assets/images/case-studies/CS6.jpg"
-                            alt="Inspiring Digital Experience 2"
+                            alt="Tetrahedron Industrial Automation Demonstration"
                             style={{
                                 zIndex: 2,
                                 maxWidth: "350px",

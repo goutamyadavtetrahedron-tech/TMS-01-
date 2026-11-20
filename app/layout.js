@@ -24,19 +24,56 @@ const outfit = Outfit({
 
 export const metadata = {
   metadataBase: new URL("https://www.tetrahedron.in"),
-  title: "Tetrahedron",
-  description: "Manufacturing Consulting Firm In India",
+  title: {
+    default: "Tetrahedron | Manufacturing Consulting Firm In India",
+    template: "%s | Tetrahedron",
+  },
+  description: "Leading manufacturing consulting firm in India delivering operational excellence, lean consulting, DOJO training, and smart factory automation.",
+  openGraph: {
+    siteName: "Tetrahedron Manufacturing Solutions",
+    locale: "en_IN",
+    type: "website",
+    images: [
+      {
+        url: "/assets/images/home_client.jpeg",
+        width: 1200,
+        height: 630,
+        alt: "Tetrahedron Manufacturing Solutions",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/assets/images/home_client.jpeg"],
+  },
 };
 
 export default function RootLayout({ children }) {
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Tetrahedron Manufacturing Solutions",
+    "url": "https://www.tetrahedron.in",
+    "logo": "https://www.tetrahedron.in/assets/images/Tetrahedron%20Logo.png",
+    "description": "Leading manufacturing consulting firm in India delivering operational excellence, lean consulting, DOJO training, and smart factory automation.",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+91-7503949144",
+      "contactType": "Customer Support",
+      "areaServed": "IN"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/company/tetrahedronmanufacturingservicesprivatelimited/",
+      "https://x.com/tetrahedrontms"
+    ]
+  };
+
   return (
     <html lang="en" className={`${poppins.variable} ${outfit.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet"
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
         <Script id="gtm-script" strategy="afterInteractive">
           {`

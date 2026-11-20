@@ -59,52 +59,52 @@ export default function Brand() {
                     <div className="swiper-wrapper">
                         <SwiperSlide>
                         <div className="swiper-slide">
-                            <img src="assets/images/brand/brand-1-1.png" alt=""/>
+                            <img src="assets/images/brand/brand-1-1.png" alt="Tetrahedron Client Partner - Merino Laminates"/>
                         </div>{/* /.swiper-slide */}
                         </SwiperSlide>
                         <SwiperSlide>
                         <div className="swiper-slide">
-                            <img src="assets/images/brand/brand-1-2.png" alt=""/>
+                            <img src="assets/images/brand/brand-1-2.png" alt="Tetrahedron Client Partner - Hindalco Industries"/>
                         </div>{/* /.swiper-slide */}
                         </SwiperSlide>
                         <SwiperSlide>
                         <div className="swiper-slide">
-                            <img src="assets/images/brand/brand-1-3.png" alt=""/>
+                            <img src="assets/images/brand/brand-1-3.png" alt="Tetrahedron Client Partner - Apollo Pipes"/>
                         </div>{/* /.swiper-slide */}
                         </SwiperSlide>
                         <SwiperSlide>
                         <div className="swiper-slide">
-                            <img src="assets/images/brand/brand-1-4.png" alt=""/>
+                            <img src="assets/images/brand/brand-1-4.png" alt="Tetrahedron Client Partner - Romsons"/>
                         </div>{/* /.swiper-slide */}
                         </SwiperSlide>
                         <SwiperSlide>
                         <div className="swiper-slide">
-                            <img src="assets/images/brand/brand-1-5.png" alt=""/>
+                            <img src="assets/images/brand/brand-1-5.png" alt="Tetrahedron Client Partner - Fenesta"/>
                         </div>{/* /.swiper-slide */}
                         </SwiperSlide>
                         <SwiperSlide>
                         <div className="swiper-slide">
-                            <img src="assets/images/brand/brand-1-1.png" alt=""/>
+                            <img src="assets/images/brand/brand-1-1.png" alt="Tetrahedron Client Partner - Merino Laminates"/>
                         </div>{/* /.swiper-slide */}
                         </SwiperSlide>
                         <SwiperSlide>
                         <div className="swiper-slide">
-                            <img src="assets/images/brand/brand-1-2.png" alt=""/>
+                            <img src="assets/images/brand/brand-1-2.png" alt="Tetrahedron Client Partner - Hindalco Industries"/>
                         </div>{/* /.swiper-slide */}
                         </SwiperSlide>
                         <SwiperSlide>
                         <div className="swiper-slide">
-                            <img src="assets/images/brand/brand-1-3.png" alt=""/>
+                            <img src="assets/images/brand/brand-1-3.png" alt="Tetrahedron Client Partner - Apollo Pipes"/>
                         </div>{/* /.swiper-slide */}
                         </SwiperSlide>
                         <SwiperSlide>
                         <div className="swiper-slide">
-                            <img src="assets/images/brand/brand-1-4.png" alt=""/>
+                            <img src="assets/images/brand/brand-1-4.png" alt="Tetrahedron Client Partner - Romsons"/>
                         </div>{/* /.swiper-slide */}
                         </SwiperSlide>
                         <SwiperSlide>
                         <div className="swiper-slide">
-                            <img src="assets/images/brand/brand-1-5.png" alt=""/>
+                            <img src="assets/images/brand/brand-1-5.png" alt="Tetrahedron Client Partner - Fenesta"/>
                         </div>{/* /.swiper-slide */}
                         </SwiperSlide>
                     </div>

@@ -52,7 +52,7 @@ export async function GET(request) {
     }
   }
 
-  // --- 5. Verified Top-Level Routes (Removed 404 /consulting) ---
+  // --- 5. Verified Top-Level Routes (Clean production routes only) ---
   const folderRoutes = [
     "about-us",
     "our-clients",
@@ -63,16 +63,12 @@ export async function GET(request) {
     "our-team",
     "services",
     "projects",
-    "project-details",
-    "pricing",
-    "gallery",
     "faq",
     "contact-us",
     "manufacturing-operational-excellence-consulting",
     "case-studies",
     "career",
     "blog",
-    "blog-details",
     "terms-of-service"
   ];
 

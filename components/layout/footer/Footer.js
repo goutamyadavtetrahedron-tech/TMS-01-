@@ -62,7 +62,7 @@ export default function Footer() {
                       <Link href="/">
                         <img
                           src="assets/images/Tetrahedron Logo.png"
-                          alt=""
+                          alt="Tetrahedron Manufacturing Solutions Logo"
                           style={{ width: "150px", height: "auto" }}
                         />
                       </Link>
@@ -117,28 +117,28 @@ export default function Footer() {
                     </div>
                     <ul className="footer-widget-two__service-list list-unstyled">
                       <li ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
-                        <Link href="/manufacturing-operational-excellence-consulting/" ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
+                        <Link href="/manufacturing-operational-excellence-consulting" ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
                           {" "}
                           <span className="icon-angle-left"></span>
                           Consulting Services
                         </Link>
                       </li>
                       <li ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
-                        <Link href="/corporate-training-companies/" ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
+                        <Link href="/corporate-training-companies" ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
                           {" "}
                           <span className="icon-angle-left"></span>
                           Corporate Training
                         </Link>
                       </li>
                       <li ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
-                        <Link href="/automated-guided-vehicle-manufacturers/" ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
+                        <Link href="/automated-guided-vehicle-manufacturers" ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
                           {" "}
                           <span className="icon-angle-left"></span>
                           Automation
                         </Link>
                       </li>
                       {/* <li ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
-                        <Link href="/service-details/" ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
+                        <Link href="/services" ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
                           {" "}
                           <span className="icon-angle-left"></span>
                           DMCA PROTECTED
@@ -164,25 +164,25 @@ export default function Footer() {
                         </Link>
                       </li>
                       <li ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
-                        <Link href="/about-us/" ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
+                        <Link href="/about-us" ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
                           {" "}
                           <span className="icon-angle-left"></span> About Us
                         </Link>
                       </li>
                       <li ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
-                        <Link href="/contact-us/" ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
+                        <Link href="/contact-us" ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
                           {" "}
                           <span className="icon-angle-left"></span> Contact Us
                         </Link>
                       </li>
                       <li ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
-                        <Link href="/gallery/" ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
+                        <Link href="/case-studies" ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
                           {" "}
-                          <span className="icon-angle-left"></span> Gallery
+                          <span className="icon-angle-left"></span> Case Studies
                         </Link>
                       </li>
                       <li ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
-                        <Link href="/blog/" ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
+                        <Link href="/blog" ref={el => el && el.style.setProperty("font-size", "17px", "important")}>
                           {" "}
                           <span className="icon-angle-left"></span> Blog
                         </Link>
@@ -262,13 +262,13 @@ export default function Footer() {
               </p>
               <ul className="list-unstyled site-footer-two__bottom-menu">
                 <li ref={el => el && el.style.setProperty("font-size", "15px", "important")}>
-                  <Link href="/terms-of-service/" ref={el => el && el.style.setProperty("font-size", "15px", "important")}>Terms & Condition</Link>
+                  <Link href="/terms-of-service" ref={el => el && el.style.setProperty("font-size", "15px", "important")}>Terms & Condition</Link>
                 </li>
                 <li ref={el => el && el.style.setProperty("font-size", "15px", "important")}>
-                  <Link href="/privacy-policy/" ref={el => el && el.style.setProperty("font-size", "15px", "important")}>Privacy Policy</Link>
+                  <Link href="/privacy-policy" ref={el => el && el.style.setProperty("font-size", "15px", "important")}>Privacy Policy</Link>
                 </li>
                 <li ref={el => el && el.style.setProperty("font-size", "15px", "important")}>
-                  <Link href="/contact-us/" ref={el => el && el.style.setProperty("font-size", "15px", "important")}>Contact Us</Link>
+                  <Link href="/contact-us" ref={el => el && el.style.setProperty("font-size", "15px", "important")}>Contact Us</Link>
                 </li>
               </ul>
             </div>
