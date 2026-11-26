@@ -1,0 +1,20 @@
+.testimonialPagination :global(.swiper-pagination-bullet) {
+  width: 7px;
+  height: 7px;
+  background: #cbd5e1;
+  opacity: 1;
+  border-radius: 9999px !important;
+  margin: 0 4px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.testimonialPagination :global(.swiper-pagination-bullet-active) {
+  width: 22px;
+  background: #2563eb;
+  border-radius: 9999px !important;
+}
+
+.testimonialNavBtn {
+  border-radius: 9999px !important;
+}

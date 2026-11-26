@@ -20,407 +20,7 @@ import ContactFormModal from "@/components/ContactFormModal";
 import ContactForm from "@/components/ContactForm";
 import { renderRichText } from "@/lib/richTextRenderer";
 
-// Internal CSS styles (keep the styles object as it is)
-const styles = {
-  banner: {
-    position: "relative",
-    minHeight: "100vh", // Use minHeight for flexibility
-    height: "auto", // Allow height to adjust
-    overflow: "hidden",
-    // backgroundColor: "#002244", // Dark blue fallback
-    display: "flex", // Use flex for centering
-    alignItems: "center", // Center vertically
-    justifyContent: "center", // Center horizontally
-    padding: "60px 20px", // Add padding for smaller screens / less content
-    marginBottom: "50px",
-  },
-  bannerImage: {
-    position: "absolute", // Position absolutely to be behind content
-    top: 0,
-    left: 0,
-    width: "100%",
-    height: "100%",
-    objectFit: "cover",
-    opacity: "0.9", // Slightly adjust opacity maybe
-    zIndex: 1, // Behind content
-  },
-  bannerContent: {
-    position: "relative", // Relative to allow z-index stacking
-    zIndex: 2, // Above image
-    textAlign: "center",
-    color: "white",
-    width: "90%", // Adjust width
-    maxWidth: "1100px", // Increase max width
-    padding: "20px", // Consistent padding
-    backgroundColor: "rgba(5, 6, 6, 0.28)", // Optional: slight dark background for readability
-    borderRadius: "8px", // Optional: rounded corners for content box
-  },
-  sectionTitle: {
-    fontWeight: "700",
-    marginBottom: "2.5rem",
-    position: "relative",
-    display: "inline-block",
-    paddingBottom: "10px",
-    color: "#002244", // Dark blue title color for sections
-  },
-  sectionTitleAfter: {
-    content: "''",
-    position: "absolute",
-    bottom: "0",
-    left: "50%",
-    transform: "translateX(-50%)",
-    width: "80px",
-    height: "3px",
-    backgroundColor: "#ff5722", // Accent color
-  },
-  featureCard: {
-    transition: "all 0.3s ease",
-    backgroundColor: "#f8f9fa",
-    borderRadius: "8px",
-    height: "100%",
-    padding: "1.5rem",
-    border: "1px solid #e9ecef",
-    display: "flex", // Use flex for alignment within card
-    flexDirection: "column", // Stack content vertically
-  },
-  featureCardHover: {
-    transform: "translateY(-5px)",
-    boxShadow: "0 10px 20px rgba(0,0,0,0.1)",
-  },
-  featureCardContent: {
-    // New style for text content alignment
-    paddingLeft: "40px", // Indent text relative to icon
-    textAlign: "left",
-  },
-  pillarsTab: {
-    backgroundColor: "#f8f9fa",
-    border: "1px solid #dee2e6",
-    borderRadius: "0.25rem",
-    padding: "1rem",
-    height: "100%",
-    textAlign: "left",
-    fontWeight: "500",
-    borderBottom: "none", // Remove individual bottom borders initially
-    borderBottomRightRadius: 0, // Ensure square corners for stacking
-    borderBottomLeftRadius: 0,
-  },
-  pillarsTabActive: {
-    backgroundColor: "#002244",
-    color: "white",
-    borderColor: "#002244",
-    borderBottomRightRadius: 0, // Ensure square corners for stacking
-    borderBottomLeftRadius: 0,
-  },
-  pillarsTabContainer: {
-    // Style for the container holding the tabs
-    borderBottom: "1px solid #dee2e6", // Add a bottom border to the whole container
-  },
-  pillarsContent: {
-    backgroundColor: "#ffffff",
-    border: "1px solid #dee2e6",
-    borderTop: "none", // Remove top border as it connects to tabs
-    borderRadius: "0 0 0.25rem 0.25rem", // Round bottom corners only
-    padding: "1.5rem",
-    height: "100%",
-    boxShadow: "0 4px 8px rgba(0,0,0,0.05)",
-  },
-  ctaButton: {
-    backgroundColor: "#ff5722",
-    border: "none",
-    padding: "0.75rem 2rem",
-    borderRadius: "50px",
-    fontWeight: "600",
-    transition: "all 0.3s ease",
-    color: "white",
-    textTransform: "uppercase",
-    letterSpacing: "0.5px",
-    display: "inline-block", // Ensure it behaves like a button
-    textDecoration: "none", // Remove underline if used as link
-  },
-  ctaButtonHover: {
-    backgroundColor: "#e64a19",
-    transform: "translateY(-2px)",
-    boxShadow: "0 5px 15px rgba(230, 74, 25, 0.4)",
-  },
-  industryImageContainer: {
-    overflow: "hidden",
-    borderRadius: "8px",
-    position: "relative", // For potential caption overlay later
-    backgroundColor: "#eee", // Placeholder bg
-    boxShadow: "0 4px 8px rgba(0,0,0,0.05)",
-    transition: "all 0.3s ease",
-    height: "auto", // Ensure container respects full height
-  },
-  industryImage: {
-    width: "100%",
-    height: "auto", // Make image display fully without cropping
-    borderRadius: "8px",
-    transition: "all 0.3s ease",
-    display: "block",
-  },
-  industryImageHover: {
-    // Apply hover to container for shadow
-    transform: "scale(1.03)",
-    boxShadow: "0 10px 20px rgba(0,0,0,0.15)",
-  },
-  certificationSection: {
-    backgroundColor: "#eef4f8", // Light blue background
-    padding: "3rem 1rem",
-    borderRadius: "8px",
-    marginBottom: "3rem",
-  },
-  caseStudySection: {
-    backgroundColor: "#fff",
-    padding: "3rem 1rem",
-    borderRadius: "8px",
-    marginBottom: "3rem",
-    border: "1px solid #e9ecef",
-    boxShadow: "0 6px 12px rgba(0,0,0,0.05)",
-  },
-  stepItem: {
-    display: "flex",
-    alignItems: "flex-start",
-    marginBottom: "1.5rem", // Increased spacing
-    fontSize: "1.05rem", // Slightly larger font
-  },
-  stepNumber: {
-    backgroundColor: "#002244",
-    color: "white",
-    minWidth: "35px", // Slightly larger circle
-    height: "35px",
-    borderRadius: "50%",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    marginRight: "1rem",
-    flexShrink: "0",
-    fontWeight: "bold",
-    fontSize: "1rem",
-  },
-  simpleContent: {
-    padding: "50px", // Increased padding
-    backgroundColor: "#f8f9fa",
-    borderRadius: "12px", // More rounded
-    marginBottom: "40px",
-    border: "1px solid #e0e0e0", // Lighter border
-    boxShadow: "0 4px 15px rgba(0,0,0,0.05)",
-  },
-  faqContainer: { maxWidth: "800px", margin: "auto", padding: "0 15px" },
-  faqItem: {
-    borderBottom: "1px solid #eee",
-    marginBottom: "15px",
-    paddingBottom: "15px",
-  },
-  faqQuestion: {
-    fontWeight: "600",
-    cursor: "pointer",
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    color: "#333",
-  },
-  faqAnswer: {
-    marginTop: "12px",
-    color: "#555",
-    paddingLeft: "25px",
-    lineHeight: "1.6",
-  },
-  faqToggle: { fontSize: "1.2em", marginRight: "10px", color: "#002244" },
-  comparisonTable: {
-    width: "100%",
-    borderCollapse: "separate", // Use separate for border-radius potentially
-    borderSpacing: 0, // Remove spacing
-    marginBottom: "1.5rem",
-    fontSize: "0.9rem",
-    borderRadius: "8px", // Rounded corners for table
-    overflow: "hidden", // Clip content to rounded corners
-    border: "1px solid #dee2e6",
-  },
-  comparisonTableThTd: {
-    borderBottom: "1px solid #dee2e6", // Horizontal lines only
-    padding: "0.85rem 1rem", // Adjust padding
-    textAlign: "left",
-    verticalAlign: "top",
-  },
-  comparisonTableTh: {
-    backgroundColor: "#e9ecef",
-    fontWeight: "600",
-    color: "#333", // Darker header text
-    borderBottomWidth: "2px", // Thicker bottom border for header
-  },
-  comparisonTableTrOdd: {
-    backgroundColor: "#f8f9fa",
-  },
-  comparisonTableTrLastTd: {
-    // Remove bottom border for last row cells
-    borderBottom: "none",
-  },
-  comparisonTableTdFirst: {
-    // Add left border for first cell (optional)
-    borderLeft: "none", // Or '1px solid #dee2e6' if needed
-  },
-  comparisonTableTdLast: {
-    // Add right border for last cell (optional)
-    borderRight: "none", // Or '1px solid #dee2e6' if needed
-  },
-  infoCard: {
-    backgroundColor: "#fff",
-    padding: "1.5rem",
-    borderRadius: "8px",
-    boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
-    border: "1px solid #e9ecef",
-    height: "100%",
-    textAlign: "center",
-    transition: "all 0.3s ease",
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center", // Center items horizontally
-  },
-  infoCardHover: {
-    transform: "translateY(-5px)",
-    boxShadow: "0 10px 20px rgba(0,0,0,0.1)",
-  },
-  infoCardImage: {
-    maxWidth: "100%",
-    height: "150px",
-    width: "auto", // Let width adjust based on height
-    objectFit: "contain", // Use contain or cover based on image type
-    borderRadius: "4px",
-    marginBottom: "1rem",
-  },
-  infoCardTitle: {
-    fontWeight: "600",
-    marginBottom: "0.5rem",
-    fontSize: "1.1rem",
-    color: "#002244",
-    flexGrow: 1, // Allow title to take space if text is short
-  },
-  infoCardText: {
-    fontSize: "0.95rem",
-    color: "#555",
-    lineHeight: 1.5,
-  },
-  iconWrapper: {
-    // Wrapper for icons in cards/features
-    backgroundColor: "rgba(0, 34, 68, 0.08)",
-    borderRadius: "14px",
-    width: "48px",
-    height: "48px",
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: "1rem",
-    color: "#002244",
-  },
-  // Styles for dynamically generated sections
-  dynamicSection: {
-    marginBottom: "4rem", // Consistent spacing between sections
-    padding: "2.5rem 0", // Add vertical padding
-  },
-  dynamicSectionBgLight: {
-    backgroundColor: "#f8f9fa",
-    borderRadius: "8px",
-    padding: "3rem 1.5rem", // Adjust padding for background sections
-    boxShadow: "0 2px 4px rgba(0,0,0,0.03)",
-  },
-  dynamicSectionBgAccent: {
-    // Example for a different background
-    backgroundColor: "#eef4f8", // Light blue
-    borderRadius: "8px",
-    padding: "3rem 1.5rem",
-  },
-  listGroupIcon: {
-    // Style for icons in lists (e.g., case study challenges/results)
-    marginRight: "0.75rem",
-    marginTop: "0.2rem", // Align icon better with text line
-    flexShrink: 0,
-  },
-  // Add styles for specific dynamic sections if needed
-  toolsList: {
-    listStyle: "none",
-    paddingLeft: 0,
-    textAlign: "center",
-    maxWidth: "960px",
-    margin: "1.5rem auto",
-    display: "flex",
-    flexWrap: "wrap",
-    justifyContent: "center",
-    gap: "0.85rem",
-  },
-  toolItem: {
-    backgroundColor: "#fff",
-    border: "1px solid rgba(226, 232, 240, 0.9)",
-    padding: "0.75rem 1.4rem",
-    borderRadius: "9999px",
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "0.6rem",
-    fontWeight: 500,
-    color: "#1e293b",
-    boxShadow: "0 1px 3px rgba(0,0,0,0.04)",
-    transition: "all 0.2s ease",
-  },
-  comparisonPointsTable: {
-    // For Dojo 1 vs 2 table
-    width: "100%",
-    borderCollapse: "collapse",
-    marginBottom: "1.5rem",
-    fontSize: "0.9rem",
-  },
-  comparisonPointsTh: {
-    border: "1px solid #dee2e6",
-    padding: "0.75rem",
-    textAlign: "left",
-    backgroundColor: "#e9ecef",
-    fontWeight: "600",
-    width: "25%", // Approx width for Feature column
-  },
-  comparisonPointsTd: {
-    border: "1px solid #dee2e6",
-    padding: "0.75rem",
-    textAlign: "left",
-    verticalAlign: "top",
-    width: "37.5%", // Approx width for Dojo columns
-  },
-  introSectionFlexContainer: {
-    // New style for the flex container
-    display: "flex",
-    flexDirection: "row", // Default to row for larger screens
-    gap: "30px", // Space between columns
-    alignItems: "center", // Align items to the top
-    marginBottom: "4rem",
-    flexWrap: "wrap", // Allow wrapping on smaller screens
-  },
-  introSectionContent: {
-    flex: "2", // Takes more space
-    minWidth: "300px", // Minimum width before wrapping
-    maxWidth: "70%", // Max width for content
-    width: "100%",
-  },
-  contactFormSide: {
-    flex: "1", // Takes less space
-    minWidth: "280px", // Minimum width for form
-    paddingTop: "0", // Adjust top padding to align with intro text
-    width: "100%",
-  },
-  // Media queries for responsiveness
-  "@media (max-width: 768px)": {
-    introSectionFlexContainer: {
-      flexDirection: "column", // Stack vertically on small screens
-      alignItems: "center",
-      gap: "20px",
-    },
-    introSectionContent: {
-      maxWidth: "100%",
-      width: "100%",
-    },
-    contactFormSide: {
-      maxWidth: "100%",
-      width: "100%",
-      paddingTop: "0", // Less padding when stacked
-    },
-  },
-};
+import styles from "./DynamicConsulting.module.css";
 
 export default function ServiceOrBlogPage({ params }) {
   // console.log("🚀 Component mounted with slug:", params.slug);
@@ -802,7 +402,7 @@ export default function ServiceOrBlogPage({ params }) {
   const getIcon = (iconName, size = 28) => {
     const IconComponent = Icons[iconName];
     return IconComponent ? (
-      <span style={styles.iconWrapper}>
+      <span className={styles.iconWrapper}>
         <IconComponent size={size} />
       </span>
     ) : null;
@@ -810,9 +410,9 @@ export default function ServiceOrBlogPage({ params }) {
 
   // Centralized Title Rendering
   const renderSectionTitle = (title) => (
-    <h2 className="text-center" style={styles.sectionTitle}>
+    <h2 className={`text-center ${styles.sectionTitle}`}>
       {title}
-      <span style={styles.sectionTitleAfter}></span>
+      <span className={styles.sectionTitleAfter}></span>
     </h2>
   );
 
@@ -830,18 +430,7 @@ export default function ServiceOrBlogPage({ params }) {
   const renderCtaButton = (text, href = "#") => (
     <a
       href={href}
-      className="btn"
-      style={styles.ctaButton}
-      onMouseEnter={(e) =>
-        Object.assign(
-          e.currentTarget.style,
-          styles.ctaButton,
-          styles.ctaButtonHover
-        )
-      }
-      onMouseLeave={(e) =>
-        Object.assign(e.currentTarget.style, styles.ctaButton)
-      }
+      className={`btn ${styles.ctaButton}`}
       onClick={(e) => {
         e.preventDefault();
         setModalButtonText(text || "Learn More");
@@ -1052,7 +641,7 @@ export default function ServiceOrBlogPage({ params }) {
         );
       })() : (
         // Default Centered Banner
-        <div style={styles.banner}>
+        <div className={styles.banner}>
           {(data.img || data.image) && (() => {
             const mediaSrc = data.img || data.image;
             const isVideo = mediaSrc.endsWith(".mp4") || mediaSrc.endsWith(".webm");
@@ -1064,23 +653,18 @@ export default function ServiceOrBlogPage({ params }) {
                 muted
                 loop
                 playsInline
-                style={{
-                  ...styles.bannerImage,
-                  objectFit: "cover",
-                  width: "100%",
-                  height: "100%",
-                }}
+                className={styles.bannerImage}
               />
             ) : (
               <img
                 src={mediaSrc}
                 alt={data.title || "Service Banner"}
-                style={styles.bannerImage}
+                className={styles.bannerImage}
               />
             );
           })()}
 
-          <div style={styles.bannerContent}>
+          <div className={styles.bannerContent}>
             <h1 className="display-4 fw-bold mb-3" style={{ color: "white" }}>
               {data.bannerTitle || data.title}
             </h1>
@@ -1164,7 +748,7 @@ export default function ServiceOrBlogPage({ params }) {
 
             {/* Improvement Areas Section (Generic Info Cards) */}
             {isNonEmptyArray(data.improvementAreas) && (
-              <section style={styles.dynamicSection} className="text-center">
+              <section className={`${styles.dynamicSection} text-center`}>
                 {/* --- MODIFIED: Conditional Title --- */}
                 {isNonEmptyArray(data.improvementAreas) &&
                   renderSectionTitle(
@@ -1182,12 +766,7 @@ export default function ServiceOrBlogPage({ params }) {
                     return (
                     <div key={index} className={colClass}>
                       <div
-                        style={{
-                          ...styles.infoCard,
-                          ...(hoveredCard === `improve-${index}`
-                            ? styles.infoCardHover
-                            : {}),
-                        }}
+                        className={`${styles.infoCard} ${hoveredCard === `improve-${index}` ? styles.infoCardHover : ""}` }
                         onMouseEnter={() => setHoveredCard(`improve-${index}`)}
                         onMouseLeave={() => setHoveredCard(null)}
                       >
@@ -1196,14 +775,14 @@ export default function ServiceOrBlogPage({ params }) {
                           <img
                             src={item.img}
                             alt={item.title || `Improvement Area ${index + 1}`}
-                            style={styles.infoCardImage}
+                            className={styles.infoCardImage}
                           />
                         )}
-                        <h5 style={styles.infoCardTitle}>
+                        <h5 className={styles.infoCardTitle}>
                           {typeof item === "string" ? item : item.title}
                         </h5>
                         {item.desc && (
-                          <p style={styles.infoCardText}>{item.desc}</p>
+                          <p className={styles.infoCardText}>{item.desc}</p>
                         )}
                       </div>
                     </div>
@@ -1216,7 +795,7 @@ export default function ServiceOrBlogPage({ params }) {
             {data.aboutSection &&
               (isNonEmptyString(data.aboutSection.text) ||
                 data.aboutSection.image) && (
-                <section style={styles.dynamicSection}>
+                <section className={styles.dynamicSection}>
                   {/* --- MODIFIED: Conditional Title --- */}
                   {(isNonEmptyString(data.aboutSection.text) ||
                     data.aboutSection.image) &&
@@ -1249,7 +828,7 @@ export default function ServiceOrBlogPage({ params }) {
 
             {/* Objectives Section (Generic Info Cards with Images) */}
             {data.objectives && isNonEmptyArray(data.objectives.items) && (
-              <section style={styles.dynamicSection} className="text-center">
+              <section className={`${styles.dynamicSection} text-center`}>
                 {/* --- MODIFIED: Conditional Title --- */}
                 {isNonEmptyArray(data.objectives.items) &&
                   renderSectionTitle(data.objectives.title || "Our Objectives")}
@@ -1265,12 +844,7 @@ export default function ServiceOrBlogPage({ params }) {
                     return (
                     <div key={index} className={colClass}>
                       <div
-                        style={{
-                          ...styles.infoCard,
-                          ...(hoveredCard === `obj-${index}`
-                            ? styles.infoCardHover
-                            : {}),
-                        }}
+                        className={`${styles.infoCard} ${hoveredCard === `obj-${index}` ? styles.infoCardHover : ""}` }
                         onMouseEnter={() => setHoveredCard(`obj-${index}`)}
                         onMouseLeave={() => setHoveredCard(null)}
                       >
@@ -1278,13 +852,13 @@ export default function ServiceOrBlogPage({ params }) {
                           <img
                             src={item.img}
                             alt={item.title}
-                            style={styles.infoCardImage}
+                            className={styles.infoCardImage}
                           />
                         )}
                         {item.icon && getIcon(item.icon)}
-                        <h5 style={styles.infoCardTitle}>{item.title}</h5>
+                        <h5 className={styles.infoCardTitle}>{item.title}</h5>
                         {item.desc && (
-                          <p style={styles.infoCardText}>{item.desc}</p>
+                          <p className={styles.infoCardText}>{item.desc}</p>
                         )}
                       </div>
                     </div>
@@ -1298,13 +872,7 @@ export default function ServiceOrBlogPage({ params }) {
               (isNonEmptyArray(data.challenges.items) ||
                 isNonEmptyString(data.challenges.introText) ||
                 isNonEmptyString(data.challenges.outroText)) && (
-                <section
-                  style={{
-                    ...styles.dynamicSection,
-                    ...styles.dynamicSectionBgLight,
-                  }}
-                  className="text-center"
-                >
+                <section className={`${styles.dynamicSection} ${styles.dynamicSectionBgLight} text-center`}>
                   {/* --- MODIFIED: Conditional Title --- */}
                   {(isNonEmptyArray(data.challenges.items) ||
                     isNonEmptyString(data.challenges.introText) ||
@@ -1365,7 +933,7 @@ export default function ServiceOrBlogPage({ params }) {
             {data.comparison &&
               (isNonEmptyArray(data.comparison.table) ||
                 isNonEmptyString(data.comparison.textContent)) && (
-                <section style={styles.dynamicSection}>
+                <section className={styles.dynamicSection}>
                   {/* --- MODIFIED: Conditional Title --- */}
                   {(isNonEmptyArray(data.comparison.table) ||
                     isNonEmptyString(data.comparison.textContent)) &&
@@ -1374,17 +942,14 @@ export default function ServiceOrBlogPage({ params }) {
                     {isNonEmptyArray(data.comparison.table) && (
                       <div className="col-md-7">
                         <div className="table-responsive">
-                          <table style={styles.comparisonTable}>
+                          <table className={styles.comparisonTable}>
                             <thead>
                               <tr>
                                 {Object.keys(data.comparison.table[0]).map(
                                   (header) => (
                                     <th
                                       key={header}
-                                      style={{
-                                        ...styles.comparisonTableThTd,
-                                        ...styles.comparisonTableTh,
-                                      }}
+                                      className={`${styles.comparisonTableThTd} ${styles.comparisonTableTh}`}
                                     >
                                       {header}
                                     </th>
@@ -1396,29 +961,12 @@ export default function ServiceOrBlogPage({ params }) {
                               {data.comparison.table.map((row, rowIndex) => (
                                 <tr
                                   key={rowIndex}
-                                  style={
-                                    rowIndex % 2 !== 0
-                                      ? styles.comparisonTableTrOdd
-                                      : {}
-                                  }
+                                  className={rowIndex % 2 !== 0 ? styles.comparisonTableTrOdd : ""}
                                 >
                                   {Object.values(row).map((cell, cellIndex) => (
                                     <td
                                       key={cellIndex}
-                                      style={{
-                                        ...styles.comparisonTableThTd,
-                                        ...(rowIndex ===
-                                          data.comparison.table.length - 1
-                                          ? styles.comparisonTableTrLastTd
-                                          : {}),
-                                        ...(cellIndex === 0
-                                          ? styles.comparisonTableTdFirst
-                                          : {}),
-                                        ...(cellIndex ===
-                                          Object.values(row).length - 1
-                                          ? styles.comparisonTableTdLast
-                                          : {}),
-                                      }}
+                                      className={[styles.comparisonTableThTd, rowIndex === data.comparison.table.length - 1 ? styles.comparisonTableTrLastTd : "", cellIndex === 0 ? styles.comparisonTableTdFirst : "", cellIndex === Object.values(row).length - 1 ? styles.comparisonTableTdLast : ""].filter(Boolean).join(" ")}
                                     >
                                       {cell}
                                     </td>
@@ -1533,12 +1081,7 @@ export default function ServiceOrBlogPage({ params }) {
             {data.feedback &&
               (isNonEmptyString(data.feedback.textContent) ||
                 data.feedback.videoUrl) && (
-                <section
-                  style={{
-                    ...styles.dynamicSection,
-                    ...styles.dynamicSectionBgLight,
-                  }}
-                >
+                <section className={`${styles.dynamicSection} ${styles.dynamicSectionBgLight}`}>
                   {/* --- MODIFIED: Conditional Title --- */}
                   {(isNonEmptyString(data.feedback.textContent) ||
                     data.feedback.videoUrl) &&
@@ -1649,7 +1192,7 @@ export default function ServiceOrBlogPage({ params }) {
 
             {/* Core Strengths / Features (Card Layout) */}
             {isNonEmptyArray(data.features) && ( // Check if the features array itself exists and is not empty
-              <section style={styles.dynamicSection}>
+              <section className={styles.dynamicSection}>
                 {/* --- MODIFIED: Conditional Title --- */}
                 {/* Title shown only if features array has items */}
                 {isNonEmptyArray(data.features) && (
@@ -1701,7 +1244,7 @@ export default function ServiceOrBlogPage({ params }) {
 
             {/* Target Audience Section */}
             {data.targetAudience && isNonEmptyArray(data.targetAudience.list) && (
-              <section style={{ ...styles.dynamicSection, ...styles.dynamicSectionBgLight }} className="text-center">
+              <section className={`${styles.dynamicSection} ${styles.dynamicSectionBgLight} text-center`}>
                 {renderSectionTitle(data.targetAudience.title || "Who Should Attend?")}
                 {data.targetAudience.introText && (
                   <div className="fs-5 text-center mx-auto mb-4" style={{ maxWidth: "800px" }}>
@@ -1882,12 +1425,7 @@ export default function ServiceOrBlogPage({ params }) {
               (isNonEmptyString(data.certification.content) ||
                 isNonEmptyArray(data.certification.process) ||
                 isNonEmptyString(data.certification.note)) && (
-                <section
-                  style={{
-                    ...styles.dynamicSection,
-                    ...styles.certificationSection,
-                  }}
-                >
+                <section className={`${styles.dynamicSection} ${styles.certificationSection}`}>
                   <div className="container">
                     {/* --- MODIFIED: Conditional Title --- */}
                     {(isNonEmptyString(data.certification.content) ||
@@ -1919,8 +1457,8 @@ export default function ServiceOrBlogPage({ params }) {
                             {/* Using ol for semantic ordered list */}
                             <ol className="list-unstyled">
                               {data.certification.process.map((step, idx) => (
-                                <li key={idx} style={styles.stepItem}>
-                                  <div style={styles.stepNumber}>{idx + 1}</div>
+                                <li key={idx} className={styles.stepItem}>
+                                  <div className={styles.stepNumber}>{idx + 1}</div>
                                   <div>{step}</div>
                                 </li>
                               ))}
@@ -1946,7 +1484,7 @@ export default function ServiceOrBlogPage({ params }) {
               (data.implementationProcess.image ||
                 isNonEmptyArray(data.implementationProcess.steps) ||
                 isNonEmptyArray(data.implementationProcess.process)) && (
-                <section style={styles.dynamicSection}>
+                <section className={styles.dynamicSection}>
                   {/* --- MODIFIED: Conditional Title --- */}
                   {(data.implementationProcess.image ||
                     isNonEmptyArray(data.implementationProcess.steps) ||
@@ -1978,8 +1516,8 @@ export default function ServiceOrBlogPage({ params }) {
                       >
                         <ol className="list-unstyled">
                           {data.implementationProcess.steps.map((step, idx) => (
-                            <li key={idx} style={styles.stepItem}>
-                              <div style={styles.stepNumber}>{idx + 1}</div>
+                            <li key={idx} className={styles.stepItem}>
+                              <div className={styles.stepNumber}>{idx + 1}</div>
                               <div>{step}</div>
                             </li>
                           ))}
@@ -1999,8 +1537,8 @@ export default function ServiceOrBlogPage({ params }) {
                           <ol className="list-unstyled">
                             {data.implementationProcess.process.map(
                               (step, idx) => (
-                                <li key={idx} style={styles.stepItem}>
-                                  <div style={styles.stepNumber}>{idx + 1}</div>
+                                <li key={idx} className={styles.stepItem}>
+                                  <div className={styles.stepNumber}>{idx + 1}</div>
                                   <div>{step}</div>
                                 </li>
                               )
@@ -2042,12 +1580,7 @@ export default function ServiceOrBlogPage({ params }) {
 
               return (
                 hasCaseStudies && (
-                  <section
-                    style={{
-                      ...styles.dynamicSection,
-                      ...styles.caseStudySection,
-                    }}
-                  >
+                  <section className={`${styles.dynamicSection} ${styles.caseStudySection}`}>
                     <div className="container">
                       {/* --- MODIFIED: Conditional Title (based on hasCaseStudies) --- */}
                       {hasCaseStudies && (
@@ -2124,8 +1657,7 @@ export default function ServiceOrBlogPage({ params }) {
                                               >
                                                 <Icons.XCircle
                                                   size={18}
-                                                  className="text-danger flex-shrink-0"
-                                                  style={styles.listGroupIcon}
+                                                  className={`text-danger flex-shrink-0 ${styles.listGroupIcon}`}
                                                 />{" "}
                                                 <span>{item}</span>
                                               </li>
@@ -2157,8 +1689,7 @@ export default function ServiceOrBlogPage({ params }) {
                                                 >
                                                   <Icons.ArrowRightCircle
                                                     size={18}
-                                                    className="text-primary flex-shrink-0"
-                                                    style={styles.listGroupIcon}
+                                                    className={`text-primary flex-shrink-0 ${styles.listGroupIcon}`}
                                                   />{" "}
                                                   <span>{item}</span>
                                                 </li>
@@ -2187,8 +1718,7 @@ export default function ServiceOrBlogPage({ params }) {
                                               >
                                                 <Icons.CheckCircle
                                                   size={18}
-                                                  className="text-success flex-shrink-0"
-                                                  style={styles.listGroupIcon}
+                                                  className={`text-success flex-shrink-0 ${styles.listGroupIcon}`}
                                                 />{" "}
                                                 <span>{item}</span>
                                               </li>
@@ -2221,12 +1751,7 @@ export default function ServiceOrBlogPage({ params }) {
             {/* Benefits Section (List + CTA) */}
             {data.benefits &&
               (isNonEmptyArray(data.benefits.list) || data.benefits.cta) && (
-                <section
-                  style={{
-                    ...styles.dynamicSection,
-                    ...styles.dynamicSectionBgAccent,
-                  }}
-                >
+                <section className={`${styles.dynamicSection} ${styles.dynamicSectionBgAccent}`}>
                   <div className="container">
                     {/* --- MODIFIED: Conditional Title --- */}
                     {(isNonEmptyArray(data.benefits.list) ||
@@ -2245,8 +1770,7 @@ export default function ServiceOrBlogPage({ params }) {
                               >
                                 <Icons.CheckSquare
                                   size={20}
-                                  className="text-success flex-shrink-0"
-                                  style={styles.listGroupIcon}
+                                  className={`text-success flex-shrink-0 ${styles.listGroupIcon}`}
                                 />
                                 <span>{item}</span>
                               </li>
@@ -2277,7 +1801,7 @@ export default function ServiceOrBlogPage({ params }) {
             {data.visualTools &&
               (isNonEmptyArray(data.visualTools.items) ||
                 isNonEmptyString(data.visualTools.introText)) && (
-                <section style={styles.dynamicSection} className="text-center">
+                <section className={`${styles.dynamicSection} text-center`}>
                   {/* --- MODIFIED: Conditional Title --- */}
                   {(isNonEmptyArray(data.visualTools.items) ||
                     isNonEmptyString(data.visualTools.introText)) &&
@@ -2305,12 +1829,7 @@ export default function ServiceOrBlogPage({ params }) {
                         return (
                         <div key={index} className={colClass}>
                           <div
-                            style={{
-                              ...styles.infoCard,
-                              ...(hoveredCard === `tool-${index}`
-                                ? styles.infoCardHover
-                                : {}),
-                            }}
+                            className={`${styles.infoCard} ${hoveredCard === `tool-${index}` ? styles.infoCardHover : ""}` }
                             onMouseEnter={() => setHoveredCard(`tool-${index}`)}
                             onMouseLeave={() => setHoveredCard(null)}
                           >
@@ -2318,13 +1837,13 @@ export default function ServiceOrBlogPage({ params }) {
                               <img
                                 src={tool.img}
                                 alt={tool.title}
-                                style={styles.infoCardImage}
+                                className={styles.infoCardImage}
                               />
                             )}
                             {tool.icon && getIcon(tool.icon)}
-                            <h5 style={styles.infoCardTitle}>{tool.title}</h5>
+                            <h5 className={styles.infoCardTitle}>{tool.title}</h5>
                             {tool.desc && (
-                              <p style={styles.infoCardText}>{tool.desc}</p>
+                              <p className={styles.infoCardText}>{tool.desc}</p>
                             )}
                           </div>
                         </div>
@@ -2336,13 +1855,7 @@ export default function ServiceOrBlogPage({ params }) {
 
             {/* Layout Types Section (Similar to Visual Tools) */}
             {data.layoutTypes && isNonEmptyArray(data.layoutTypes.items) && (
-              <section
-                style={{
-                  ...styles.dynamicSection,
-                  ...styles.dynamicSectionBgLight,
-                }}
-                className="text-center"
-              >
+              <section className={`${styles.dynamicSection} ${styles.dynamicSectionBgLight} text-center`}>
                 {/* --- MODIFIED: Conditional Title --- */}
                 {isNonEmptyArray(data.layoutTypes.items) &&
                   renderSectionTitle(data.layoutTypes.title || "Layout Types")}
@@ -2358,12 +1871,7 @@ export default function ServiceOrBlogPage({ params }) {
                     return (
                     <div key={index} className={colClass}>
                       <div
-                        style={{
-                          ...styles.infoCard,
-                          ...(hoveredCard === `layout-${index}`
-                            ? styles.infoCardHover
-                            : {}),
-                        }}
+                        className={`${styles.infoCard} ${hoveredCard === `layout-${index}` ? styles.infoCardHover : ""}` }
                         onMouseEnter={() => setHoveredCard(`layout-${index}`)}
                         onMouseLeave={() => setHoveredCard(null)}
                       >
@@ -2371,13 +1879,13 @@ export default function ServiceOrBlogPage({ params }) {
                           <img
                             src={layout.img}
                             alt={layout.title}
-                            style={styles.infoCardImage}
+                            className={styles.infoCardImage}
                           />
                         )}
                         {layout.icon && getIcon(layout.icon)}
-                        <h5 style={styles.infoCardTitle}>{layout.title}</h5>
+                        <h5 className={styles.infoCardTitle}>{layout.title}</h5>
                         {layout.desc && (
-                          <p style={styles.infoCardText}>{layout.desc}</p>
+                          <p className={styles.infoCardText}>{layout.desc}</p>
                         )}
                       </div>
                     </div>
@@ -2390,7 +1898,7 @@ export default function ServiceOrBlogPage({ params }) {
             {data.agvTypes &&
               (isNonEmptyArray(data.agvTypes.items) ||
                 isNonEmptyString(data.agvTypes.introText)) && (
-                <section style={styles.dynamicSection} className="text-center">
+                <section className={`${styles.dynamicSection} text-center`}>
                   {/* --- MODIFIED: Conditional Title --- */}
                   {(isNonEmptyArray(data.agvTypes.items) ||
                     isNonEmptyString(data.agvTypes.introText)) &&
@@ -2416,12 +1924,7 @@ export default function ServiceOrBlogPage({ params }) {
                         return (
                         <div key={index} className={colClass}>
                           <div
-                            style={{
-                              ...styles.infoCard,
-                              ...(hoveredCard === `agv-${index}`
-                                ? styles.infoCardHover
-                                : {}),
-                            }}
+                            className={`${styles.infoCard} ${hoveredCard === `agv-${index}` ? styles.infoCardHover : ""}` }
                             onMouseEnter={() => setHoveredCard(`agv-${index}`)}
                             onMouseLeave={() => setHoveredCard(null)}
                           >
@@ -2429,13 +1932,13 @@ export default function ServiceOrBlogPage({ params }) {
                               <img
                                 src={agv.img}
                                 alt={agv.title}
-                                style={styles.infoCardImage}
+                                className={styles.infoCardImage}
                               />
                             )}
                             {agv.icon && getIcon(agv.icon)}
-                            <h5 style={styles.infoCardTitle}>{agv.title}</h5>
+                            <h5 className={styles.infoCardTitle}>{agv.title}</h5>
                             {agv.desc && (
-                              <p style={styles.infoCardText}>{agv.desc}</p>
+                              <p className={styles.infoCardText}>{agv.desc}</p>
                             )}
                           </div>
                         </div>
@@ -2447,13 +1950,7 @@ export default function ServiceOrBlogPage({ params }) {
 
             {/* AGV Applications Section (Grid of Cards with Icons) */}
             {data.applications && isNonEmptyArray(data.applications.items) && (
-              <section
-                style={{
-                  ...styles.dynamicSection,
-                  ...styles.dynamicSectionBgLight,
-                }}
-                className="text-center"
-              >
+              <section className={`${styles.dynamicSection} ${styles.dynamicSectionBgLight} text-center`}>
                 {/* --- MODIFIED: Conditional Title --- */}
                 {isNonEmptyArray(data.applications.items) &&
                   renderSectionTitle(data.applications.title || "Applications")}
@@ -2469,19 +1966,14 @@ export default function ServiceOrBlogPage({ params }) {
                     return (
                     <div key={index} className={colClass}>
                       <div
-                        style={{
-                          ...styles.infoCard,
-                          ...(hoveredCard === `app-${index}`
-                            ? styles.infoCardHover
-                            : {}),
-                        }}
+                        className={`${styles.infoCard} ${hoveredCard === `app-${index}` ? styles.infoCardHover : ""}` }
                         onMouseEnter={() => setHoveredCard(`app-${index}`)}
                         onMouseLeave={() => setHoveredCard(null)}
                       >
                         {app.icon && getIcon(app.icon)}
-                        <h5 style={styles.infoCardTitle}>{app.title}</h5>
+                        <h5 className={styles.infoCardTitle}>{app.title}</h5>
                         {app.desc && (
-                          <p style={styles.infoCardText}>{app.desc}</p>
+                          <p className={styles.infoCardText}>{app.desc}</p>
                         )}
                       </div>
                     </div>
@@ -2524,8 +2016,7 @@ export default function ServiceOrBlogPage({ params }) {
                 return (
                   <section
                     key={secIdx}
-                    style={styles.dynamicSection}
-                    className="text-center my-12 sm:my-16"
+                    className={`${styles.dynamicSection} text-center my-12 sm:my-16`}
                   >
                     {renderSectionTitle(title)}
 
@@ -2619,13 +2110,7 @@ export default function ServiceOrBlogPage({ params }) {
             {data.coreConcepts &&
               (data.coreConcepts.image ||
                 isNonEmptyArray(data.coreConcepts.items)) && (
-                <section
-                  style={{
-                    ...styles.dynamicSection,
-                    ...styles.dynamicSectionBgAccent,
-                  }}
-                  className="text-center"
-                >
+                <section className={`${styles.dynamicSection} ${styles.dynamicSectionBgAccent} text-center`}>
                   {/* --- MODIFIED: Conditional Title --- */}
                   {(data.coreConcepts.image ||
                     isNonEmptyArray(data.coreConcepts.items)) &&
@@ -2647,14 +2132,14 @@ export default function ServiceOrBlogPage({ params }) {
                       {data.coreConcepts.items.map((concept, index) => (
                         <div key={index} className="col-md-6">
                           <div
-                            style={{ ...styles.infoCard, textAlign: "justify" }}
+                            className={styles.infoCard} style={{ textAlign: "justify" }}
                           >
                             {concept.icon && getIcon(concept.icon)}
-                            <h5 style={styles.infoCardTitle}>
+                            <h5 className={styles.infoCardTitle}>
                               {concept.title}
                             </h5>
                             {concept.desc && (
-                              <p style={styles.infoCardText}>{concept.desc}</p>
+                              <p className={styles.infoCardText}>{concept.desc}</p>
                             )}
                           </div>
                         </div>
@@ -2667,13 +2152,7 @@ export default function ServiceOrBlogPage({ params }) {
             {/* Clients Section (Generic Image) */}
             {data.clients &&
               (data.clients.image || isNonEmptyString(data.clients.text)) && (
-                <section
-                  style={{
-                    ...styles.dynamicSection,
-                    ...styles.dynamicSectionBgLight,
-                  }}
-                  className="text-center"
-                >
+                <section className={`${styles.dynamicSection} ${styles.dynamicSectionBgLight} text-center`}>
                   {/* --- MODIFIED: Conditional Title --- */}
                   {(data.clients.image ||
                     isNonEmptyString(data.clients.text)) &&
@@ -2709,7 +2188,7 @@ export default function ServiceOrBlogPage({ params }) {
 
             {/* FAQ Section */}
             {data.faq && isNonEmptyArray(data.faq.items) && (
-              <section style={styles.dynamicSection}>
+              <section className={styles.dynamicSection}>
                 {/* --- MODIFIED: Conditional Title --- */}
                 {isNonEmptyArray(data.faq.items) && (
                   <div className="text-center">
@@ -2718,18 +2197,18 @@ export default function ServiceOrBlogPage({ params }) {
                     )}
                   </div>
                 )}
-                <div style={styles.faqContainer}>
+                <div className={styles.faqContainer}>
                   {data.faq.items.map(
                     (faqItem, index) =>
                       // Render FAQ item only if question exists
                       isNonEmptyString(faqItem.question) && (
-                        <div key={index} style={styles.faqItem}>
+                        <div key={index} className={styles.faqItem}>
                           <div
-                            style={styles.faqQuestion}
+                            className={styles.faqQuestion}
                             onClick={() => toggleFAQ(index)}
                           >
                             <span>{faqItem.question}</span>
-                            <span style={styles.faqToggle}>
+                            <span className={styles.faqToggle}>
                               {openFAQs[index] ? (
                                 <Icons.Minus size={20} />
                               ) : (
@@ -2739,7 +2218,7 @@ export default function ServiceOrBlogPage({ params }) {
                           </div>
                           {openFAQs[index] &&
                             isNonEmptyString(faqItem.answer) && (
-                              <div style={styles.faqAnswer}>
+                              <div className={styles.faqAnswer}>
                                 {renderParagraphs(faqItem.answer)}
                               </div>
                             )}
@@ -2754,7 +2233,7 @@ export default function ServiceOrBlogPage({ params }) {
           // ==================================================
           // SIMPLE CONTENT FOR NON-DETAILED PAGES
           // ==================================================
-          <div style={styles.simpleContent}>
+          <div className={styles.simpleContent}>
             <h2 className="mb-4 fw-bold text-center">{data.title}</h2>
             <div className="mb-4 fs-5">
               {renderParagraphs(

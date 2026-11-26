@@ -1,0 +1,383 @@
+/* components/layout/footer/Footer.module.css */
+
+.siteFooterTwo {
+  position: relative;
+  display: block;
+  background-color: var(--elitecons-black, #001659);
+  overflow: hidden;
+  z-index: 1;
+  font-family: var(--font-poppins), 'Poppins', sans-serif !important;
+}
+
+.siteFooterTwoShape {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  opacity: 0.10;
+  z-index: -1;
+}
+
+.topSection {
+  position: relative;
+  display: block;
+  padding: 80px 0 96px;
+}
+
+.topInner {
+  position: relative;
+  display: block;
+}
+
+.aboutColumn {
+  position: relative;
+  display: block;
+}
+
+.logoBox {
+  position: relative;
+  display: block;
+  margin-bottom: 29px;
+}
+
+.aboutText {
+  color: var(--elitecons-white, #fff);
+  font-size: 18px !important;
+  line-height: 1.6;
+}
+
+.socialLinks {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 26px;
+  margin-bottom: 45px;
+}
+
+.socialLinks a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px !important;
+  color: var(--elitecons-white, #fff);
+  transition: color 300ms ease;
+}
+
+.socialLinks a:hover {
+  color: var(--elitecons-base, #FF5E14);
+}
+
+.socialLinks a + a {
+  margin-left: 25px;
+}
+
+.aboutForm {
+  position: relative;
+  display: block;
+}
+
+.aboutInputBox {
+  position: relative;
+  display: block;
+}
+
+.aboutInputBox input[type="email"] {
+  height: 60px;
+  width: 100%;
+  background-color: #09316F;
+  outline: none;
+  font-size: 17px !important;
+  color: var(--elitecons-white, #fff);
+  font-weight: 400;
+  border: none;
+  padding-right: 70px;
+  padding-left: 20px;
+}
+
+.aboutInputBox input[type="email"]::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.aboutBtn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  border: none;
+  bottom: 0;
+  width: 60px;
+  background-color: var(--elitecons-base, #FF5E14);
+  border-radius: 0;
+  transition: all 500ms ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px !important;
+  cursor: pointer;
+}
+
+.aboutBtn:hover {
+  background-color: var(--elitecons-white, #fff);
+}
+
+.aboutBtn span {
+  position: relative;
+  display: inline-block;
+  font-size: 18px;
+  color: var(--elitecons-white, #fff);
+  transition: all 500ms ease;
+}
+
+.aboutBtn:hover span {
+  color: var(--elitecons-base, #FF5E14);
+}
+
+.serviceColumn {
+  position: relative;
+  display: block;
+  margin-left: 100px;
+}
+
+.titleBox {
+  position: relative;
+  display: block;
+  margin-bottom: 41px;
+  margin-top: 13px;
+}
+
+.widgetTitle {
+  font-size: 24px !important;
+  font-weight: 700;
+  line-height: 36px;
+  color: var(--elitecons-white, #fff);
+  margin: 0;
+}
+
+.serviceList {
+  position: relative;
+  display: block;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.serviceList > li {
+  position: relative;
+  display: block;
+  font-size: 17px !important;
+}
+
+.serviceList > li + li {
+  margin-top: 15px;
+}
+
+.serviceList > li > a {
+  color: var(--elitecons-white, #fff);
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 17px !important;
+  transition: color 300ms ease;
+  text-decoration: none;
+}
+
+.serviceList > li > a > span {
+  font-size: 13px;
+  color: var(--elitecons-base, #FF5E14);
+}
+
+.serviceList > li > a:hover {
+  color: var(--elitecons-base, #FF5E14);
+}
+
+.linksColumn {
+  position: relative;
+  display: block;
+  margin-left: 55px;
+}
+
+.contactColumn {
+  position: relative;
+  display: block;
+}
+
+.contactList {
+  position: relative;
+  display: block;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contactList > li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-size: 17px !important;
+}
+
+.contactList > li + li {
+  margin-top: 17px;
+}
+
+.contactList :global(.icon) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.contactList :global(.icon) span {
+  position: relative;
+  display: inline-block;
+  font-size: 20px;
+  color: var(--elitecons-base, #FF5E14);
+}
+
+.contactList :global(.content) {
+  position: relative;
+  display: block;
+  margin-left: 15px;
+}
+
+.contactList :global(.content) > p {
+  color: var(--elitecons-white, #fff);
+  font-weight: 700;
+  margin-top: 3px;
+  margin-bottom: 0;
+  font-size: 17px !important;
+  line-height: 1.5;
+}
+
+.contactList :global(.content) > p > a {
+  color: var(--elitecons-white, #fff);
+  font-size: 17px !important;
+  text-decoration: none;
+  transition: color 300ms ease;
+}
+
+.contactList :global(.content) > p > a:hover {
+  color: var(--elitecons-base, #FF5E14);
+}
+
+.bottomSection {
+  position: relative;
+  display: block;
+  border-top: 1px solid #09316F;
+}
+
+.bottomInner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 31px 0 31px;
+  gap: 15px;
+}
+
+.bottomText {
+  color: var(--elitecons-white, #fff);
+  font-size: 15px !important;
+  margin: 0;
+}
+
+.bottomMenu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.bottomMenu > li {
+  position: relative;
+  display: block;
+  font-size: 15px !important;
+}
+
+.bottomMenu > li + li {
+  margin-left: 30px;
+}
+
+.bottomMenu > li > a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: var(--elitecons-white, #fff);
+  font-size: 15px !important;
+  transition: all 500ms ease;
+  text-decoration: none;
+}
+
+.bottomMenu > li > a:hover {
+  color: var(--elitecons-base, #FF5E14);
+}
+
+/* Responsive Rules Matching elitecons-responsive.css */
+@media only screen and (min-width: 1200px) and (max-width: 1319px) {
+  .serviceColumn {
+    margin-left: 50px;
+  }
+}
+
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+  .serviceColumn {
+    margin-left: 0;
+  }
+  .linksColumn {
+    margin-left: 0;
+    padding-top: 35px;
+  }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+  .serviceColumn {
+    margin-left: 0;
+  }
+  .linksColumn {
+    margin-left: 0;
+    padding-top: 35px;
+  }
+  .contactColumn {
+    padding-top: 35px;
+  }
+  .bottomInner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .serviceColumn {
+    margin-left: 0;
+    padding-top: 39px;
+  }
+  .linksColumn {
+    margin-left: 0;
+    padding-top: 35px;
+  }
+  .contactColumn {
+    padding-top: 35px;
+  }
+  .bottomInner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .bottomMenu {
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 15px;
+    gap: 8px;
+  }
+  .bottomMenu > li + li {
+    margin-left: 0;
+  }
+}

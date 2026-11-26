@@ -5,6 +5,7 @@ import { Autoplay, Navigation, Pagination } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
 import { useState, useCallback, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import styles from './Awards.module.css';
 
 // Awards data array
 const awardsData = [
@@ -284,39 +285,6 @@ export default function Awards() {
 
   return (
     <>
-      <style jsx global>{`
-        .awards-carousel .swiper-slide {
-          opacity: 0.5;
-          transition: opacity 0.4s ease, transform 0.4s ease;
-        }
-        @media (max-width: 767px) {
-          .awards-carousel .swiper-slide-active {
-            opacity: 1;
-          }
-        }
-        @media (min-width: 768px) and (max-width: 1023px) {
-          .awards-carousel .swiper-slide-active,
-          .awards-carousel .swiper-slide-next {
-            opacity: 1;
-          }
-        }
-        @media (min-width: 1024px) {
-          .awards-carousel .swiper-slide-active,
-          .awards-carousel .swiper-slide-prev,
-          .awards-carousel .swiper-slide-next {
-            opacity: 1;
-          }
-        }
-        @media (min-width: 1280px) {
-          .awards-carousel .swiper-slide-active,
-          .awards-carousel .swiper-slide-prev,
-          .awards-carousel .swiper-slide-next,
-          .awards-carousel .swiper-slide-next + .swiper-slide {
-            opacity: 0.95;
-          }
-        }
-      `}</style>
-
       {/* Lightbox Overlay */}
       {lightboxImg && isDesktop && (
         <Lightbox imageSrc={lightboxImg} onClose={closeLightbox} />
@@ -466,7 +434,7 @@ export default function Awards() {
           </div>
 
           <div className="project-two__bottom" style={{ marginTop: "32px", width: "100%" }}>
-            <Swiper {...swiperOptions} className="thm-swiper__slider swiper-container awards-carousel">
+            <Swiper {...swiperOptions} className={`thm-swiper__slider swiper-container awards-carousel ${styles.awardsCarousel}`}>
               {awardsData.map((award, index) => (
                 <SwiperSlide key={award.id}>
                   <AwardCard award={award} index={index} onImageClick={openLightbox} />

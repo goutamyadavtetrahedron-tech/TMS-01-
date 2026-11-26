@@ -1,5 +1,6 @@
 'use client'
 import Layout from "@/components/layout/Layout"
+import styles from "./OurTeam.module.css"
 
 // Data array for team members with bios and highlights
 const teamMembersData = [
@@ -43,11 +44,11 @@ export default function Home() {
             <Layout headerStyle={6} footerStyle={6} breadcrumbTitle="Our Leaders">
                 <section className="team-page">
                     <div className="container">
-                        <div className="team-grid">
+                        <div className={styles.teamGrid}>
                             {teamMembersData.map((member) => (
                                 <div
                                     key={member.id}
-                                    className="mycard-team-one__single"
+                                    className={styles.teamCard}
                                     ref={node => {
                                         if (node) {
                                             node.style.setProperty("display", "flex", "important");
@@ -89,7 +90,7 @@ export default function Home() {
                                     }}
                                     >
                                         {/* Image Area */}
-                                        <div className="mycard-team-one__img" 
+                                        <div className={styles.teamImg} 
                                          ref={node => {
                                                         if (node) {
                                                             node.style.setProperty("borderRadius", "32px", "important");
@@ -194,132 +195,6 @@ export default function Home() {
                     </div>
                 </section>
             </Layout>
-
-            <style jsx global>{`
-                .team-grid {
-                    display: grid;
-                    grid-template-columns: repeat(2, 1fr);
-                    gap: 32px;
-                    max-width: 1200px;
-                    margin: 0 auto;
-                    border-radius: 32px !important;
-                }
-
-                @media (max-width: 1200px) {
-                    .team-grid {
-                        max-width: 1000px;
-                        border-radius: 32px !important;
-                    }
-                }
-
-                @media (max-width: 900px) {
-                    .team-grid {
-                        grid-template-columns: 1fr;
-                        max-width: 600px;
-                        border-radius: 32px !important;
-                    }
-                }
-
-                @media (max-width: 600px) {
-                    .team-grid {
-                        grid-template-columns: 1fr;
-                        gap: 18px;
-                        max-width: 98vw;
-                        padding: 0 2vw;
-                        border-radius: 32px !important;
-                    }
-                    .mycard-team-one__single {
-                        max-width: 98vw !important;
-                        min-width: 0 !important;
-                        border-radius: 32px !important;
-                        padding: 0 !important;
-                    }
-                }
-
-                .mycard-team-one__single {
-                    max-width: 540px !important;
-                    min-width: 400px !important;
-                    width: 100% !important;
-                    margin: 0 auto !important;
-                    border-radius: 32px !important;
-                    transition: box-shadow 0.2s;
-                }
-
-                @media (max-width: 1200px) {
-                    .mycard-team-one__single {
-                        border-radius: 32px !important;
-                    }
-                }
-                @media (max-width: 900px) {
-                    .mycard-team-one__single {
-                        border-radius: 32px !important;
-                    }
-                }
-                @media (max-width: 600px) {
-                    .mycard-team-one__single {
-                        min-width: 0 !important;
-                        border-radius: 32px !important;
-                    }
-                }
-
-                .mycard-team-one__img {
-                    position: relative;
-                    background: linear-gradient(135deg, #3023AE, #8549B2);
-                    border-radius: 32px !important;
-                    overflow: hidden;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    min-height: 220px;
-                    max-height: 320px;
-                }
-
-                @media (max-width: 1200px) {
-                    .mycard-team-one__img {
-                        border-radius: 32px !important;
-                    }
-                }
-                @media (max-width: 900px) {
-                    .mycard-team-one__img {
-                        border-radius: 32px !important;
-                    }
-                }
-                @media (max-width: 600px) {
-                    .mycard-team-one__img {
-                        border-radius: 32px !important;
-                        min-height: 140px;
-                        max-height: 180px;
-                    }
-                }
-
-                .mycard-team-one__img img {
-                    width: 100%;
-                    height: auto;
-                    max-height: 320px;
-                    object-fit: contain;
-                    object-position: center;
-                    background: #fff;
-                    display: block;
-                    border-radius: 32px !important;
-                }
-
-                @media (max-width: 1200px) {
-                    .mycard-team-one__img img {
-                        border-radius: 32px !important;
-                    }
-                }
-                @media (max-width: 900px) {
-                    .mycard-team-one__img img {
-                        border-radius: 32px !important;
-                    }
-                }
-                @media (max-width: 600px) {
-                    .mycard-team-one__img img {
-                        border-radius: 32px !important;
-                        max-height: 180px;
-                    }
-                }
-            `}</style>
         </>
     )
 }

@@ -1,0 +1,127 @@
+/* app/our-team/OurTeam.module.css */
+
+.teamGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+  border-radius: 32px !important;
+}
+
+@media (max-width: 1200px) {
+  .teamGrid {
+    max-width: 1000px;
+    border-radius: 32px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .teamGrid {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+    border-radius: 32px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .teamGrid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    max-width: 98vw;
+    padding: 0 2vw;
+    border-radius: 32px !important;
+  }
+}
+
+.teamCard {
+  max-width: 540px !important;
+  min-width: 400px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  border-radius: 32px !important;
+  transition: box-shadow 0.2s;
+}
+
+@media (max-width: 1200px) {
+  .teamCard {
+    border-radius: 32px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .teamCard {
+    border-radius: 32px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .teamCard {
+    max-width: 98vw !important;
+    min-width: 0 !important;
+    border-radius: 32px !important;
+    padding: 0 !important;
+  }
+}
+
+.teamImg {
+  position: relative;
+  background: linear-gradient(135deg, #3023AE, #8549B2);
+  border-radius: 32px !important;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  max-height: 320px;
+}
+
+@media (max-width: 1200px) {
+  .teamImg {
+    border-radius: 32px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .teamImg {
+    border-radius: 32px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .teamImg {
+    border-radius: 32px !important;
+    min-height: 140px;
+    max-height: 180px;
+  }
+}
+
+.teamImg img {
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  object-fit: contain;
+  object-position: center;
+  background: #fff;
+  display: block;
+  border-radius: 32px !important;
+}
+
+@media (max-width: 1200px) {
+  .teamImg img {
+    border-radius: 32px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .teamImg img {
+    border-radius: 32px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .teamImg img {
+    border-radius: 32px !important;
+    max-height: 180px;
+  }
+}

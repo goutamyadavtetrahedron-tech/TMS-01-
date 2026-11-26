@@ -1,0 +1,450 @@
+/* app/[slug]/DynamicConsulting.module.css */
+
+.banner {
+  position: relative;
+  min-height: 100vh;
+  height: auto;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  margin-bottom: 50px;
+}
+
+.bannerImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+  z-index: 1;
+}
+
+.bannerContent {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  width: 90%;
+  max-width: 1100px;
+  padding: 20px;
+  background-color: rgba(5, 6, 6, 0.28);
+  border-radius: 8px;
+}
+
+.sectionTitle {
+  font-weight: 700;
+  margin-bottom: 2.5rem;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+  color: #002244;
+}
+
+.sectionTitleAfter {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: #ff5722;
+}
+
+.featureCard {
+  transition: all 0.3s ease;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  height: 100%;
+  padding: 1.5rem;
+  border: 1px solid #e9ecef;
+  display: flex;
+  flex-direction: column;
+}
+
+.featureCard:hover,
+.featureCardHover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.featureCardContent {
+  padding-left: 40px;
+  text-align: left;
+}
+
+.pillarsTab {
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 0.25rem;
+  padding: 1rem;
+  height: 100%;
+  text-align: left;
+  font-weight: 500;
+  border-bottom: none;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.pillarsTabActive {
+  background-color: #002244;
+  color: white;
+  border-color: #002244;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.pillarsTabContainer {
+  border-bottom: 1px solid #dee2e6;
+}
+
+.pillarsContent {
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+  border-top: none;
+  border-radius: 0 0 0.25rem 0.25rem;
+  padding: 1.5rem;
+  height: 100%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.ctaButton {
+  background-color: #ff5722;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  color: white !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.ctaButton:hover,
+.ctaButtonHover {
+  background-color: #e64a19 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(230, 74, 25, 0.4);
+  color: white !important;
+}
+
+.industryImageContainer {
+  overflow: hidden;
+  border-radius: 8px;
+  position: relative;
+  background-color: #eee;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  height: auto;
+}
+
+.industryImage {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  display: block;
+}
+
+.industryImageContainer:hover,
+.industryImageHover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.certificationSection {
+  background-color: #eef4f8;
+  padding: 3rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 3rem;
+}
+
+.caseStudySection {
+  background-color: #fff;
+  padding: 3rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 3rem;
+  border: 1px solid #e9ecef;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+}
+
+.stepItem {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+}
+
+.stepNumber {
+  background-color: #002244;
+  color: white;
+  min-width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 1rem;
+  flex-shrink: 0;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.simpleContent {
+  padding: 50px;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  margin-bottom: 40px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.faqContainer {
+  max-width: 800px;
+  margin: auto;
+  padding: 0 15px;
+}
+
+.faqItem {
+  border-bottom: 1px solid #eee;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+}
+
+.faqQuestion {
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #333;
+}
+
+.faqAnswer {
+  margin-top: 12px;
+  color: #555;
+  padding-left: 25px;
+  line-height: 1.6;
+}
+
+.faqToggle {
+  font-size: 1.2em;
+  margin-right: 10px;
+  color: #002244;
+}
+
+.comparisonTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #dee2e6;
+}
+
+.comparisonTableThTd {
+  border-bottom: 1px solid #dee2e6;
+  padding: 0.85rem 1rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.comparisonTableTh {
+  background-color: #e9ecef;
+  font-weight: 600;
+  color: #333;
+  border-bottom-width: 2px;
+}
+
+.comparisonTableTrOdd {
+  background-color: #f8f9fa;
+}
+
+.comparisonTableTrLastTd {
+  border-bottom: none;
+}
+
+.comparisonTableTdFirst {
+  border-left: none;
+}
+
+.comparisonTableTdLast {
+  border-right: none;
+}
+
+.infoCard {
+  background-color: #fff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e9ecef;
+  height: 100%;
+  text-align: center;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.infoCard:hover,
+.infoCardHover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.infoCardImage {
+  max-width: 100%;
+  height: 150px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.infoCardTitle {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  color: #002244;
+  flex-grow: 1;
+}
+
+.infoCardText {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+.iconWrapper {
+  background-color: rgba(0, 34, 68, 0.08);
+  border-radius: 14px;
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  color: #002244;
+}
+
+.dynamicSection {
+  margin-bottom: 4rem;
+  padding: 2.5rem 0;
+}
+
+.dynamicSectionBgLight {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 3rem 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+}
+
+.dynamicSectionBgAccent {
+  background-color: #eef4f8;
+  border-radius: 8px;
+  padding: 3rem 1.5rem;
+}
+
+.listGroupIcon {
+  margin-right: 0.75rem;
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.toolsList {
+  list-style: none;
+  padding-left: 0;
+  text-align: center;
+  max-width: 960px;
+  margin: 1.5rem auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+.toolItem {
+  background-color: #fff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  padding: 0.75rem 1.4rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 500;
+  color: #1e293b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+}
+
+.comparisonPointsTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.comparisonPointsTh {
+  border: 1px solid #dee2e6;
+  padding: 0.75rem;
+  text-align: left;
+  background-color: #e9ecef;
+  font-weight: 600;
+  width: 25%;
+}
+
+.comparisonPointsTd {
+  border: 1px solid #dee2e6;
+  padding: 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  width: 37.5%;
+}
+
+.introSectionFlexContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 30px;
+  align-items: center;
+  margin-bottom: 4rem;
+  flex-wrap: wrap;
+}
+
+.introSectionContent {
+  flex: 2;
+  min-width: 300px;
+  max-width: 70%;
+  width: 100%;
+}
+
+.contactFormSide {
+  flex: 1;
+  min-width: 280px;
+  padding-top: 0;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .introSectionFlexContainer {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .introSectionContent {
+    max-width: 100%;
+    width: 100%;
+  }
+  .contactFormSide {
+    max-width: 100%;
+    width: 100%;
+    padding-top: 0;
+  }
+}

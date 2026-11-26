@@ -6,6 +6,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-fade";
+import styles from "./Banner.module.css";
 import { 
   ChevronLeft, 
   ChevronRight, 
@@ -118,42 +119,8 @@ export default function Banner() {
 
   return (
     <>
-      <style jsx global>{`
-        @keyframes heroFadeIn {
-          from {
-            opacity: 0;
-            transform: translateY(16px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        @keyframes tabProgress {
-          from {
-            width: 0%;
-          }
-          to {
-            width: 100%;
-          }
-        }
-
-        .tetra-hero-clean .swiper-slide-active .slide-content-anim {
-          animation: heroFadeIn 0.5s ease-out both;
-        }
-
-        .tetra-tab-progress-line {
-          animation: tabProgress ${SLIDE_DURATION}ms linear infinite;
-        }
-
-        .tetra-hero-clean.is-hovered .tetra-tab-progress-line {
-          animation-play-state: paused;
-        }
-      `}</style>
-
       <section 
-        className={`tetra-hero-clean relative w-full overflow-hidden bg-[#031538] text-white select-none ${isHovered ? 'is-hovered' : ''}`}
+        className={`${styles.heroClean} tetra-hero-clean relative w-full overflow-hidden bg-[#031538] text-white select-none ${isHovered ? `${styles.isHovered} is-hovered` : ''}`}
         aria-label="Tetrahedron Hero Showcase"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
@@ -237,7 +204,7 @@ export default function Banner() {
 
                 {/* Main Content Area */}
                 <div className="relative z-20 w-full h-full max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-12 flex items-center">
-                  <div className="w-full lg:w-[48%] xl:w-[46%] pb-12 pt-4 lg:py-0 text-left slide-content-anim">
+                  <div className={`w-full lg:w-[48%] xl:w-[46%] pb-12 pt-4 lg:py-0 text-left ${styles.slideContentAnim} slide-content-anim`}>
                     
                     {/* Clean Category Subtitle with Accent Dash (No bulky box) */}
                     <div className="flex items-center gap-2.5 mb-2.5">
@@ -358,7 +325,7 @@ export default function Banner() {
                       <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#ff5e14]/30 overflow-hidden">
                         <div 
                           key={activeIndex} 
-                          className="tetra-tab-progress-line h-full bg-[#ff5e14]"
+                          className={`${styles.tabProgressLine} tetra-tab-progress-line h-full bg-[#ff5e14]`}
                         />
                       </div>
                     )}

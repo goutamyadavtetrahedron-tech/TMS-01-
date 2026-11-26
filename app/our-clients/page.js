@@ -3,6 +3,7 @@ import Layout from "@/components/layout/Layout"
 import Link from "next/link"
 import { useState } from 'react'
 import ContactForm from "@/components/ContactForm"
+import styles from "./OurClients.module.css"
 
 const clientsData = [
   {
@@ -160,84 +161,16 @@ export default function OurClients() {
 
   return (
     <>
-      <style jsx global>{`
-        .section-padding {
-          padding: 80px 0;
-        }
-        .section-bg-light {
-          background-color: #f7faff;
-        }
-        .client-card {
-          background: #fff;
-          border-radius: 10px;
-          box-shadow: 0 4px 24px rgba(0,0,0,0.07);
-          margin-bottom: 32px;
-          padding: 32px 28px 24px 28px;
-          transition: box-shadow 0.2s;
-        }
-        .client-card:hover {
-          box-shadow: 0 8px 32px rgba(0,0,0,0.13);
-        }
-        .client-title {
-          font-size: 1.25rem;
-          font-weight: 700;
-          margin-bottom: 8px;
-          color: #eb7434;
-        }
-        .client-company {
-          font-size: 1.1rem;
-          font-weight: 600;
-          margin-bottom: 6px;
-        }
-        .client-link {
-          color: #1a73e8;
-          font-size: 0.98rem;
-          margin-bottom: 10px;
-          display: inline-block;
-        }
-        .client-description {
-          font-size: 1rem;
-          color: #333;
-          margin-bottom: 0;
-        }
-        .clients-intro {
-          font-size: 1.2rem;
-          color: #333;
-          margin-bottom: 18px;
-        }
-        .clients-header {
-          font-size: 2.1rem;
-          font-weight: 700;
-          margin-bottom: 10px;
-          color: #222;
-        }
-        @media (max-width: 991px) {
-          .section-padding {
-            padding: 60px 0;
-          }
-          .clients-header {
-            font-size: 1.5rem;
-          }
-        }
-        @media (max-width: 767px) {
-          .section-padding {
-            padding: 40px 0;
-          }
-          .client-card {
-            padding: 20px 12px 16px 12px;
-          }
-        }
-      `}</style>
       <Layout headerStyle={6} footerStyle={6} breadcrumbTitle="Our Clients">
-        <section className="section-padding section-bg-light">
+        <section className={`${styles.sectionPadding} ${styles.sectionBgLight}`}>
           <div className="container">
             <div className="row justify-content-center mb-5">
               <div className="col-lg-10">
                 <div className="text-center">
-                  <h1 className="clients-header">
+                  <h1 className={styles.clientsHeader}>
                     Discover our contributions to our customers' business growth.
                   </h1>
-                  <p className="clients-intro">
+                  <p className={styles.clientsIntro}>
                     We’ve had the privilege of partnering with a diverse array of inspiring businesses driven by meaningful missions. Below, you’ll find a curated list of our top brand collaborations that we’re truly proud to showcase.
                   </p>
                 </div>
@@ -246,16 +179,16 @@ export default function OurClients() {
             <div className="row">
               {clientsData.map((client, idx) => (
                 <div className="col-lg-6" key={client.company + idx}>
-                  <div className="client-card">
-                    <div className="client-title">{client.title}</div>
-                    <div className="client-company">
+                  <div className={styles.clientCard}>
+                    <div className={styles.clientTitle}>{client.title}</div>
+                    <div className={styles.clientCompany}>
                       {client.company}
                       {client.website && (
                         <span>
                           {" "}
                           <a
                             href={client.website}
-                            className="client-link"
+                            className={styles.clientLink}
                             target="_blank"
                             rel="noopener noreferrer"
                           >
@@ -264,7 +197,7 @@ export default function OurClients() {
                         </span>
                       )}
                     </div>
-                    <div className="client-description">
+                    <div className={styles.clientDescription}>
                       {client.description}
                     </div>
                   </div>
@@ -274,7 +207,7 @@ export default function OurClients() {
           </div>
         </section>
         {/*Contact Two Start */}
-        <section className="contact-two contact-four section-padding">
+        <section className={`contact-two contact-four ${styles.sectionPadding}`}>
           <div className="container">
             <div className="row">
               <div className="col-lg-6">

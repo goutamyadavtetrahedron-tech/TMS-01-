@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useState } from 'react'
 import ContactForm from "@/components/ContactForm"
 import ContactFormModal from "@/components/ContactFormModal"
+import styles from "./AboutUs.module.css"
 
 
 export default function About() {
@@ -42,91 +43,10 @@ export default function About() {
 
     return (
       <>
-      {/* CSS for Font, Spacing, and Responsive Layout Improvements */}
-      <style jsx global>{`
-        /* 1. Apply Poppins Font Family */
-        /* body, h1, h2, h3, h4, h5, h6, p, a, span, li, input, textarea, button {
-            font-family: 'Poppins', sans-serif !important;
-        } */
-
-        /* 2. Standardized Section Padding */
-        .section-padding {
-            padding: 80px 0;
-        }
-        
-        /* 3. Helper class for light background sections */
-        .section-bg-light {
-            background-color: #f7faff;
-        }
-
-        /* 4. Custom Feature Box for the services section */
-        .feature-box {
-            background-color: #ffffff;
-            padding: 40px;
-            border-radius: 8px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
-            height: 100%;
-            transition: all 0.3s ease;
-        }
-
-        .cta-one__title{
-          font-size: 32px !important; /* Adjusted for better visibility */
-          font-weight: 700 !important; /* Ensure title is bold */
-        }
-
-        /* 5. Responsive Adjustments */
-        @media (max-width: 991px) {
-            .section-title__title {
-                font-size: 28px !important; /* Slightly smaller titles on tablets */
-            }
-            .section-padding {
-                padding: 60px 0; /* Reduced padding on tablets */
-            }
-            .about-one__right, .success-one__left, .faq-one__left {
-                margin-top: 30px; /* Add space when columns stack */
-            }
-            .contact-two__right {
-                margin-top: 40px;
-            }
-
-        }
-
-        @media (max-width: 767px) {
-            .section-title__title {
-                font-size: 24px !important; /* Smaller titles on mobile */
-            }
-            .section-padding {
-                padding: 50px 0; /* Further reduced padding on mobile */
-            }
-            /* Hide desktop-only line breaks */
-            .section-title__title br, .cta-one__title br {
-                display: none;
-            }
-            .about-one__right {
-                padding-left: 0 !important; /* Remove desktop padding */
-            }
-            .counter-two__single {
-                margin-bottom: 30px; /* Space between stacked counters */
-            }
-            .cta-one__form {
-                flex-direction: column; /* Stack form elements */
-                width: 100%;
-                max-width: 350px;
-                margin: 20px auto 0;
-            }
-            .cta-one__input-box {
-                margin-right: 0;
-                margin-bottom: 15px;
-            }
-        }
-
-        .cta-one__img img::before {
-          background: none !important;
-        }
-    `}</style>
         <Layout headerStyle={6} footerStyle={6} breadcrumbTitle="About Us">
+          <div className={styles.aboutPage}>
           {/* About Us Section Start */}
-          <section className="about-one section-padding">
+          <section className={`about-one ${styles.sectionPadding}`}>
             <div className="container">
               <div className="row align-items-center">
                 <div className="col-lg-6">
@@ -157,11 +77,11 @@ export default function About() {
           {/* About Us Section End */}
 
           {/* Core Services Section Start */}
-          <section className="section-padding section-bg-light">
+          <section className={`${styles.sectionPadding} ${styles.sectionBgLight}`}>
             <div className="container">
               <div className="row">
                 <div className="col-lg-6 mb-4 mb-lg-0">
-                  <div className="feature-box">
+                  <div className={styles.featureBox}>
                     <div className="section-title text-left" ref={node => { if (node) node.style.setProperty("margin-bottom", "10px", "important"); }}>
                       <h2 className="section-title__title"
                         ref={node => { if (node) { node.style.setProperty("font-size", "26px", "important"); } }}
@@ -175,7 +95,7 @@ export default function About() {
                   </div>
                 </div>
                 <div className="col-lg-6">
-                  <div className="feature-box">
+                  <div className={styles.featureBox}>
                     <div className="section-title text-left" ref={node => { if (node) node.style.setProperty("margin-bottom", "10px", "important"); }}>
                       <h2 className="section-title__title"
                         ref={node => { if (node) { node.style.setProperty("font-size", "26px", "important"); } }}
@@ -194,7 +114,7 @@ export default function About() {
           {/* Core Services Section End */}
 
           {/* Why Choose Us Section Start */}
-          <section className="contact-two section-padding">
+          <section className={`contact-two ${styles.sectionPadding}`}>
             <div className="container">
               <div className="row justify-content-center">
                 <div className="col-xl-10 col-lg-12">
@@ -223,7 +143,7 @@ export default function About() {
           {/* Why Choose Us Section End */}
 
           {/* Our Core Values (Accordion) Start */}
-          <section className="faq-one section-padding section-bg-light">
+          <section className={`faq-one ${styles.sectionPadding} ${styles.sectionBgLight}`}>
             <div className="container">
               <div className="section-title mb-5" style={{ textAlign: "justify" }}>
                 <h2 className="section-title__title"
@@ -332,7 +252,7 @@ export default function About() {
           {/* Counter Two End */}
           
           {/*Contact Two Start */}
-          <section className="contact-two contact-four section-padding">
+          <section className={`contact-two contact-four ${styles.sectionPadding}`}>
             <div className="container">
               <div className="row">
                 <div className="col-lg-6">
@@ -370,7 +290,7 @@ export default function About() {
           {/*Contact Two End */}
 
           {/* Success One Start */}
-          <section className="success-one section-padding">
+          <section className={`success-one ${styles.sectionPadding}`}>
             <div className="success-one__shape-1">
               <img src="assets/images/shapes/success-one-shape-1.png" alt="" />
             </div>
@@ -540,7 +460,7 @@ export default function About() {
           {/* Success One End */}
 
           {/*FAQ One Start*/}
-          <section className="faq-one faq-five section-padding">
+          <section className={`faq-one faq-five ${styles.sectionPadding}`}>
             <div className="container">
               <div className="row">
                 <div className="col-lg-6">
@@ -615,7 +535,7 @@ export default function About() {
                     node.style.setProperty('padding', '0 0 0 24px', 'important');
                 }}}
               >
-              <h3 className="cta-one__title"
+              <h3 className={`cta-one__title ${styles.ctaOneTitle}`}
                 style={{ marginBottom: "20px" }}
                 ref={node => {
                   if (node) {
@@ -681,6 +601,7 @@ export default function About() {
             </div>
           </section>
           {/*CTA One End*/}
+          </div>
         </Layout>
         <ContactFormModal
           open={isModalOpen}

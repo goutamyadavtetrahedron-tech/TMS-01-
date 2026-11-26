@@ -5,6 +5,7 @@ import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { ArrowLeft, ArrowRight, Quote, Star, CheckCircle2 } from "lucide-react";
 import ContactForm from "../ContactForm";
+import styles from "./Testimonial.module.css";
 
 const swiperOptions = {
   modules: [Autoplay, Pagination, Navigation],
@@ -59,27 +60,6 @@ export default function Testimonial() {
       className="relative w-full bg-slate-50/70 py-12 sm:py-16 lg:py-20 overflow-hidden"
       style={{ fontFamily: "var(--font-poppins, 'Poppins', sans-serif)" }}
     >
-      <style dangerouslySetInnerHTML={{ __html: `
-        .testimonial-swiper-pagination .swiper-pagination-bullet {
-          width: 7px;
-          height: 7px;
-          background: #cbd5e1;
-          opacity: 1;
-          border-radius: 9999px !important;
-          margin: 0 4px !important;
-          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-          cursor: pointer;
-        }
-        .testimonial-swiper-pagination .swiper-pagination-bullet-active {
-          width: 22px;
-          background: #2563eb;
-          border-radius: 9999px !important;
-        }
-        .testimonial-nav-btn {
-          border-radius: 9999px !important;
-        }
-      `}} />
-
       <div className="w-full max-w-[1360px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         
         {/* Section Header */}
@@ -179,7 +159,7 @@ export default function Testimonial() {
                   <button
                     type="button"
                     style={{ borderRadius: "9999px" }}
-                    className="testimonial-btn-prev testimonial-nav-btn group flex items-center justify-center w-10 h-10 border border-slate-200 bg-white text-slate-700 hover:bg-blue-600 hover:text-white hover:border-blue-600 hover:shadow-md hover:shadow-blue-600/20 transition-all duration-200 active:scale-95 cursor-pointer shadow-xs"
+                    className={`testimonial-btn-prev testimonial-nav-btn ${styles.testimonialNavBtn} group flex items-center justify-center w-10 h-10 border border-slate-200 bg-white text-slate-700 hover:bg-blue-600 hover:text-white hover:border-blue-600 hover:shadow-md hover:shadow-blue-600/20 transition-all duration-200 active:scale-95 cursor-pointer shadow-xs`}
                     aria-label="Previous Testimonial"
                   >
                     <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
@@ -188,7 +168,7 @@ export default function Testimonial() {
                   <button
                     type="button"
                     style={{ borderRadius: "9999px" }}
-                    className="testimonial-btn-next testimonial-nav-btn group flex items-center justify-center w-10 h-10 border border-slate-200 bg-white text-slate-700 hover:bg-blue-600 hover:text-white hover:border-blue-600 hover:shadow-md hover:shadow-blue-600/20 transition-all duration-200 active:scale-95 cursor-pointer shadow-xs"
+                    className={`testimonial-btn-next testimonial-nav-btn ${styles.testimonialNavBtn} group flex items-center justify-center w-10 h-10 border border-slate-200 bg-white text-slate-700 hover:bg-blue-600 hover:text-white hover:border-blue-600 hover:shadow-md hover:shadow-blue-600/20 transition-all duration-200 active:scale-95 cursor-pointer shadow-xs`}
                     aria-label="Next Testimonial"
                   >
                     <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -196,7 +176,7 @@ export default function Testimonial() {
                 </div>
 
                 {/* Swiper Animated Pill Bullets */}
-                <div className="testimonial-swiper-pagination flex items-center justify-center"></div>
+                <div className={`testimonial-swiper-pagination ${styles.testimonialPagination} flex items-center justify-center`}></div>
 
                 <div className="text-xs font-medium text-slate-400 hidden sm:block whitespace-nowrap">
                   Swipe or use arrows

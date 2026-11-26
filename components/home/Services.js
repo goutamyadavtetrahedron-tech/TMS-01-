@@ -6,6 +6,7 @@ import {
   FaMicrochip, FaTv, FaDoorOpen, FaFighterJet, FaOilCan, FaLaptopCode,
   FaCubes, FaIndustry, FaPlug, FaCogs, FaRobot, FaFlask, FaGem, FaTshirt
 } from "react-icons/fa";
+import styles from "./Services.module.css";
 
 const industries = [
   { icon: FaCarSide, text: "4W 2W OEMs", image: "/assets/images/industries/1.1.png" },
@@ -127,33 +128,11 @@ export default function IndustriesSection() {
 
   return (
     <section style={{ padding: "60px 20px", backgroundColor: "#f8fafc" }}>
-      <style jsx>{`
-        .industries-grid-7x3 {
-          display: grid;
-          gap: 14px;
-          width: 100%;
-        }
-        @media (min-width: 1024px) {
-          .industries-grid-7x3 {
-            grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
-          }
-        }
-        @media (min-width: 640px) and (max-width: 1023px) {
-          .industries-grid-7x3 {
-            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-          }
-        }
-        @media (max-width: 639px) {
-          .industries-grid-7x3 {
-            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-          }
-        }
-      `}</style>
       <div style={{ maxWidth: "1360px", margin: "0 auto", textAlign: "center" }}>
         <h2 style={{ fontSize: "32px", fontWeight: "700", fontFamily: "var(--font-poppins, 'Poppins', sans-serif)", color: "#0a1c4c", marginBottom: "24px" }}>
           INDUSTRIES WE SERVE
         </h2>
-        <div className="industries-grid-7x3">
+        <div className={`${styles.industriesGrid} industries-grid-7x3`}>
           {industries.map((item, index) => (
             <div
               key={index}
@@ -217,6 +196,7 @@ export default function IndustriesSection() {
       {selectedIndustry && (
         <div
           id="modalOverlay"
+          className={styles.modalOverlay}
           style={{
             position: "fixed",
             top: 0,
@@ -233,54 +213,12 @@ export default function IndustriesSection() {
             zIndex: "9999",
             opacity: 1,
             transition: "opacity 0.4s ease",
-            animationName: "fadeIn",
             animationDuration: "0.5s",
           }}
-          // onClick={(e) => {
-          //   if (e.target.id === "modalOverlay") {
-          //     setSelectedIndustry(null);
-          //   }
-          // }}
         >
-          <style>
-            {`
-        @keyframes fadeIn {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
-        @keyframes scaleIn {
-          from { transform: scale(0.8); opacity: 0; }
-          to { transform: scale(1); opacity: 1; }
-        }
-        @keyframes fadeOut {
-          from { opacity: 1; }
-          to { opacity: 0; }
-        }
-        @keyframes scaleOut {
-          from { transform: scale(1); opacity: 1; }
-          to { transform: scale(0.8); opacity: 0; }
-        }
-        ::placeholder {
-          color: #a0aec0;
-          opacity: 1;
-        }
-        #modalContent::-webkit-scrollbar {
-          width: 6px;
-        }
-        #modalContent::-webkit-scrollbar-track {
-          background: rgba(0,0,0,0.1);
-          border-radius: 3px;
-        }
-        #modalContent::-webkit-scrollbar-thumb {
-          background: rgba(76,81,191,0.3);
-          border-radius: 3px;
-        }
-        #modalContent::-webkit-scrollbar-thumb:hover {
-          background: rgba(76,81,191,0.5);
-        }
-      `}
-          </style>
           <div
+            id="modalContent"
+            className={styles.modalContent}
             style={{
               backgroundColor: "#f9f9ff",
               padding: "35px",
@@ -293,7 +231,6 @@ export default function IndustriesSection() {
               gap: "25px",
               boxShadow: "0 25px 50px rgba(76,81,191,0.25)",
               border: "1px solid rgba(255,255,255,0.9)",
-              animationName: "scaleIn",
               animationDuration: "0.5s",
               animationTimingFunction: "cubic-bezier(0.175, 0.885, 0.32, 1.275)",
               minHeight: "auto",
@@ -302,7 +239,6 @@ export default function IndustriesSection() {
               margin: "20px 0", // add margin for better spacing
             }}
             onClick={(e) => e.stopPropagation()}
-            id="modalContent"
           >
             <button
               onClick={() => {

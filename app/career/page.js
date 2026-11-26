@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Layout from "@/components/layout/Layout";
 import JobApplicationModal from "@/components/JobApplicationModal";
+import styles from "./Career.module.css";
 
 export default function CareerPage() {
   const [selectedOption, setSelectedOption] = useState("job");
@@ -82,19 +83,7 @@ export default function CareerPage() {
       </div>
 
       {/* Heading */}
-      <div
-        className="section-title text-center"
-        style={{}}
-        ref={el => {
-          if (el) {
-            el.style.setProperty("display", "flex", "important");
-            el.style.setProperty("justify-content", "center", "important");
-            el.style.setProperty("align-items", "center", "important");
-            el.style.setProperty("margin-top", "30px", "important");
-            el.style.setProperty("margin-bottom", "30px", "important");
-          }
-        }}
-      >
+      <div className={`section-title text-center ${styles.sectionTitleContainer}`}>
         <h4
           className="section-title__title"
           style={{ fontSize: "30px", margin: "0 auto" }}
@@ -109,26 +98,14 @@ export default function CareerPage() {
           {images.map((item, index) => (
             <div
               key={index}
-              className="col-xl-4 col-lg-4 col-md-6 col-sm-12 wow fadeInUp"
+              className={`col-xl-4 col-lg-4 col-md-6 col-sm-12 wow fadeInUp ${styles.careerImgCard}`}
               data-wow-delay={`${100 * (index + 1)}ms`}
-              style={{ ":hover": { borderRadius: "20px !important" } }}
-              ref={el => {
-                if (el) {
-                  el.style.setProperty("border-radius", "20px", "important");
-                }
-              }}
             >
-              <div className="services-four__single" style={{ ":hover": { borderRadius: "20px !important" } }}>
-                <div className="services-four__img" style={{ ":hover": { borderRadius: "20px !important" } }}>
+              <div className="services-four__single">
+                <div className="services-four__img">
                   <img
                     src={`/assets/images/career/${item.img}`}
                     alt={`Career ${index + 1}`}
-                    style={{ ":hover": { borderRadius: "20px !important" } }}
-                    ref={el => {
-                      if (el) {
-                        el.style.setProperty("border-radius", "20px", "important");
-                      }
-                    }}
                   />
                 </div>
               </div>
@@ -148,168 +125,70 @@ export default function CareerPage() {
         </p>
 
         {/* Toggle Pills */}
-        <div style={{
-          display: "inline-flex",
-          background: "#f1f1f1",
-          borderRadius: "50px",
-          padding: "5px",
-          gap: "4px",
-          marginBottom: "48px",
-        }}>
+        <div className={styles.toggleContainer}>
           <button
             onClick={() => setSelectedOption("job")}
-            style={{
-              padding: "10px 32px",
-              fontSize: "15px",
-              fontWeight: 600,
-              cursor: "pointer",
-              backgroundColor: selectedOption === "job" ? "#ff6600" : "transparent",
-              color: selectedOption === "job" ? "#fff" : "#555",
-              border: "none",
-              borderRadius: "50px",
-              transition: "all 0.3s ease",
-              fontFamily: "var(--font-poppins)",
-              boxShadow: selectedOption === "job" ? "0 4px 12px rgba(255,102,0,0.35)" : "none",
-            }}
+            className={`${styles.toggleBtn} ${selectedOption === "job" ? styles.toggleBtnActive : ""}`}
           >
             💼 Jobs
           </button>
           <button
             onClick={() => setSelectedOption("internship")}
-            style={{
-              padding: "10px 32px",
-              fontSize: "15px",
-              fontWeight: 600,
-              cursor: "pointer",
-              backgroundColor: selectedOption === "internship" ? "#ff6600" : "transparent",
-              color: selectedOption === "internship" ? "#fff" : "#555",
-              border: "none",
-              borderRadius: "50px",
-              transition: "all 0.3s ease",
-              fontFamily: "var(--font-poppins)",
-              boxShadow: selectedOption === "internship" ? "0 4px 12px rgba(255,102,0,0.35)" : "none",
-            }}
+            className={`${styles.toggleBtn} ${selectedOption === "internship" ? styles.toggleBtnActive : ""}`}
           >
             🎓 Internships
           </button>
         </div>
 
         {/* Job & Internship Cards */}
-        <div className="career-card-row" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'stretch', gap: '24px', width: '100%' }}>
+        <div className={styles.careerCardRow}>
           {(selectedOption === "job" ? jobData : internshipData).map(
             (item, index) => (
               <div
                 key={index}
-                className="career-card-wrapper"
-                style={{ display: 'flex', flex: '1 1 280px', maxWidth: '340px' }}
+                className={styles.careerCardWrapper}
               >
-                <div
-                  className="career-card"
-                  style={{
-                    background: '#fff',
-                    borderRadius: "16px",
-                    border: "1px solid #eeeeee",
-                    boxShadow: "0 4px 20px rgba(0,0,0,0.06)",
-                    width: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'flex-start',
-                    boxSizing: 'border-box',
-                    overflow: 'hidden',
-                    transition: 'transform 0.25s ease, box-shadow 0.25s ease',
-                    cursor: 'default',
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.transform = 'translateY(-6px)';
-                    e.currentTarget.style.boxShadow = '0 12px 32px rgba(255,102,0,0.15)';
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.transform = 'translateY(0)';
-                    e.currentTarget.style.boxShadow = '0 4px 20px rgba(0,0,0,0.06)';
-                  }}
-                >
+                <div className={styles.careerCard}>
                   {/* Top accent bar */}
-                  <div style={{ width: '100%', height: '5px', background: 'linear-gradient(90deg, #ff6600, #ff9900)' }} />
+                  <div className={styles.careerCardAccent} />
 
-                  <div style={{ padding: "24px", display: 'flex', flexDirection: 'column', alignItems: 'flex-start', flex: 1, width: '100%', boxSizing: 'border-box' }}>
+                  <div className={styles.careerCardBody}>
                     {/* Badge */}
-                    <span style={{
-                      display: 'inline-block',
-                      background: 'rgba(255,102,0,0.1)',
-                      color: '#ff6600',
-                      borderRadius: '20px',
-                      padding: '3px 12px',
-                      fontSize: '11px',
-                      fontWeight: 700,
-                      letterSpacing: '1px',
-                      textTransform: 'uppercase',
-                      marginBottom: '14px',
-                    }}>
+                    <span className={styles.careerBadge}>
                       {item.type ? `Internship (${item.type})` : (selectedOption === "job" ? "Full Time" : "Internship")}
                     </span>
 
                     {/* Title */}
-                    <h5 style={{
-                      textAlign: 'left',
-                      width: '100%',
-                      fontFamily: "var(--font-poppins)",
-                      fontSize: '17px',
-                      fontWeight: 700,
-                      color: '#1a1a2e',
-                      margin: '0 0 10px 0',
-                      lineHeight: 1.35,
-                    }}>{item.title}</h5>
+                    <h5 className={styles.careerCardTitle}>{item.title}</h5>
 
                     {/* Description */}
-                    <p style={{
-                      textAlign: 'left',
-                      width: '100%',
-                      fontFamily: "var(--font-poppins)",
-                      fontSize: '13.5px',
-                      color: '#666',
-                      lineHeight: 1.6,
-                      flexGrow: 1,
-                      margin: '0 0 16px 0',
-                    }}>{item.description}</p>
+                    <p className={styles.careerCardDesc}>{item.description}</p>
 
                     {/* Role metadata details */}
                     {(item.type || item.duration || item.stipend || item.positions) && (
-                      <div style={{
-                        width: '100%',
-                        background: '#f8f9fa',
-                        borderRadius: '10px',
-                        padding: '12px 14px',
-                        marginBottom: '20px',
-                        textAlign: 'left',
-                        fontSize: '13px',
-                        color: '#444',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: '6px',
-                        border: '1px solid #edf0f2',
-                      }}>
+                      <div className={styles.careerMetaBox}>
                         {item.type && (
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <span style={{ color: '#666', fontWeight: 500 }}>Type:</span>
-                            <span style={{ fontWeight: 600, color: '#1a1a2e' }}>{item.type}</span>
+                          <div className={styles.careerMetaRow}>
+                            <span className={styles.careerMetaLabel}>Type:</span>
+                            <span className={styles.careerMetaValue}>{item.type}</span>
                           </div>
                         )}
                         {item.duration && (
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <span style={{ color: '#666', fontWeight: 500 }}>Duration:</span>
-                            <span style={{ fontWeight: 600, color: '#1a1a2e' }}>{item.duration}</span>
+                          <div className={styles.careerMetaRow}>
+                            <span className={styles.careerMetaLabel}>Duration:</span>
+                            <span className={styles.careerMetaValue}>{item.duration}</span>
                           </div>
                         )}
                         {item.stipend && (
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <span style={{ color: '#666', fontWeight: 500 }}>Stipend:</span>
-                            <span style={{ fontWeight: 600, color: '#1a1a2e' }}>{item.stipend}</span>
+                          <div className={styles.careerMetaRow}>
+                            <span className={styles.careerMetaLabel}>Stipend:</span>
+                            <span className={styles.careerMetaValue}>{item.stipend}</span>
                           </div>
                         )}
                         {item.positions && (
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <span style={{ color: '#666', fontWeight: 500 }}>Positions:</span>
-                            <span style={{ fontWeight: 600, color: '#1a1a2e' }}>{item.positions}</span>
+                          <div className={styles.careerMetaRow}>
+                            <span className={styles.careerMetaLabel}>Positions:</span>
+                            <span className={styles.careerMetaValue}>{item.positions}</span>
                           </div>
                         )}
                       </div>
@@ -317,29 +196,7 @@ export default function CareerPage() {
 
                     {/* Apply Button */}
                     <button
-                      style={{
-                        padding: "10px 24px",
-                        background: "linear-gradient(135deg, #ff6600, #ff9900)",
-                        color: "white",
-                        border: "none",
-                        borderRadius: "8px",
-                        cursor: "pointer",
-                        fontWeight: 700,
-                        fontSize: '14px',
-                        fontFamily: "var(--font-poppins)",
-                        letterSpacing: '0.5px',
-                        boxShadow: '0 4px 12px rgba(255,102,0,0.3)',
-                        transition: 'opacity 0.2s ease, transform 0.2s ease',
-                        width: '100%',
-                      }}
-                      onMouseEnter={e => {
-                        e.currentTarget.style.opacity = '0.9';
-                        e.currentTarget.style.transform = 'scale(1.02)';
-                      }}
-                      onMouseLeave={e => {
-                        e.currentTarget.style.opacity = '1';
-                        e.currentTarget.style.transform = 'scale(1)';
-                      }}
+                      className={styles.careerApplyBtn}
                       onClick={() => openModal(item.title)}
                     >
                       Apply Now →
@@ -350,18 +207,6 @@ export default function CareerPage() {
             )
           )}
         </div>
-        <style jsx>{`
-            @media (max-width: 768px) {
-              .career-card-row {
-                flex-direction: column !important;
-                gap: 16px !important;
-              }
-              .career-card-wrapper {
-                max-width: 100% !important;
-                flex: 1 1 100% !important;
-              }
-            }
-          `}</style>
       </div>
 
 
@@ -378,49 +223,15 @@ export default function CareerPage() {
         </h4>
 
         <div className="row align-items-center">
-          <div className="col-md-6"
-            ref={el => {
-              if (el) {
-                el.style.setProperty("display", "flex", "important");
-                el.style.setProperty("flex-direction", "column", "important");
-                el.style.setProperty("align-items", "center", "important");
-                el.style.setProperty("justify-content", "center", "important");
-              }
-            }}
-          >
+          <div className={`col-md-6 ${styles.cultureCol}`}>
             <img
               src="/assets/images/career/tms culture.png"
               alt="TMS Work Culture"
-              style={{}}
-              ref={el => {
-                if (el) {
-                  el.style.setProperty("width", "70%", "important");
-                  el.style.setProperty("border-radius", "10px", "important");
-                  el.style.setProperty("box-shadow", "0 4px 8px rgba(0, 0, 0, 0.2)", "important");
-                  el.style.setProperty("display", "block", "important");
-                  el.style.setProperty("margin", "0 auto", "important");
-                }
-              }}
+              className={styles.cultureImg}
             />
           </div>
-          <div className="col-md-6"
-            ref={el => {
-              if (el) {
-                el.style.setProperty("display", "flex", "important");
-                el.style.setProperty("flex-direction", "column", "important");
-                el.style.setProperty("align-items", "center", "important");
-                el.style.setProperty("justify-content", "center", "important");
-              }
-            }}
-          >
-            <div
-              ref={el => {
-                if (el) {
-                  el.style.setProperty("text-align", "left", "important");
-                  el.style.setProperty("width", "100%", "important");
-                }
-              }}
-            >
+          <div className={`col-md-6 ${styles.cultureCol}`}>
+            <div className={styles.cultureText}>
               <p>
                 Having a positive work culture is a must nowadays. It helps
                 employees focus and maximize productivity.
@@ -451,23 +262,9 @@ export default function CareerPage() {
         </h4>
 
         <div className="row align-items-center">
-          <div className="col-md-6"
-            ref={el => {
-              if (el) {
-                el.style.setProperty("display", "flex", "important");
-                el.style.setProperty("flex-direction", "column", "important");
-                el.style.setProperty("align-items", "center", "important");
-                el.style.setProperty("justify-content", "center", "important");
-              }
-            }}
-          >
+          <div className={`col-md-6 ${styles.cultureCol}`}>
             <div
-              ref={el => {
-                if (el) {
-                  el.style.setProperty("text-align", "left", "important");
-                  el.style.setProperty("width", "100%", "important");
-                }
-              }}
+              className={styles.cultureText}
               style={{ fontFamily: "var(--font-poppins)" }}
             >
               <p>Our work speaks of our efforts.</p>
@@ -478,34 +275,16 @@ export default function CareerPage() {
               </p>
             </div>
           </div>
-          <div className="col-md-6"
-            ref={el => {
-              if (el) {
-                el.style.setProperty("display", "flex", "important");
-                el.style.setProperty("flex-direction", "column", "important");
-                el.style.setProperty("align-items", "center", "important");
-                el.style.setProperty("justify-content", "center", "important");
-              }
-            }}
-          >
+          <div className={`col-md-6 ${styles.cultureCol}`}>
             <img
               src="/assets/images/career/tms values.png"
               alt="TMS Values"
-              style={{}}
-              ref={el => {
-                if (el) {
-                  el.style.setProperty("width", "70%", "important");
-                  el.style.setProperty("border-radius", "10px", "important");
-                  el.style.setProperty("box-shadow", "0 4px 8px rgba(0, 0, 0, 0.2)", "important");
-                  el.style.setProperty("display", "block", "important");
-                  el.style.setProperty("margin", "0 auto", "important");
-                }
-              }}
+              className={styles.cultureImg}
             />
           </div>
         </div>
       </div>
-      {/* TMS Work Culture Section */}
+      {/* Boost Your Career Section */}
       <div
         className="container"
         style={{ textAlign: "center", fontFamily: "var(--font-poppins)" }}
@@ -518,48 +297,16 @@ export default function CareerPage() {
         </h4>
 
         <div className="row align-items-center">
-          <div className="col-md-6"
-            ref={el => {
-              if (el) {
-                el.style.setProperty("display", "flex", "important");
-                el.style.setProperty("flex-direction", "column", "important");
-                el.style.setProperty("align-items", "center", "important");
-                el.style.setProperty("justify-content", "center", "important");
-              }
-            }}
-          >
+          <div className={`col-md-6 ${styles.cultureCol}`}>
             <img
               src="/assets/images/career/tms culture.png"
               alt="TMS Work Culture"
-              style={{}}
-              ref={el => {
-                if (el) {
-                  el.style.setProperty("width", "70%", "important");
-                  el.style.setProperty("border-radius", "10px", "important");
-                  el.style.setProperty("box-shadow", "0 4px 8px rgba(0, 0, 0, 0.2)", "important");
-                  el.style.setProperty("display", "block", "important");
-                  el.style.setProperty("margin", "0 auto", "important");
-                }
-              }}
+              className={styles.cultureImg}
             />
           </div>
-          <div className="col-md-6"
-            ref={el => {
-              if (el) {
-                el.style.setProperty("display", "flex", "important");
-                el.style.setProperty("flex-direction", "column", "important");
-                el.style.setProperty("align-items", "center", "important");
-                el.style.setProperty("justify-content", "center", "important");
-              }
-            }}
-          >
+          <div className={`col-md-6 ${styles.cultureCol}`}>
             <div
-              ref={el => {
-                if (el) {
-                  el.style.setProperty("text-align", "left", "important");
-                  el.style.setProperty("width", "100%", "important");
-                }
-              }}
+              className={styles.cultureText}
               style={{ fontFamily: "var(--font-poppins)" }}
             >
               <p>

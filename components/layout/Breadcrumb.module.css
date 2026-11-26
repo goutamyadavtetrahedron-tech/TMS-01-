@@ -1,0 +1,91 @@
+/* components/layout/Breadcrumb.module.css */
+
+.pageHeader {
+  position: relative;
+  display: block;
+  padding: 50px 0 50px;
+  background-color: var(--elitecons-black, #111);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.pageHeaderBg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.20;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+}
+
+.pageHeaderInner {
+  position: relative;
+  display: block;
+  text-align: center;
+}
+
+.pageHeaderTitle {
+  font-family: var(--font-poppins), 'Poppins', sans-serif !important;
+  font-size: 80px;
+  font-weight: 900;
+  line-height: 80px;
+  color: var(--elitecons-white, #fff);
+  margin-bottom: 17px;
+}
+
+.breadcrumbBox {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+.breadcrumbList {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumbItem {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-poppins), 'Poppins', sans-serif !important;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--elitecons-white, #fff);
+  transition: all 500ms ease;
+}
+
+.breadcrumbItem a {
+  position: relative;
+  display: inline-block;
+  color: var(--elitecons-primary, #001659);
+  transition: all 500ms ease;
+  text-decoration: none;
+}
+
+.breadcrumbItem a:hover {
+  color: var(--elitecons-base, #FF5E14);
+}
+
+.breadcrumbSeparator {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: var(--elitecons-primary, #001659);
+  font-size: 12px;
+}
+
+@media only screen and (max-width: 767px) {
+  .pageHeaderTitle {
+    font-size: 30px;
+    line-height: 40px;
+  }
+}

@@ -1,29 +1,31 @@
-import Link from "next/link"
+import Link from "next/link";
+import styles from "./Breadcrumb.module.css";
 
 export default function Breadcrumb({ breadcrumbTitle }) {
     return (
-        <>
-
-
-        {/*Page Header Start*/}
-        <section className="page-header">
-            <div className="page-header__bg" style={{ backgroundImage: "url('/assets/images/backgrounds/page-header-bg-modern.jpg')" }} >
-            </div>
+        <section className={`page-header ${styles.pageHeader}`}>
+            <div
+                className={`page-header__bg ${styles.pageHeaderBg}`}
+                style={{ backgroundImage: "url('/assets/images/backgrounds/page-header-bg-modern.jpg')" }}
+            />
             <div className="container">
-                <div className="page-header__inner">
-                    <h2 ref={node => { if (node) node.style.setProperty("font-family", "var(--font-poppins)", "important"); }}>{breadcrumbTitle}</h2>
-                    <div className="thm-breadcrumb__box">
-                        <ul className="thm-breadcrumb list-unstyled">
-                            <li ref={node => { if (node) node.style.setProperty("font-family", "var(--font-poppins)", "important"); }}><Link href="/">Home</Link></li>
-                            <li><span className="icon-angle-left"></span></li>
-                            <li ref={node => { if (node) node.style.setProperty("font-family", "var(--font-poppins)", "important"); }}>{breadcrumbTitle}</li>
+                <div className={`page-header__inner ${styles.pageHeaderInner}`}>
+                    <h2 className={styles.pageHeaderTitle}>{breadcrumbTitle}</h2>
+                    <div className={`thm-breadcrumb__box ${styles.breadcrumbBox}`}>
+                        <ul className={`thm-breadcrumb list-unstyled ${styles.breadcrumbList}`}>
+                            <li className={styles.breadcrumbItem}>
+                                <Link href="/">Home</Link>
+                            </li>
+                            <li className={styles.breadcrumbSeparator}>
+                                <span className="icon-angle-left"></span>
+                            </li>
+                            <li className={styles.breadcrumbItem}>
+                                {breadcrumbTitle}
+                            </li>
                         </ul>
                     </div>
                 </div>
             </div>
         </section>
-        {/*Page Header End*/}
-
-        </>
-    )
+    );
 }

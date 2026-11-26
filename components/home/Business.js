@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, Sparkles, CheckCircle2 } from 'lucide-react';
+import styles from './Business.module.css';
 
 export default function Business() {
   const services = [
@@ -53,35 +54,6 @@ export default function Business() {
       className="relative w-full bg-slate-50/60 py-6 sm:py-8 lg:py-10 overflow-hidden"
       style={{ fontFamily: "var(--font-poppins, 'Poppins', sans-serif)" }}
     >
-      <style dangerouslySetInnerHTML={{ __html: `
-        .business-cta-btn {
-          background-color: #f8fafc !important;
-          color: #0a1c4c !important;
-          border: 1px solid #e2e8f0 !important;
-          transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
-        }
-        .business-cta-btn span,
-        .business-cta-btn svg {
-          color: #0a1c4c !important;
-          transition: all 0.25s ease !important;
-        }
-        .business-card:hover .business-cta-btn {
-          background-color: #0a1c4c !important;
-          color: #ffffff !important;
-          border-color: #0a1c4c !important;
-          box-shadow: 0 4px 14px rgba(10, 28, 76, 0.15) !important;
-        }
-        .business-card:hover .business-cta-btn span,
-        .business-card:hover .business-cta-btn svg {
-          color: #ffffff !important;
-        }
-        .business-card .business-cta-btn:hover {
-          background-color: #2563eb !important;
-          border-color: #2563eb !important;
-          box-shadow: 0 6px 20px rgba(37, 99, 235, 0.25) !important;
-        }
-      `}} />
-
       <div className="w-full max-w-[1360px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         
         {/* Section Header */}
@@ -109,7 +81,7 @@ export default function Business() {
           {services.map((service, index) => (
             <div 
               key={index}
-              className="business-card bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_36px_rgba(10,28,76,0.09)] hover:border-blue-400/80 hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden group h-full"
+              className={`${styles.businessCard} business-card bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_36px_rgba(10,28,76,0.09)] hover:border-blue-400/80 hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden group h-full`}
             >
               {/* Card Media Header - Expanded Image Height for Prominent Visual Impact */}
               <div className="relative h-[225px] sm:h-[245px] lg:h-[255px] w-full shrink-0 overflow-hidden bg-slate-100">
@@ -177,7 +149,7 @@ export default function Business() {
                 <div className="mt-auto pt-2">
                   <Link
                     href={service.link}
-                    className="business-cta-btn w-full py-2.5 px-4 rounded-xl text-xs sm:text-[13px] font-bold flex items-center justify-center gap-2 cursor-pointer group/btn"
+                    className={`${styles.businessCtaBtn} business-cta-btn w-full py-2.5 px-4 rounded-xl text-xs sm:text-[13px] font-bold flex items-center justify-center gap-2 cursor-pointer group/btn`}
                     aria-label={`Explore ${service.title}`}
                   >
                     <span>Explore Solutions</span>

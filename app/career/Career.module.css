@@ -1,0 +1,224 @@
+/* app/career/Career.module.css */
+
+/* Section heading centered container */
+.sectionTitleContainer {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  margin-top: 30px !important;
+  margin-bottom: 30px !important;
+}
+
+/* Image grid items */
+.careerImgCard {
+  border-radius: 20px !important;
+}
+
+.careerImgCard img {
+  border-radius: 20px !important;
+}
+
+/* Open Positions Header & Toggle */
+.openPositionsSection {
+  font-family: var(--font-poppins);
+  padding: 60px 20px;
+}
+
+.toggleContainer {
+  display: inline-flex;
+  background: #f1f1f1;
+  border-radius: 50px;
+  padding: 5px;
+  gap: 4px;
+  margin-bottom: 48px;
+}
+
+.toggleBtn {
+  padding: 10px 32px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: transparent;
+  color: #555;
+  border: none;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  font-family: var(--font-poppins);
+}
+
+.toggleBtnActive {
+  background-color: #ff6600;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(255, 102, 0, 0.35);
+}
+
+/* Career Cards Grid & Cards */
+.careerCardRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 24px;
+  width: 100%;
+}
+
+.careerCardWrapper {
+  display: flex;
+  flex: 1 1 280px;
+  max-width: 340px;
+}
+
+@media (max-width: 768px) {
+  .careerCardRow {
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+  .careerCardWrapper {
+    max-width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+}
+
+.careerCard {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #eeeeee;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: default;
+}
+
+.careerCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(255, 102, 0, 0.15);
+}
+
+.careerCardAccent {
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, #ff6600, #ff9900);
+}
+
+.careerCardBody {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.careerBadge {
+  display: inline-block;
+  background: rgba(255, 102, 0, 0.1);
+  color: #ff6600;
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.careerCardTitle {
+  text-align: left;
+  width: 100%;
+  font-family: var(--font-poppins);
+  font-size: 17px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 10px 0;
+  line-height: 1.35;
+}
+
+.careerCardDesc {
+  text-align: left;
+  width: 100%;
+  font-family: var(--font-poppins);
+  font-size: 13.5px;
+  color: #666;
+  line-height: 1.6;
+  flex-grow: 1;
+  margin: 0 0 16px 0;
+}
+
+.careerMetaBox {
+  width: 100%;
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  text-align: left;
+  font-size: 13px;
+  color: #444;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid #edf0f2;
+}
+
+.careerMetaRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.careerMetaLabel {
+  color: #666;
+  font-weight: 500;
+}
+
+.careerMetaValue {
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.careerApplyBtn {
+  padding: 10px 24px;
+  background: linear-gradient(135deg, #ff6600, #ff9900);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+  font-family: var(--font-poppins);
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(255, 102, 0, 0.3);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  width: 100%;
+}
+
+.careerApplyBtn:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+/* Culture, Values, and Boost Your Career sections */
+.cultureCol {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.cultureImg {
+  width: 70% !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2) !important;
+  display: block !important;
+  margin: 0 auto !important;
+}
+
+.cultureText {
+  text-align: left !important;
+  width: 100% !important;
+}

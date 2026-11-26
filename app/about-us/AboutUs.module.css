@@ -1,0 +1,85 @@
+/* app/about-us/AboutUs.module.css */
+
+/* Section standard padding & background */
+.sectionPadding {
+  padding: 80px 0;
+}
+
+.sectionBgLight {
+  background-color: #f7faff;
+}
+
+/* Feature Box for services section */
+.featureBox {
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+  height: 100%;
+  transition: all 0.3s ease;
+}
+
+.ctaOneTitle {
+  font-size: 32px !important;
+  font-weight: 700 !important;
+}
+
+/* Responsive adjustments scoped to About page */
+@media (max-width: 991px) {
+  .sectionPadding {
+    padding: 60px 0;
+  }
+
+  .aboutPage :global(.section-title__title) {
+    font-size: 28px !important;
+  }
+
+  .aboutPage :global(.about-one__right),
+  .aboutPage :global(.success-one__left),
+  .aboutPage :global(.faq-one__left) {
+    margin-top: 30px;
+  }
+
+  .aboutPage :global(.contact-two__right) {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sectionPadding {
+    padding: 50px 0;
+  }
+
+  .aboutPage :global(.section-title__title) {
+    font-size: 24px !important;
+  }
+
+  .aboutPage :global(.section-title__title) br,
+  .ctaOneTitle br {
+    display: none;
+  }
+
+  .aboutPage :global(.about-one__right) {
+    padding-left: 0 !important;
+  }
+
+  .aboutPage :global(.counter-two__single) {
+    margin-bottom: 30px;
+  }
+
+  .aboutPage :global(.cta-one__form) {
+    flex-direction: column;
+    width: 100%;
+    max-width: 350px;
+    margin: 20px auto 0;
+  }
+
+  .aboutPage :global(.cta-one__input-box) {
+    margin-right: 0;
+    margin-bottom: 15px;
+  }
+}
+
+.aboutPage :global(.cta-one__img) img::before {
+  background: none !important;
+}
