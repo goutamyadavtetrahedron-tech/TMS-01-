@@ -2,7 +2,7 @@
 
 import styles from "./style.module.css";
 import ContactForm from "@/components/ContactForm";
-import Layout from "@/components/layout/Layout";
+import ModernLayout from "@/components/layout/ModernLayout";
 import StatsCounter from "@/components/elements/StatsCounter";
 import Image from "next/image";
 import { useState } from "react";
@@ -62,7 +62,7 @@ export default function Page() {
   };
 
   return (
-    <Layout>
+    <ModernLayout>
       <div style={{ ...containerStyle, fontFamily: "var(--font-poppins)" }}>
         {/* Banner Section */}
         {/* Banner Section */}
@@ -218,27 +218,27 @@ export default function Page() {
             performance.350+ Online Trainings For Manufacturing Employee.
           </p>
         </div>
-        <div className="container text-center my-24">
-                    <h2 className="section-title__title">
-                        Trusted By Leading Brands
-                    </h2>
-                    <div className="border-amber-600 mt-8">
-                        <img
-                            src="/assets/images/training_client.jpeg"
-                            alt="Clients"
-                            className="border-amber-200"
-                        />
-                         <img
-                            src="/assets/images/training_new.png"
-                            alt="Clients"
-                            className="border-amber-200"
-                        />
-                    </div></div>
+        <div className="max-w-7xl mx-auto px-4 text-center my-20">
+          <h2 className="text-3xl sm:text-4xl font-bold text-[#001659]">
+            Trusted By Leading Brands
+          </h2>
+          <div className="mt-8 space-y-4">
+            <img
+              src="/assets/images/training_client.jpeg"
+              alt="Clients"
+              className="mx-auto max-w-full h-auto"
+            />
+            <img
+              src="/assets/images/training_new.png"
+              alt="Clients"
+              className="mx-auto max-w-full h-auto"
+            />
+          </div>
+        </div>
       </div>
-   
 
-   <StatsCounter/>
-    </Layout>
+      <StatsCounter />
+    </ModernLayout>
   );
 }
 
@@ -345,9 +345,9 @@ const bannerTextStyle = {
 };
 
 const containerStyle = {
-  maxWidth: "1440px",
+  maxWidth: "100%",
+  overflowX: "clip",
   margin: "0 auto",
-  // padding: "0 20px"
 };
 
 const bannerContainer = {

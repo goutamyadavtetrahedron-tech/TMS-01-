@@ -2,7 +2,7 @@
   width: 100%;
   background-color: #020617;
   color: white;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-inter, 'Inter', sans-serif);
   overflow: hidden;
   --accent-green: #84CC16;
 }

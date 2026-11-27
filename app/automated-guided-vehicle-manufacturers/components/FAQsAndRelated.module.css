@@ -1,7 +1,7 @@
 .sectionWrapper {
   width: 100%;
   background-color: #ffffff;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-inter, 'Inter', sans-serif);
   padding: 5rem 2rem;
   position: relative;
   --accent-blue: #2563EB;

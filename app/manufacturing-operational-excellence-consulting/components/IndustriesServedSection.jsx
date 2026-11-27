@@ -17,12 +17,13 @@ export default function IndustriesServedSection() {
         </div>
 
         {/* Show image directly without any enclosing whitebox component */}
-        <div className="w-full max-w-5xl mx-auto">
+        <div className="w-full max-w-5xl lg:max-w-6xl mx-auto">
           <Image
-            src="/images/opex/serving-manufacturing-industries.jpg"
-            alt="Serving These Manufacturing Industries: Automotive, UPVC, CPVC Pipes, Heavy Engineering, Chemical, Steel Wire, Electronics, Gear, Aluminium Refinery, Paper, Electric Vehicle, TMT Bars, Consumer Durables, Casting & Forging, Surgical Disposables, Agricultural Equipment, Elevators, UPVC Door & Window, Heavy Fabrication"
-            width={1024}
-            height={484}
+            src="/images/opex/manufacturing-industries-served-sectors.webp"
+            alt="Manufacturing Industries Served by Tetrahedron Operational Excellence Consulting: Automotive, Heavy Engineering, Chemical, Steel Wire, Electronics, Paper, Electric Vehicle, TMT Bars, Consumer Durables, Casting & Forging, Surgical Disposables, Agricultural Equipment, Elevators, UPVC Door & Window, and Heavy Fabrication"
+            width={1638}
+            height={794}
+            sizes="(max-width: 1024px) 100vw, 1152px"
             className="w-full h-auto object-contain block mx-auto"
           />
         </div>

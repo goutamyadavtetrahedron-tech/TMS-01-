@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
-import Layout from "@/components/layout/Layout";
+import ModernLayout from "@/components/layout/ModernLayout";
+import { CheckCircle2, Building2 } from "lucide-react";
 
 // ✅ Static Import for Images to Fix Next.js Issues
 import CS1 from "/public/assets/images/case-studies/CS1-optimized.jpg";
@@ -491,51 +492,92 @@ const caseStudyData = [
 
 export default function CaseStudies() {
     return (
-        <Layout headerStyle={6} footerStyle={6}>
-            {/* Full-width section for "200+ SUCCESSFUL CASE STUDIES" */}
-            <div style={{ backgroundColor: "#1A3B73", color: "#ffffff", textAlign: "center", padding: "60px 20px", width: "100vw", marginLeft: "calc(-50vw + 50%)", borderRadius: "10px" }}>
-                <h1 style={{ fontSize: "40px", marginBottom: "20px", fontWeight: "bold", color: "#FFFFFF" }}>
-                    200+ SUCCESSFUL CASE STUDIES
-                </h1>
-                <p style={{ fontSize: "22px", maxWidth: "800px", margin: "0 auto", fontWeight: "bold" }}>
-                    Discover how Tetrahedron Manufacturing Services has helped businesses optimize their operations, build trust, and drive sustainable outcomes.
-                </p>
-            </div>
-            
-            <div style={{ maxWidth: "1500px", margin: "50px auto", padding: "30px" }}>
-                {caseStudyData.map((study, index) => (
-                    <div key={index} style={{ display: "flex", flexDirection: index % 2 === 0 ? "row" : "row-reverse", alignItems: "center", justifyContent: "space-between", marginBottom: "60px", gap: "50px", padding: "30px", borderRadius: "12px", boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.1)", backgroundColor: "#f9f9f9" }}>
-                        <Image src={study.image} alt={study.title} width={700} height={450} unoptimized={true} style={{ width: "48%", borderRadius: "12px" }} />
-                        <div style={{ width: "50%" }}>
-                            <h3 
-                              style={{ 
-                                fontSize: "24px", 
-                                fontWeight: "bold", 
-                                color: "#1A3B73", 
-                                marginBottom: "12px",
-                                fontFamily: "var(--font-poppins)"
-                              }}
+        <ModernLayout breadcrumbTitle="Case Studies">
+            {/* Hero Banner */}
+            <section className="bg-[#1A3B73] text-white text-center py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+                <div className="max-w-4xl mx-auto">
+                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4 tracking-tight text-white">
+                        200+ SUCCESSFUL CASE STUDIES
+                    </h2>
+                    <p className="text-base sm:text-xl text-slate-100 font-medium leading-relaxed m-0">
+                        Discover how Tetrahedron Manufacturing Services has helped businesses optimize their operations, build trust, and drive sustainable outcomes.
+                    </p>
+                </div>
+            </section>
+
+            {/* Case Studies List */}
+            <section className="py-12 sm:py-16 bg-slate-50">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+                    {caseStudyData.map((study, index) => {
+                        const isEven = index % 2 === 0;
+                        return (
+                            <article
+                                key={index}
+                                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center bg-white rounded-2xl p-5 sm:p-8 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow"
                             >
-                              {study.title}
-                            </h3>
-                            <h4 style={{ 
-                              fontSize: "20px", 
-                              fontWeight: "bold", 
-                              color: "#1A3B73",
-                              fontFamily: "var(--font-poppins)"
-                            }}>
-                              {study.company}
-                            </h4>
-                            <p style={{ fontSize: "18px", lineHeight: "1.8", color: "#444", marginBottom: "15px" }}>Before Tetrahedron:</p>
-                            <ul style={{ marginBottom: "15px" }}>{study.beforeTetrahedron.map((point, i) => <li key={i} style={{ fontSize: "16px", color: "#555" }}>{point}</li>)}</ul>
-                            <p style={{ fontSize: "18px", lineHeight: "1.8", color: "#444", marginBottom: "15px" }}>Our Approach:</p>
-                            <ul style={{ marginBottom: "15px" }}>{study.ourApproach.map((point, i) => <li key={i} style={{ fontSize: "16px", color: "#555" }}>{point}</li>)}</ul>
-                            <p style={{ fontSize: "18px", lineHeight: "1.8", color: "#444", marginBottom: "15px" }}>Results:</p>
-                            <ul>{study.results.map((point, i) => <li key={i} style={{ fontSize: "16px", color: "#555" }}>{point}</li>)}</ul>
-                        </div>
-                    </div>
-                ))}
-            </div>
-        </Layout>
+                                <div className={`lg:col-span-6 ${isEven ? "lg:order-1" : "lg:order-2"}`}>
+                                    <div className="overflow-hidden rounded-xl border border-slate-100">
+                                        <Image
+                                            src={study.image}
+                                            alt={study.title}
+                                            width={700}
+                                            height={450}
+                                            unoptimized={true}
+                                            className="w-full h-auto object-cover"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className={`lg:col-span-6 space-y-4 ${isEven ? "lg:order-2" : "lg:order-1"}`}>
+                                    <h3 className="text-xl sm:text-2xl font-bold text-[#1A3B73] leading-snug m-0">
+                                        {study.title}
+                                    </h3>
+                                    <div className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-[#FF5E14]">
+                                        <Building2 className="w-4 h-4 shrink-0" />
+                                        <span>{study.company}</span>
+                                    </div>
+
+                                    <div className="space-y-1.5 pt-1">
+                                        <h4 className="text-sm font-bold uppercase tracking-wider text-slate-800 m-0">
+                                            Before Tetrahedron:
+                                        </h4>
+                                        <ul className="list-disc pl-5 space-y-1 text-sm sm:text-[15px] text-slate-600 m-0">
+                                            {study.beforeTetrahedron.map((point, i) => (
+                                                <li key={i}>{point}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+
+                                    <div className="space-y-1.5">
+                                        <h4 className="text-sm font-bold uppercase tracking-wider text-slate-800 m-0">
+                                            Our Approach:
+                                        </h4>
+                                        <ul className="list-disc pl-5 space-y-1 text-sm sm:text-[15px] text-slate-600 m-0">
+                                            {study.ourApproach.map((point, i) => (
+                                                <li key={i}>{point}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+
+                                    <div className="space-y-1.5 bg-emerald-50/70 border border-emerald-100 rounded-xl p-4">
+                                        <h4 className="text-sm font-bold uppercase tracking-wider text-emerald-900 m-0">
+                                            Results:
+                                        </h4>
+                                        <ul className="space-y-1.5 text-sm sm:text-[15px] text-emerald-950 font-medium list-none p-0 m-0">
+                                            {study.results.map((point, i) => (
+                                                <li key={i} className="flex items-start gap-2">
+                                                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-1" />
+                                                    <span>{point.replace(/^✔\s*/, "")}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </article>
+                        );
+                    })}
+                </div>
+            </section>
+        </ModernLayout>
     );
 }

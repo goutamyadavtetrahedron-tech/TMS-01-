@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Layout from "@/components/layout/Layout";
+import ModernLayout from "@/components/layout/ModernLayout";
 
 export default function TermsOfServicePage() {
   // Configuration Variables
@@ -11,17 +11,14 @@ export default function TermsOfServicePage() {
   const privacyPolicyPath = "/privacy-policy";
 
   return (
-    <Layout headerStyle={6} footerStyle={6} breadcrumbTitle="Terms of Service">
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4 max-w-4xl" style={{ maxWidth: "1200px", margin: "0 auto" }}>
+    <ModernLayout breadcrumbTitle="Terms of Service">
+      <section className="py-12 sm:py-16 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
           {/* Header */}
           <div className="mb-10 text-center">
-            <h1
-              className="text-3xl md:text-4xl font-bold text-gray-800"
-              style={{ fontFamily: "var(--font-poppins)" }}
-            >
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-800">
               Terms of Service
-            </h1>
+            </h2>
             <div className="h-1 w-16 bg-blue-500 mx-auto mt-4"></div>
             <p
               className="text-sm text-gray-600 mt-4"
@@ -310,6 +307,6 @@ export default function TermsOfServicePage() {
           
         </div>
       </section>
-    </Layout>
+    </ModernLayout>
   );
 }

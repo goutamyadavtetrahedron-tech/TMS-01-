@@ -84,27 +84,34 @@ export default function FAQsAndRelated() {
               {
                 url: "https://www.tetrahedron.in/advantages-disadvantages-automated-guided-vehicles-agv",
                 title: "Advantages & Disadvantages of Automated Guided vehicles",
-                image: "https://res.cloudinary.com/dn8xrw47u/image/upload/v1774523179/blog_uploads/bdudlnphleg1hooqzqwv.jpg"
+                image: "/assets/images/amr-agv-rgv/agv-blog-1.webp"
               },
               {
                 url: "https://www.tetrahedron.in/agv-forklifts-types-guidance-systems-uses",
                 title: "AGV Forklifts: Types, Guidance Systems, Uses, and Benefits",
-                image: "https://res.cloudinary.com/dn8xrw47u/image/upload/v1776076463/blog_uploads/gfxpoomijmxxnqn5xmtr.jpg"
+                image: "/assets/images/amr-agv-rgv/agv-blog-2.jpg"
               },
               {
                 url: "https://www.tetrahedron.in/autonomous-mobile-robot-amr-meaning-types",
                 title: "Autonomous Mobile Robot (AMR) Meaning & Types",
-                image: "https://res.cloudinary.com/dn8xrw47u/image/upload/v1773213503/blog_uploads/afisjzpxgdwqetyexhpt.png"
+                image: "/assets/images/amr-agv-rgv/agv-blog-3.png"
               },
               {
                 url: "https://www.tetrahedron.in/agv-manufacturers-in-india",
                 title: "AGV Manufacturers in India – Automatic Guided Vehicles Transforming Manufacturing",
-                image: "https://res.cloudinary.com/dn8xrw47u/image/upload/e_trim,c_fill,ar_16:9,g_south/v1783922124/blog_uploads/hrxfft0tnn0fsglrrhs2.png"
+                image: "/assets/images/amr-agv-rgv/agv-blog-4.png"
               }
             ].map((post, index) => (
               <Link href={post.url} key={index} className={`${styles.postCard} wow animate__animated animate__fadeInUp`} data-wow-delay={`${0.1 * index}s`} style={{ textDecoration: 'none', color: 'inherit' }}>
                 <div className={styles.postImageWrapper}>
-                  <img src={post.image} alt={post.title} className={styles.postImage} />
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    className={styles.postImage}
+                    onError={(e) => {
+                      e.currentTarget.src = "/assets/images/amr-agv-rgv/hero-image.png";
+                    }}
+                  />
                 </div>
                 <div className={styles.postTitle}>{post.title}</div>
               </Link>

@@ -5,6 +5,7 @@ import { Autoplay, Navigation, Pagination } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
 import { useState, useCallback, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 // Awards data array
 const awardsData = [
@@ -335,7 +336,7 @@ export default function Awards() {
           fontFamily: "var(--font-poppins, 'Poppins', sans-serif)"
         }}
       >
-        <div className="container" style={containerStyles}>
+        <div className="max-w-7xl mx-auto px-4" style={containerStyles}>
 
           {/* Centered Tagline Above Awards Section */}
           <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 16 }}>
@@ -389,7 +390,7 @@ export default function Awards() {
                     e.currentTarget.style.color = '#0a1c4c';
                   }}
                 >
-                  <i className="icon-arrow-left" style={{ fontSize: '20px' }}></i>
+                  <ArrowLeft className="w-5 h-5" />
                 </div>
               </div>
               
@@ -433,7 +434,7 @@ export default function Awards() {
                     e.currentTarget.style.color = '#0a1c4c';
                   }}
                 >
-                  <i className="icon-arrow-right" style={{ fontSize: '20px' }}></i>
+                  <ArrowRight className="w-5 h-5" />
                 </div>
               </div>
             </div>

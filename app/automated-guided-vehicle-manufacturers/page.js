@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import Layout from "@/components/layout/Layout";
-import styles from "./style.module.css";
+import React, { useState } from "react";
+import ModernLayout from "@/components/layout/ModernLayout";
 import ContactFormModal from "@/components/ContactFormModal";
+import WowAnimationInit from "@/components/elements/WowAnimationInit";
 
-// Import all new components
 import HeroSection from "./components/HeroSection";
 import HeavyDutyAGV from "./components/HeavyDutyAGV";
 import TetrahedronAMRs from "./components/TetrahedronAMRs";
@@ -22,22 +21,9 @@ import MajorClients from "./components/MajorClients";
 import Certificates from "./components/Certificates";
 import FAQsAndRelated from "./components/FAQsAndRelated";
 
-import "animate.css"; // Required for wowjs animations
-
-export default function Page() {
+export default function AGVManufacturersPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalButtonText, setModalButtonText] = useState("");
-
-  useEffect(() => {
-    // Initialize wowjs only on the client side
-    if (typeof window !== "undefined") {
-      const WOW = require("wowjs");
-      new WOW.WOW({
-        live: false,
-        mobile: true
-      }).init();
-    }
-  }, []);
 
   const openModal = (buttonText) => {
     setModalButtonText(buttonText);
@@ -50,8 +36,9 @@ export default function Page() {
   };
 
   return (
-    <Layout>
-      <div className={styles.pageContainer}>
+    <ModernLayout>
+      <WowAnimationInit />
+      <div className="w-full overflow-x-hidden">
         <HeroSection onExplore={() => openModal("Contact Us")} />
         <HeavyDutyAGV />
         <TetrahedronAMRs />
@@ -72,8 +59,8 @@ export default function Page() {
       <ContactFormModal
         open={isModalOpen}
         onClose={closeModal}
-        buttonText={modalButtonText || 'Contact Us'}
+        buttonText={modalButtonText || "Contact Us"}
       />
-    </Layout>
+    </ModernLayout>
   );
 }

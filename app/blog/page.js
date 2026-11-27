@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
-import Layout from "@/components/layout/Layout";
+import ModernLayout from "@/components/layout/ModernLayout";
 import {
   fetchBlogs,
   selectBlogs,
@@ -162,7 +162,7 @@ export default function BlogListingPage() {
   };
 
   return (
-    <Layout>
+    <ModernLayout>
       <div className="blog-modern-layout bg-[#f8fafc] min-h-screen pb-16">
         {/* Balanced Full-Width Editorial Hero Banner */}
         <section className="bg-gradient-to-b from-[#001659] via-[#051f6d] to-[#0a2c5e] text-white py-8 sm:py-10 lg:py-12 px-4 sm:px-6 lg:px-8 mb-8 sm:mb-10 shadow-sm">
@@ -201,7 +201,7 @@ export default function BlogListingPage() {
                     <span className="text-xs font-bold uppercase tracking-wider text-[#FF7A3D]">
                       Industrial Advisory Practice
                     </span>
-                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-slate-200">
+                    <span suppressHydrationWarning className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-slate-200">
                       {publishedBlogs.length}+ Publications
                     </span>
                   </div>
@@ -347,6 +347,6 @@ export default function BlogListingPage() {
           )}
         </div>
       </div>
-    </Layout>
+    </ModernLayout>
   );
 }

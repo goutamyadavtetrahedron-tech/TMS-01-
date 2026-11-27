@@ -3,7 +3,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/free-mode";
 import "./global.css";
-import { Poppins, Outfit } from "next/font/google";
+import { Poppins, Outfit, Inter } from "next/font/google";
 import Script from "next/script";
 import ReduxProvider from "./providers/ReduxProvider";
 import FloatingButton from "@/components/layout/floating-button";
@@ -19,6 +19,13 @@ const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-outfit",
   weight: ["700", "800", "900"],
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -132,21 +139,8 @@ export default function RootLayout({ children }) {
   ];
 
   return (
-    <html lang="en" className={`${poppins.variable} ${outfit.variable}`}>
+    <html lang="en" className={`${poppins.variable} ${outfit.variable} ${inter.variable}`}>
       <head>
-        {/* Core Vendor & Template Stylesheets - Loaded in <head> to completely eliminate FOUC */}
-        <link rel="preload" href="/assets/vendors/bootstrap/css/bootstrap.min.css" as="style" />
-        <link rel="stylesheet" href="/assets/vendors/bootstrap/css/bootstrap.min.css" />
-        <link rel="preload" href="/assets/vendors/fontawesome/css/all.min.css" as="style" />
-        <link rel="stylesheet" href="/assets/vendors/fontawesome/css/all.min.css" />
-        <link rel="preload" href="/assets/vendors/elitecons-icons/style.css" as="style" />
-        <link rel="stylesheet" href="/assets/vendors/elitecons-icons/style.css" />
-        <link rel="stylesheet" href="/assets/vendors/animate/animate.min.css" />
-        <link rel="stylesheet" href="/assets/vendors/animate/custom-animate.css" />
-        <link rel="preload" href="/assets/css/elitecons.css" as="style" />
-        <link rel="stylesheet" href="/assets/css/elitecons.css" />
-        <link rel="stylesheet" href="/assets/css/elitecons-responsive.css" />
-
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

@@ -211,8 +211,6 @@ export const opexIndustries = [
   { name: "Electronics & Appliances", group: "Consumer Durables", iconName: "Cpu" },
   { name: "uPVC Doors & Windows", group: "Building Materials", iconName: "LayoutGrid" },
   { name: "Heavy Fabrication", group: "Structural & Welding", iconName: "Hammer" },
-  { name: "Textiles & Footwear", group: "Apparel & Consumer", iconName: "Boxes" },
-  { name: "Gems, Jewellery & FMCG", group: "Discrete Assembly", iconName: "Award" },
 ];
 
 export const opexRoadmapPhases = [

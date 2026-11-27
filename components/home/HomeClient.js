@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import Layout from "@/components/layout/Layout";
+import ModernLayout from "@/components/layout/ModernLayout";
 import Banner from "@/components/home/Banner";
 import Services from "@/components/home/Services";
 import About from "@/components/home/About";
@@ -61,7 +61,7 @@ export default function HomeClient() {
     };
 
     return (
-        <Layout>
+        <ModernLayout>
             <Banner />
             <div className="w-full">
                 <About />
@@ -139,6 +139,6 @@ export default function HomeClient() {
                     </div>
                 </div>
             )}
-        </Layout>
+        </ModernLayout>
     );
 }

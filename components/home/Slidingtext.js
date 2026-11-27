@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { 
   FaCar, FaUtensils, FaTractor, FaBriefcaseMedical, FaShieldAlt, FaCapsules, 
-  FaShippingFast, FaTv, FaPumpSoap, FaCube, FaIndustry, FaTshirt, 
-  FaTools, FaShoePrints, FaFlask, FaGem, FaCogs, FaPrint, FaMicrochip, FaCouch 
+  FaShippingFast, FaTv, FaCube, FaIndustry, 
+  FaTools, FaFlask, FaCogs, FaPrint, FaMicrochip 
 } from "react-icons/fa";
 
 const slidingItems = [
@@ -14,18 +14,13 @@ const slidingItems = [
   { icon: <FaCapsules />, text: "Pharmaceuticals" },
   { icon: <FaShippingFast />, text: "Logistics & Packaging" },
   { icon: <FaTv />, text: "Consumer Durables" },
-  { icon: <FaPumpSoap />, text: "Personal Care & Body Products" },
   { icon: <FaCube />, text: "Plastics" },
   { icon: <FaIndustry />, text: "Steel & Steel Tube" },
-  { icon: <FaTshirt />, text: "Textile & Garments" },
   { icon: <FaTools />, text: "Building Material" },
-  { icon: <FaShoePrints />, text: "Leather Footwear" },
   { icon: <FaFlask />, text: "Chemical & Fertilizers" },
-  { icon: <FaGem />, text: "Gems & Jewellery" },
   { icon: <FaCogs />, text: "Heavy Engineering" },
   { icon: <FaPrint />, text: "Printing & Publication" },
   { icon: <FaMicrochip />, text: "Electronics" },
-  { icon: <FaCouch />, text: "Furniture HCP" },
 ];
 
 export default function Slidingtext() {

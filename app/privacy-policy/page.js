@@ -1,20 +1,15 @@
-import Link from 'next/link';
-import Layout from "@/components/layout/Layout";
+import ModernLayout from "@/components/layout/ModernLayout";
 
 export default function PrivacyPolicyPage() {
     return (
-        <>
-        <Layout headerStyle={6} footerStyle={6} breadcrumbTitle="Privacy Policy">
+        <ModernLayout breadcrumbTitle="Privacy Policy">
             {/* Main Content */}
-            <section className="py-16 bg-white">
-                <div
-                    className="container mx-auto px-6 max-w-4xl"
-                    style={{ maxWidth: "1200px", margin: "0 auto", fontFamily: "var(--font-poppins)" }}
-                >
+            <section className="py-12 sm:py-16 bg-white">
+                <div className="max-w-5xl mx-auto px-4 sm:px-6">
                     {/* Header */}
-                    <div className="mb-10 text-center" style={{ fontFamily: "var(--font-poppins)" }}>
-                        <h1 className="text-3xl md:text-4xl font-bold text-gray-800" style={{ fontFamily: "var(--font-poppins)" }}>Privacy Policy</h1>
-                        <div className="h-1 w-16 bg-blue-500 mx-auto mt-4" style={{ fontFamily: "var(--font-poppins)" }}></div>
+                    <div className="mb-10 text-center">
+                        <h2 className="text-3xl md:text-4xl font-bold text-gray-800">Privacy Policy</h2>
+                        <div className="h-1 w-16 bg-blue-500 mx-auto mt-4"></div>
                     </div>
                     
                     {/* Content */}
@@ -190,7 +185,6 @@ export default function PrivacyPolicyPage() {
                     </div>
                 </div>
             </section>
-        </Layout>
-        </>
+        </ModernLayout>
     );
 }

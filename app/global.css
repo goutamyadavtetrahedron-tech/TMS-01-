@@ -1,344 +1,76 @@
 @import "tailwindcss";
 
-/* ==============================================================
-   ANTI-FOUC (Flash of Unstyled Content) DEFENSE GUARDS
-   ============================================================== */
-/* 1. Prevent inline SVGs from expanding before stylesheets mount */
-svg {
-  max-width: 100%;
-  box-sizing: border-box;
+@theme {
+  --font-sans: var(--font-poppins), 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
-.top-link svg,
-nav svg,
-header svg,
-.main-header svg,
-.tetra-navbar svg {
+:root {
+  --font-poppins: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-outfit: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-inter: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --title-font: var(--font-outfit);
+}
+
+html,
+body {
+  font-family: var(--font-poppins, 'Poppins', sans-serif);
+}
+
+/* Prevent inline SVGs from expanding before Tailwind/CSS fully mounts (FOUC defense) */
+svg {
+  max-width: 100%;
+}
+
+.top-bar svg,
+.tetra-navbar svg,
+.main-header svg {
   max-width: 24px !important;
   max-height: 24px !important;
   width: auto;
 }
 
-/* 2. Prevent FontAwesome icons from showing as raw giant characters */
-.fa, .fas, .fab, .far, .fal, .fad, [class^="icon-"], [class*=" icon-"] {
-  display: inline-block;
-  line-height: 1;
-  font-style: normal;
-  font-variant: normal;
-  text-rendering: auto;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* 3. Prevent WOW.js hidden flash: elements remain visible before JS scroll animation triggers */
-.wow {
-  visibility: visible !important;
-}
-
-/* 4. Page Wrapper baseline structure */
-.page-wrapper {
-  position: relative;
-  margin: 0 auto;
-  width: 100%;
-  min-width: 300px;
-  overflow: hidden;
-}
-
-
-:root {
-    --font-poppins: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    --font-outfit: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    --elitecons-font: var(--font-poppins);
-    --title-font: var(--font-outfit);
-    --tagline-size: 32px;
-    --heading-size: 43px;
-    --body-text-size: 18px;
-    --small-text-size: 14px;
-  }
-  /* Apply global font family to all text nodes */
-  html, body,
-  h1, h2, h3, h4, h5, h6,
-  p, li, ul, ol, label, input, textarea, button, th, td, div, blockquote, pre, code, strong, em, b, small, sup, sub, legend, caption, figcaption, dt, dd {
-    font-family: var(--font-poppins, 'Poppins', sans-serif) !important;
-  }
-  /* About section specific font sizes */
-  .about-two .section-title__tagline {
-    font-size: 32px !important;
-  }
-  
-  .about-two .section-title__title {
-    font-size: 43px !important;
-  }
-  
-  /* Global tagline styling */
-  .section-title__tagline,
-  .section-title span.tagline,
-  .tagline {
-    font-family: var(--font-poppins), Poppins, sans-serif !important;
-    font-size: var(--tagline-size) !important;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    line-height: 1.2 !important;
-  }
-  
-  /* Global heading styling (exempts modern landing pages) */
-  h1:not(.modern-page h1):not(.modern-page *),
-  h2:not(.modern-page h2):not(.modern-page *),
-  h3:not(.modern-page h3):not(.modern-page *),
-  h4:not(.modern-page h4):not(.modern-page *),
-  h5:not(.modern-page h5):not(.modern-page *),
-  h6:not(.modern-page h6):not(.modern-page *),
-  .section-title__title,
-  .section-title h1,
-  .section-title h2,
-  .section-title h3,
-  .main-heading,
-  h1.section-title,
-  h2.section-title {
-    font-family: var(--font-poppins, 'Poppins', sans-serif) !important;
-    font-weight: 700 !important;
-  }
-
-  /* Isolate Navigation component from any global typography bleed */
-  .tetra-navbar,
-  .tetra-navbar * {
-    box-sizing: border-box;
-  }
-  
-  /* Services section specific styling */
-  .services-four__title,
-  .services-four__title a {
-    font-family: var(--font-poppins), Poppins, sans-serif !important;
-    font-size: 20px !important;
-    font-weight: 700 !important;
-    line-height: 1.1 !important;
-  }
-  
-  .services-four__text {
-    font-family: var(--font-poppins), Poppins, sans-serif !important;
-    font-size: 16px !important;
-    line-height: 1.5 !important;
-  }
-  
-  /* Responsive adjustments for services */
-  @media (max-width: 768px) {
-    .services-four__title,
-    .services-four__title a {
-      font-size: 18px !important;
-    }
-  
-    .services-four__text {
-      font-size: 14px !important;
-    }
-  }
-  
-  @media (max-width: 480px) {
-    .services-four__title,
-    .services-four__title a {
-      font-size: 16px !important;
-    }
-  
-    .services-four__text {
-      font-size: 13px !important;
-    }
-  }
-  
-  /* Global body text styling */
-  .section-text,
-  .content-text,
-  p:not(.section-title__tagline):not([class*="tagline"]):not(.blog-modern-layout p):not(.blog-modern-layout *):not(.modern-page p):not(.modern-page *):not(.modern-footer p):not(.modern-footer *):not(.dojo-page-root p):not(.dojo-page-root *):not(.dojo-2-page-root p):not(.dojo-2-page-root *):not(.dojo-modal-root p):not(.dojo-modal-root *) {
-    font-family: var(--font-poppins), Poppins, sans-serif !important;
-    font-size: var(--body-text-size);
-    line-height: 1.6;
-  }
-  
-  /* Global small text styling */
-  .small-text,
-  .caption,
-  [class*="caption"] {
-    font-family: var(--font-poppins), Poppins, sans-serif !important;
-    font-size: var(--small-text-size);
-    line-height: 1.5;
-  }
-  
-  /* Global section container styling */
-  section,
-  .section,
-  [class*="section"] {
-    font-family: var(--font-poppins), Poppins, sans-serif !important;
-  }
-  
-  /* Responsive typography vars */
-  @media (max-width: 768px) {
-    :root {
-      --tagline-size: 24px;
-      --heading-size: 32px;
-      --body-text-size: 16px;
-    }
-  
-    .about-two .section-title__tagline {
-      font-size: 27px !important;
-    }
-  
-    .about-two .section-title__title {
-      font-size: 37px !important;
-    }
-  }
-  
-  @media (max-width: 480px) {
-    :root {
-      --tagline-size: 24px;
-      --heading-size: 32px;
-      --body-text-size: 15px;
-    }
-  
-    .about-two .section-title__tagline {
-      font-size: 24px !important;
-    }
-  
-    .about-two .section-title__title {
-      font-size: 32px !important;
-    }
-  }
-  
-
-  .success-img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 8px;
-    display: block;
-    object-fit: cover;
-    width: 100%;
-    min-width: 220px;
-    margin-left: 60px;
-    margin-top: 140px;
-    transform: scale(1.5);
-  }
-
-  /* Allow sticky navbar to stick to viewport on scroll */
-  .page-wrapper {
-    overflow: clip !important;
-  }
-
-  /* Cross-browser scrollbar hiding */
-  .no-scrollbar::-webkit-scrollbar {
-    display: none !important;
-  }
-  .no-scrollbar {
-    -ms-overflow-style: none !important;
-    scrollbar-width: none !important;
-  }
-
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(4px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .animate-fadeIn {
-    animation: fadeIn 0.3s ease-out forwards;
-  }
-
-/* ==========================================================================
-   Modern Tailwind & Image Centering Safeguards
-   ========================================================================== */
-
-/* Ensure all images inside text-center containers or with mx-auto are centered */
-.text-center > img,
-div.text-center > img,
-div.text-center img.img-fluid,
-section.text-center img,
-img.mx-auto {
-  margin-left: auto !important;
-  margin-right: auto !important;
-  display: block !important;
-}
-
-/* Ensure flex containers designed to center images work reliably */
-.flex.justify-center img,
-.justify-center > img {
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
-
-/* ==========================================================================
-   Modern Landing Page Shield (.modern-page)
-   Provides 100% pure Tailwind CSS environment for new landing pages
-   ========================================================================== */
-.modern-page,
-.modern-page * {
+/* Isolate Navigation component box-sizing */
+.tetra-navbar,
+.tetra-navbar * {
   box-sizing: border-box;
 }
 
-/* Ensure modern page headings follow Tailwind utility classes without user-agent inflation */
-:where(.modern-page) h1,
-:where(.modern-page) h2,
-:where(.modern-page) h3,
-:where(.modern-page) h4,
-:where(.modern-page) h5,
-:where(.modern-page) h6 {
-  margin: 0;
-  font-family: var(--font-poppins, 'Poppins', sans-serif);
+/* Cross-browser scrollbar hiding */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
 }
 
-/* Ensure buttons in modern pages use inherited font and standard sizing */
-.modern-page button {
-  font-family: inherit;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* Neutralize Bootstrap Reboot button { border-radius: 0 } reset across modern pages */
-.modern-page button.rounded-full,
-.modern-page a.rounded-full,
-.modern-page .rounded-full,
-.dojo-modal-root button.rounded-full,
-.dojo-modal-root a.rounded-full,
-.dojo-modal-root .rounded-full {
-  border-radius: 9999px !important;
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out forwards;
 }
 
-.modern-page button.rounded-3xl,
-.modern-page a.rounded-3xl,
-.modern-page .rounded-3xl,
-.dojo-modal-root .rounded-3xl {
-  border-radius: 1.5rem !important;
+/* Ensure images inside text-center containers or with mx-auto are centered */
+.text-center > img,
+div.text-center > img,
+section.text-center img,
+img.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
 }
 
-.modern-page button.rounded-2xl,
-.modern-page a.rounded-2xl,
-.modern-page .rounded-2xl,
-.dojo-modal-root .rounded-2xl {
-  border-radius: 1rem !important;
-}
-
-.modern-page button.rounded-xl,
-.modern-page a.rounded-xl,
-.modern-page .rounded-xl,
-.dojo-modal-root .rounded-xl {
-  border-radius: 0.75rem !important;
-}
-
-.modern-page button.rounded-lg,
-.modern-page a.rounded-lg,
-.modern-page .rounded-lg,
-.dojo-modal-root .rounded-lg {
-  border-radius: 0.5rem !important;
-}
-
-.modern-page button.rounded-md,
-.modern-page a.rounded-md,
-.modern-page .rounded-md,
-.dojo-modal-root .rounded-md {
-  border-radius: 0.375rem !important;
-}
-
-.modern-page button.rounded,
-.modern-page a.rounded,
-.modern-page .rounded,
-.dojo-modal-root .rounded {
-  border-radius: 0.25rem !important;
+.flex.justify-center img,
+.justify-center > img {
+  margin-left: auto;
+  margin-right: auto;
 }

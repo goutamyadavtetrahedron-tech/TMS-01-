@@ -1,7 +1,7 @@
 "use client";
 
 import ContactForm from "@/components/ContactForm";
-import Layout from "@/components/layout/Layout";
+import ModernLayout from "@/components/layout/ModernLayout";
 import Image from "next/image";
 
 const esgLearningOutcomes = [
@@ -15,7 +15,7 @@ const esgLearningOutcomes = [
 
 export default function Page() {
   return (
-    <Layout>
+    <ModernLayout>
       <div style={{ ...containerStyle, fontFamily: "var(--font-poppins)" }}>
         {/* Banner Section */}
         <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
@@ -179,13 +179,13 @@ export default function Page() {
           </ul>
         </div>
       </div>
-    </Layout>
+    </ModernLayout>
   );
 }
 
 // Styles
 const containerStyle = {
-  maxWidth: "1440px",
+  maxWidth: "100%", overflowX: "clip",
   margin: "0 auto",
   padding: "0 20px",
 };
@@ -256,7 +256,7 @@ const bannerTextStyle = {
 };
 
 const paragraphContainer = {
-  width: "100vw",
+  width: "100%",
   maxWidth: "100%",
   margin: "0",
   padding: "0",

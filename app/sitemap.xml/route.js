@@ -1,7 +1,6 @@
-import fs from 'fs';
-import path from 'path';
 import { blogPosts, blogPages } from '../../lib/blogData';
 import { consultingPages } from '../../lib/servicesData';
+import { navigationData } from '../../components/layout/navbar/navigationData';
 import connectDB from '@/lib/mongodb';
 import Blog from '@/models/Blog';
 
@@ -32,25 +31,21 @@ export async function GET(request) {
   // --- 3. Consulting Slugs ---
   const consultingSlugs = Object.keys(consultingPages || {});
 
-  // --- 4. Menu Routes from Menu.js ---
-  const menuFilePath = path.join(process.cwd(), 'components/layout/Menu.js');
-  let menuFileContent = '';
-  try {
-    menuFileContent = fs.readFileSync(menuFilePath, 'utf8');
-  } catch (e) {
-    menuFileContent = '';
-  }
-
-  const menuHrefRegex = /<Link\s+href=["']([^"']+)["']/g;
+  // --- 4. Menu Routes from navigationData.js ---
   const menuRoutes = [];
-  let match;
-  while ((match = menuHrefRegex.exec(menuFileContent)) !== null) {
-    const rawRoute = match[1];
-    // Filter out fragment URLs (#), query strings (?), and empty values
-    if (rawRoute && !rawRoute.includes('#') && !rawRoute.includes('?')) {
-      menuRoutes.push(rawRoute);
+  const collectNavHrefs = (nodes) => {
+    if (!Array.isArray(nodes)) return;
+    for (const node of nodes) {
+      if (node?.href && !node.href.includes('#') && !node.href.includes('?')) {
+        menuRoutes.push(node.href);
+      }
+      if (node?.children) collectNavHrefs(node.children);
+      if (node?.subChildren) collectNavHrefs(node.subChildren);
+      if (node?.categories) collectNavHrefs(node.categories);
+      if (node?.items) collectNavHrefs(node.items);
     }
-  }
+  };
+  collectNavHrefs(navigationData);
 
   // --- 5. Verified Top-Level Routes (Clean production routes only) ---
   const folderRoutes = [

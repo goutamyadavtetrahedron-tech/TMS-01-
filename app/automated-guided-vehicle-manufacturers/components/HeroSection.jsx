@@ -17,7 +17,7 @@ import {
   ArrowRight
 } from "lucide-react";
 
-export default function HeroSection() {
+export default function HeroSection({ onExplore }) {
   const features = [
     { icon: <ShieldCheck size={16} />, title: "SAFE & RELIABLE" },
     { icon: <Cpu size={16} />, title: "SMART & INTELLIGENT" },
@@ -74,7 +74,11 @@ export default function HeroSection() {
               ))}
             </div>
 
-            <button className={`${styles.exploreBtn} wow animate__animated animate__fadeInUp`} data-wow-delay="0.4s">
+            <button
+              onClick={onExplore}
+              className={`${styles.exploreBtn} wow animate__animated animate__fadeInUp`}
+              data-wow-delay="0.4s"
+            >
               EXPLORE SOLUTIONS <ArrowRight size={16} />
             </button>
           </div>

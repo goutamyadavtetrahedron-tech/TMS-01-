@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import {
   FaCarSide, FaTractor, FaTools, FaBicycle, FaUtensils, FaCapsules,
   FaMicrochip, FaTv, FaDoorOpen, FaFighterJet, FaOilCan, FaLaptopCode,
-  FaCubes, FaIndustry, FaPlug, FaCogs, FaRobot, FaFlask, FaGem, FaTshirt
+  FaCubes, FaIndustry, FaPlug, FaCogs, FaRobot, FaFlask
 } from "react-icons/fa";
 
 const industries = [
@@ -27,8 +27,6 @@ const industries = [
   { icon: FaCogs, text: "Heavy Engg, Precision Fabrication, Project Infra", image: "/assets/images/industries/17.17.png" },
   { icon: FaRobot, text: "Machine Manufacturing and Robot", image: "/assets/images/industries/18.18.png" },
   { icon: FaFlask, text: "Fertilizer, Paper, Cement, Carbon, Refractory, ElectroCeramic", image: "/assets/images/industries/19.19.png" },
-  { icon: FaGem, text: "Gems & Jewelry", image: "/assets/images/industries/20.20.png" },
-  { icon: FaTshirt, text: "Textile, Garment, Footwear", image: "/assets/images/industries/21.21.png" },
   { icon: FaCogs, text: "Logistics / 3PL / SCM", image: "/assets/images/industries/22.22.png" }
 ];
 
@@ -389,7 +387,7 @@ export default function IndustriesSection() {
               <h3
                 style={{
                   fontSize: "24px",
-                  background: "var(--elitecons-base)",
+                  background: "#FF5E14",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                   fontWeight: "700",
@@ -536,7 +534,7 @@ export default function IndustriesSection() {
               <button
                 type="submit"
                 style={{
-                  background: "var(--elitecons-base)",
+                  background: "#FF5E14",
                   color: "#ffffff",
                   padding: "16px 28px",
                   border: "none",
@@ -554,7 +552,7 @@ export default function IndustriesSection() {
                 disabled={loading}
                 onMouseOver={(e) => {
                   if (!loading) {
-                  e.target.style.background = "var(--elitecons-base)";
+                  e.target.style.background = "#FF5E14";
                   e.target.style.boxShadow = "0 8px 20px rgba(76,81,191,0.5)";
                   e.target.style.transform = "translateY(-3px) scale(1.02)";
                   e.target.style.letterSpacing = "1px";
@@ -562,7 +560,7 @@ export default function IndustriesSection() {
                 }}
                 onMouseOut={(e) => {
                   if (!loading) {
-                  e.target.style.background = "var(--elitecons-base)";
+                  e.target.style.background = "#FF5E14";
                   e.target.style.boxShadow = "0 6px 15px rgba(76,81,191,0.3)";
                   e.target.style.transform = "translateY(0) scale(1)";
                   e.target.style.letterSpacing = "0.5px";

@@ -1,260 +1,155 @@
-'use client'
-import Layout from "@/components/layout/Layout"
-import Link from "next/link"
-import { useState } from "react"
-import ContactFormModal from "@/components/ContactFormModal"
+"use client";
 
-export default function Home() {
-    const [isModalOpen, setIsModalOpen] = useState(false)
-    const [modalButtonText, setModalButtonText] = useState("")
+import ModernLayout from "@/components/layout/ModernLayout";
+import { useState } from "react";
+import ContactFormModal from "@/components/ContactFormModal";
+import { Quote, ArrowRight } from "lucide-react";
 
-    const openModal = (buttonText) => {
-        setModalButtonText(buttonText)
-        setIsModalOpen(true)
-    }
+const TESTIMONIALS = [
+  {
+    name: "James Anderson",
+    role: "Software Engineer",
+    image: "/assets/images/testimonial/testimonial-two-client-1-1.jpg",
+    quote:
+      "Working with this company has been a game-changer for my business. Their expertise and innovative approach have helped us achieve remarkable results.",
+  },
+  {
+    name: "James Vince",
+    role: "Software Engineer",
+    image: "/assets/images/testimonial/testimonial-two-client-1-2.jpg",
+    quote:
+      "Working with this company has been a game-changer for my business. Their expertise and innovative approach have helped us achieve remarkable results.",
+  },
+  {
+    name: "Alisa Brown",
+    role: "Software Engineer",
+    image: "/assets/images/testimonial/testimonial-two-client-1-3.jpg",
+    quote:
+      "Working with this company has been a game-changer for my business. Their expertise and innovative approach have helped us achieve remarkable results.",
+  },
+  {
+    name: "Mike Hardson",
+    role: "Software Engineer",
+    image: "/assets/images/testimonial/testimonial-two-client-1-4.jpg",
+    quote:
+      "Working with this company has been a game-changer for my business. Their expertise and innovative approach have helped us achieve remarkable results.",
+  },
+  {
+    name: "Mike Hussie",
+    role: "Software Engineer",
+    image: "/assets/images/testimonial/testimonial-two-client-1-5.jpg",
+    quote:
+      "Working with this company has been a game-changer for my business. Their expertise and innovative approach have helped us achieve remarkable results.",
+  },
+  {
+    name: "Marco Jaonson",
+    role: "Software Engineer",
+    image: "/assets/images/testimonial/testimonial-two-client-1-6.jpg",
+    quote:
+      "Working with this company has been a game-changer for my business. Their expertise and innovative approach have helped us achieve remarkable results.",
+  },
+];
 
-    const closeModal = () => {
-        setIsModalOpen(false)
-        setModalButtonText("")
-    }
+export default function TestimonialsPage() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalButtonText, setModalButtonText] = useState("");
 
-    return (
-        <>
-            <Layout headerStyle={6} footerStyle={6} breadcrumbTitle="Testimonial">
-                {/*Testimonial Page Start*/}
-                <section className="testimonial-page">
-                    <div className="container">
-                        <div className="row">
-                            {/*Testimonial Two Single Start*/}
-                            <div className="col-xl-6 col-lg-6">
-                                <div className="testimonial-two__single">
-                                    <div className="testimonial-two__quote-icon">
-                                        <span className="icon-quote-2"></span>
-                                    </div>
-                                    <div className="testimonial-two__client-info">
-                                        <div className="testimonial-two__client-img">
-                                            <img src="assets/images/testimonial/testimonial-two-client-1-1.jpg" alt="James Anderson - Client Testimonial"/>
-                                        </div>
-                                        <div className="testimonial-two__client-content">
-                                            <h4 className="testimonial-two__client-name">James Anderson</h4>
-                                            <p className="testimonial-two__client-sub-title">Software Engineer</p>
-                                        </div>
-                                    </div>
-                                    <p className="testimonial-two__text">Working with this company has been a
-                                        game-changer for my the a business. Their expertise and innovative Their
-                                        expertise and approach have helped us achieve remarkable</p>
-                                </div>
-                            </div>
-                            {/*Testimonial Two Single End*/}
-                            {/*Testimonial Two Single Start*/}
-                            <div className="col-xl-6 col-lg-6">
-                                <div className="testimonial-two__single">
-                                    <div className="testimonial-two__quote-icon">
-                                        <span className="icon-quote-2"></span>
-                                    </div>
-                                    <div className="testimonial-two__client-info">
-                                        <div className="testimonial-two__client-img">
-                                            <img src="assets/images/testimonial/testimonial-two-client-1-2.jpg" alt="James Vince - Client Testimonial"/>
-                                        </div>
-                                        <div className="testimonial-two__client-content">
-                                            <h4 className="testimonial-two__client-name">James Vince</h4>
-                                            <p className="testimonial-two__client-sub-title">Software Engineer</p>
-                                        </div>
-                                    </div>
-                                    <p className="testimonial-two__text">Working with this company has been a
-                                        game-changer for my the a business. Their expertise and innovative Their
-                                        expertise and approach have helped us achieve remarkable</p>
-                                </div>
-                            </div>
-                            {/*Testimonial Two Single End*/}
-                            {/*Testimonial Two Single Start*/}
-                            <div className="col-xl-6 col-lg-6">
-                                <div className="testimonial-two__single">
-                                    <div className="testimonial-two__quote-icon">
-                                        <span className="icon-quote-2"></span>
-                                    </div>
-                                    <div className="testimonial-two__client-info">
-                                        <div className="testimonial-two__client-img">
-                                            <img src="assets/images/testimonial/testimonial-two-client-1-3.jpg" alt="Alisa Brown - Client Testimonial"/>
-                                        </div>
-                                        <div className="testimonial-two__client-content">
-                                            <h4 className="testimonial-two__client-name">Alisa Brown</h4>
-                                            <p className="testimonial-two__client-sub-title">Software Engineer</p>
-                                        </div>
-                                    </div>
-                                    <p className="testimonial-two__text">Working with this company has been a
-                                        game-changer for my the a business. Their expertise and innovative Their
-                                        expertise and approach have helped us achieve remarkable</p>
-                                </div>
-                            </div>
-                            {/*Testimonial Two Single End*/}
-                            {/*Testimonial Two Single Start*/}
-                            <div className="col-xl-6 col-lg-6">
-                                <div className="testimonial-two__single">
-                                    <div className="testimonial-two__quote-icon">
-                                        <span className="icon-quote-2"></span>
-                                    </div>
-                                    <div className="testimonial-two__client-info">
-                                        <div className="testimonial-two__client-img">
-                                            <img src="assets/images/testimonial/testimonial-two-client-1-4.jpg" alt="Mike Hardson - Client Testimonial"/>
-                                        </div>
-                                        <div className="testimonial-two__client-content">
-                                            <h4 className="testimonial-two__client-name">Mike Hardson</h4>
-                                            <p className="testimonial-two__client-sub-title">Software Engineer</p>
-                                        </div>
-                                    </div>
-                                    <p className="testimonial-two__text">Working with this company has been a
-                                        game-changer for my the a business. Their expertise and innovative Their
-                                        expertise and approach have helped us achieve remarkable</p>
-                                </div>
-                            </div>
-                            {/*Testimonial Two Single End*/}
-                            {/*Testimonial Two Single Start*/}
-                            <div className="col-xl-6 col-lg-6">
-                                <div className="testimonial-two__single">
-                                    <div className="testimonial-two__quote-icon">
-                                        <span className="icon-quote-2"></span>
-                                    </div>
-                                    <div className="testimonial-two__client-info">
-                                        <div className="testimonial-two__client-img">
-                                            <img src="assets/images/testimonial/testimonial-two-client-1-5.jpg" alt="Mike Hussie - Client Testimonial"/>
-                                        </div>
-                                        <div className="testimonial-two__client-content">
-                                            <h4 className="testimonial-two__client-name">Mike Hussie</h4>
-                                            <p className="testimonial-two__client-sub-title">Software Engineer</p>
-                                        </div>
-                                    </div>
-                                    <p className="testimonial-two__text">Working with this company has been a
-                                        game-changer for my the a business. Their expertise and innovative Their
-                                        expertise and approach have helped us achieve remarkable</p>
-                                </div>
-                            </div>
-                            {/*Testimonial Two Single End*/}
-                            {/*Testimonial Two Single Start*/}
-                            <div className="col-xl-6 col-lg-6">
-                                <div className="testimonial-two__single">
-                                    <div className="testimonial-two__quote-icon">
-                                        <span className="icon-quote-2"></span>
-                                    </div>
-                                    <div className="testimonial-two__client-info">
-                                        <div className="testimonial-two__client-img">
-                                            <img src="assets/images/testimonial/testimonial-two-client-1-6.jpg" alt="Marco Jaonson - Client Testimonial"/>
-                                        </div>
-                                        <div className="testimonial-two__client-content">
-                                            <h4 className="testimonial-two__client-name">Marco Jaonson</h4>
-                                            <p className="testimonial-two__client-sub-title">Software Engineer</p>
-                                        </div>
-                                    </div>
-                                    <p className="testimonial-two__text">Working with this company has been a
-                                        game-changer for my the a business. Their expertise and innovative Their
-                                        expertise and approach have helped us achieve remarkable</p>
-                                </div>
-                            </div>
-                            {/*Testimonial Two Single End*/}
-                        </div>
-                    </div>
-                </section>
-                {/*Testimonial Page End*/}
+  const openModal = (buttonText) => {
+    setModalButtonText(buttonText);
+    setIsModalOpen(true);
+  };
 
-                {/*CTA One Start*/}
-                <section
-                    className="cta-one"
-                    style={{ height: "auto", padding: "60px 0", boxSizing: "border-box", width: "100%" }}
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setModalButtonText("");
+  };
+
+  return (
+    <ModernLayout breadcrumbTitle="Testimonial">
+      {/* Testimonials Grid */}
+      <section className="py-12 sm:py-16 lg:py-20 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            {TESTIMONIALS.map((item) => (
+              <div
+                key={item.name}
+                className="relative bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow"
+              >
+                <div className="absolute top-6 right-6 w-10 h-10 rounded-full bg-[#FF5E14]/10 text-[#FF5E14] flex items-center justify-center">
+                  <Quote className="w-5 h-5" />
+                </div>
+
+                <div className="flex items-center gap-4 mb-5">
+                  <img
+                    src={item.image}
+                    alt={`${item.name} - Client Testimonial`}
+                    className="w-16 h-16 rounded-full object-cover border-2 border-[#FF5E14]/20 shrink-0"
+                  />
+                  <div>
+                    <h3 className="text-lg font-bold text-[#001659] m-0">
+                      {item.name}
+                    </h3>
+                    <p className="text-sm text-slate-500 font-medium m-0">
+                      {item.role}
+                    </p>
+                  </div>
+                </div>
+
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed m-0">
+                  {item.quote}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Banner */}
+      <section className="bg-gradient-to-r from-[#001659] via-[#051f6d] to-[#0a2c5e] py-14 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-6">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight m-0">
+                Crafting Digital Experiences That Inspire
+              </h2>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  openModal("Subscribe Us");
+                }}
+                className="flex flex-col sm:flex-row gap-3 max-w-xl"
+              >
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="Your E-mail"
+                  className="flex-1 px-4 py-3.5 rounded-xl bg-white/95 text-slate-900 placeholder:text-slate-500 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[#FF5E14]"
+                />
+                <button
+                  type="submit"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#FF5E14] hover:bg-[#e04d0a] text-white font-bold text-sm sm:text-base transition-colors cursor-pointer whitespace-nowrap"
                 >
-                    <div
-                        className="container"
-                        style={{
-                            margin: "0 auto",
-                            gap: "32px",
-                            width: "100%",
-                            maxWidth: "1200px",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "space-between",
-                            flexDirection: "row",
-                        }}
-                    >
-                        {/* Left Side: Text and Form */}
-                        <div
-                            style={{
-                                flex: 1,
-                                boxSizing: "border-box",
-                                display: "flex",
-                                flexDirection: "column",
-                                justifyContent: "center",
-                                alignItems: "flex-start",
-                                height: "100%",
-                                minHeight: "400px",
-                                padding: "0 0 0 24px",
-                            }}
-                        >
-                            <h3
-                                className=""
-                                style={{
-                                    marginBottom: "20px",
-                                    fontSize: "36px",
-                                    fontWeight: 700,
-                                    width: "200%",
-                                    color: "white"
-                                }}
-                            >
-                                Crafting Digital Experiences That Inspire
-                            </h3>
-                            <div className="cta-one__from-box">
-                                <form className="cta-one__form">
-                                    <div className="cta-one__input-box">
-                                        <input type="email" placeholder="Your E-mail" name="email" />
-                                    </div>
-                                    <button
-                                        type="button"
-                                        className="cta-one__btn thm-btn"
-                                        style={{ width: "60%" }}
-                                        onClick={() => openModal("Subscribe Us")}
-                                    >
-                                        Subscribe Us
-                                    </button>
-                                </form>
-                            </div>
-                        </div>
-                        {/* Right Side: Images */}
-                        <div
-                            style={{
-                                flex: 1,
-                                boxSizing: "border-box",
-                                display: "flex",
-                                flexDirection: "column",
-                                alignItems: "flex-end",
-                                justifyContent: "center",
-                                height: "80%",
-                                gap: "16px",
-                                paddingRight: "24px",
-                            }}
-                        >
-                            <img
-                                src="assets/images/resources/cta-one-img.png"
-                                alt="Inspiring Digital Experience"
-                                style={{
-                                    marginBottom: "8px",
-                                    zIndex: 2,
-                                    maxWidth: "350px",
-                                    width: "90%",
-                                    minHeight: "150px",
-                                    maxHeight: "40%",
-                                    borderRadius: "10px",
-                                    objectFit: "cover",
-                                    background: "none",
-                                }}
-                            />
-                        </div>
-                    </div>
-                </section>
-                {/*CTA One End*/}
-            </Layout>
-            <ContactFormModal
-                open={isModalOpen}
-                onClose={closeModal}
-                buttonText={modalButtonText}
-            />
-        </>
-    )
+                  <span>Subscribe Us</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </form>
+            </div>
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <img
+                src="/assets/images/resources/cta-one-img.png"
+                alt="Inspiring Digital Experience"
+                className="w-full max-w-sm rounded-2xl shadow-2xl border border-white/15 object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <ContactFormModal
+        open={isModalOpen}
+        onClose={closeModal}
+        buttonText={modalButtonText}
+      />
+    </ModernLayout>
+  );
 }

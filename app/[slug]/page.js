@@ -3,7 +3,7 @@
 import { consultingPages, skillTrainingData } from "@/lib/servicesData"; // Add skillTrainingData
 import { blogPages, recentBlogs } from "@/lib/blogData";
 import { notFound } from "next/navigation";
-import Layout from "@/components/layout/Layout";
+import ModernLayout from "@/components/layout/ModernLayout";
 import BlogDetails from "@/components/BlogDetails";
 import { useState, useEffect, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -682,6 +682,14 @@ export default function ServiceOrBlogPage({ params }) {
     setDebugInfo(null);
     setFallbackType(null);
 
+    // If this slug is already known as a consulting page or skill training page, do not query blog API
+    if ((consultingPages && consultingPages[params.slug]) || (skillTrainingData && skillTrainingData[params.slug])) {
+      const fallback = getFallbackData(params.slug);
+      setFallbackType(fallback.type);
+      setIsInitialized(true);
+      return;
+    }
+
     const fetchBlogData = async () => {
       // console.log("📡 Starting fetchBlogData for:", params.slug);
 
@@ -693,7 +701,7 @@ export default function ServiceOrBlogPage({ params }) {
 
         if (!directFetch.ok) {
           const errorText = await directFetch.text();
-          console.error("❌ Direct fetch error:", errorText);
+          // Fall back gracefully without cluttering console with expected 404s
           throw new Error(`API returned ${directFetch.status}: ${errorText}`);
         }
 
@@ -712,7 +720,7 @@ export default function ServiceOrBlogPage({ params }) {
           timestamp: new Date().toISOString(),
         });
       } catch (error) {
-        console.error("❌ Error in fetchBlogData:", error);
+        // Fall back gracefully to static service or blog data
         setBlogNotFound(true);
 
         // Check fallback data and set appropriate type
@@ -780,14 +788,14 @@ export default function ServiceOrBlogPage({ params }) {
   // Show loading state while initializing
   if (!isInitialized) {
     return (
-      <Layout>
+      <ModernLayout>
         <div className="flex items-center justify-center min-h-screen">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
             <p>Loading...</p>
           </div>
         </div>
-      </Layout>
+      </ModernLayout>
     );
   }
 
@@ -863,24 +871,14 @@ export default function ServiceOrBlogPage({ params }) {
   if (blogsLoading && !blogNotFound) {
     // console.log("🔄 Rendering loading state");
     return (
-      <Layout>
-        <div
-          className="container py-5"
-          style={{
-            minHeight: "60vh",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-          }}
-        >
+      <ModernLayout>
+        <div className="min-h-[60vh] flex items-center justify-center px-4 py-16">
           <div className="text-center">
-            <div className="spinner-border" role="status">
-              <span className="sr-only">Loading...</span>
-            </div>
-            <p className="mt-3">Loading blog...</p>
+            <div className="animate-spin rounded-full h-12 w-12 border-4 border-slate-200 border-t-[#001659] mx-auto mb-4" />
+            <p className="text-slate-600 font-medium">Loading blog...</p>
           </div>
         </div>
-      </Layout>
+      </ModernLayout>
     );
   }
 
@@ -899,9 +897,9 @@ export default function ServiceOrBlogPage({ params }) {
 
     // console.log("✅ Rendering BlogDetails with currentBlog");
     return (
-      <Layout>
+      <ModernLayout>
         <BlogDetails blog={currentBlog} recentBlogs={recentBlogsData} />
-      </Layout>
+      </ModernLayout>
     );
   }
 
@@ -914,29 +912,29 @@ export default function ServiceOrBlogPage({ params }) {
   ) {
     // console.log("📝 Using static fallback for:", params.slug);
     return (
-      <Layout>
+      <ModernLayout>
         <BlogDetails blog={blogPages[params.slug]} recentBlogs={recentBlogs} />
-      </Layout>
+      </ModernLayout>
     );
   }
 
   // If loading blogs, show loading state
   if (blogsLoading && !blogNotFound) {
     return (
-      <Layout>
-        <div className="container py-5">
-          <div className="text-center">
-            <h2>Blog Not Found</h2>
-            <p>
-              Sorry, we couldn't find a blog post for{" "}
-              <strong>{params.slug}</strong>.
-            </p>
-            {blogsError && (
-              <div className="alert alert-danger mt-3">{blogsError}</div>
-            )}
-          </div>
+      <ModernLayout>
+        <div className="max-w-3xl mx-auto px-4 py-16 text-center">
+          <h2 className="text-2xl font-bold text-[#001659] mb-2">Blog Not Found</h2>
+          <p className="text-slate-600">
+            Sorry, we couldn't find a blog post for{" "}
+            <strong className="text-slate-900">{params.slug}</strong>.
+          </p>
+          {blogsError && (
+            <div className="mt-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
+              {blogsError}
+            </div>
+          )}
         </div>
-      </Layout>
+      </ModernLayout>
     );
   }
 
@@ -951,7 +949,7 @@ export default function ServiceOrBlogPage({ params }) {
   // console.log(data.img, "this is new data");
 
   return (
-    <Layout>
+    <ModernLayout>
       <ContactFormModal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
@@ -1081,21 +1079,21 @@ export default function ServiceOrBlogPage({ params }) {
           })()}
 
           <div style={styles.bannerContent}>
-            <h1 className="display-4 fw-bold mb-3" style={{ color: "white" }}>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-3 text-white">
               {data.bannerTitle || data.title}
             </h1>
             {data.bannerSubtitle && (
-              <p className="lead mb-3 fs-5">{data.bannerSubtitle}</p>
+              <p className="text-lg sm:text-xl font-light mb-3 text-white/95">{data.bannerSubtitle}</p>
             )}
             {data.bannerDescription && (
-              <p className="mb-4 fs-5">{data.bannerDescription}</p>
+              <p className="mb-4 text-base sm:text-lg text-white/90">{data.bannerDescription}</p>
             )}
 
             {isNonEmptyArray(data.heroFeatures) && (
-              <ul className="list-unstyled d-flex flex-wrap justify-content-center gap-3 mb-4 fs-5">
+              <ul className="list-none p-0 flex flex-wrap justify-center gap-3 mb-4 text-base sm:text-lg">
                 {data.heroFeatures.map((feature, idx) => (
-                  <li key={idx} className="d-flex align-items-center">
-                    <Icons.CheckCircle size={20} className="me-2 text-success" />
+                  <li key={idx} className="flex items-center gap-2">
+                    <Icons.CheckCircle size={20} className="text-emerald-400 shrink-0" />
                     <span>{feature}</span>
                   </li>
                 ))}
@@ -1170,17 +1168,18 @@ export default function ServiceOrBlogPage({ params }) {
                   renderSectionTitle(
                     data.improvementAreas.title || "Key Improvement Areas"
                   )}
-                <div className="row g-4 justify-content-center">
+                <div
+                  className={`grid gap-6 ${
+                    data.improvementAreas.length === 4
+                      ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+                      : data.improvementAreas.length === 2
+                      ? "grid-cols-1 md:grid-cols-2"
+                      : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+                  }`}
+                >
                   {data.improvementAreas.map((item, index) => {
-                    const count = data.improvementAreas.length;
-                    const colClass =
-                      count === 4
-                        ? "col-lg-3 col-md-6 col-sm-6"
-                        : count === 2
-                        ? "col-lg-6 col-md-6"
-                        : "col-lg-4 col-md-6 col-sm-6";
                     return (
-                    <div key={index} className={colClass}>
+                    <div key={index}>
                       <div
                         style={{
                           ...styles.infoCard,
@@ -1222,23 +1221,23 @@ export default function ServiceOrBlogPage({ params }) {
                     data.aboutSection.image) &&
                     data.aboutSection.title &&
                     renderSectionTitle(data.aboutSection.title)}
-                  <div className="row g-4 align-items-center">
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                     {data.aboutSection.image && (
-                      <div className="col-md-6">
+                      <div className="md:col-span-6">
                         <img
                           src={data.aboutSection.image}
                           alt={data.aboutSection.title || "About Section Image"}
-                          className="img-fluid rounded shadow"
+                          className="w-full h-auto rounded-lg shadow-md"
                         />
                       </div>
                     )}
                     {isNonEmptyString(data.aboutSection.text) && (
                       <div
                         className={
-                          data.aboutSection.image ? "col-md-6" : "col-12"
+                          data.aboutSection.image ? "md:col-span-6" : "md:col-span-12"
                         }
                       >
-                        <div className="fs-5">
+                        <div className="text-base sm:text-lg leading-relaxed">
                           {renderParagraphs(data.aboutSection.text)}
                         </div>
                       </div>
@@ -1253,17 +1252,18 @@ export default function ServiceOrBlogPage({ params }) {
                 {/* --- MODIFIED: Conditional Title --- */}
                 {isNonEmptyArray(data.objectives.items) &&
                   renderSectionTitle(data.objectives.title || "Our Objectives")}
-                <div className="row g-4 justify-content-center">
+                <div
+                  className={`grid gap-6 ${
+                    data.objectives.items.length === 4
+                      ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+                      : data.objectives.items.length === 2
+                      ? "grid-cols-1 md:grid-cols-2"
+                      : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+                  }`}
+                >
                   {data.objectives.items.map((item, index) => {
-                    const count = data.objectives.items.length;
-                    const colClass =
-                      count === 4
-                        ? "col-lg-3 col-md-6 col-sm-6"
-                        : count === 2
-                        ? "col-lg-6 col-md-6"
-                        : "col-lg-4 col-md-6 col-sm-6";
                     return (
-                    <div key={index} className={colClass}>
+                    <div key={index}>
                       <div
                         style={{
                           ...styles.infoCard,
@@ -1313,26 +1313,20 @@ export default function ServiceOrBlogPage({ params }) {
                       data.challenges.title || "Common Challenges"
                     )}
                   {isNonEmptyString(data.challenges.introText) && (
-                    <div
-                      className="fs-5 mx-auto mb-4"
-                      style={{ maxWidth: "800px" }}
-                    >
+                    <div className="text-base sm:text-lg mx-auto mb-6 max-w-3xl">
                       {renderParagraphs(data.challenges.introText)}
                     </div>
                   )}
 
                   {isNonEmptyArray(data.challenges.items) && (
-                    <div className="row g-4 justify-content-center mb-4">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 mb-6">
                       {data.challenges.items.map((item, index) => (
-                        <div
-                          key={index}
-                          className="col-lg-2 col-md-3 col-sm-4 col-6 text-center"
-                        >
+                        <div key={index} className="text-center">
                           {item.img && (
                             <img
                               src={item.img}
                               alt={item.title}
-                              className="img-fluid rounded-circle shadow-sm mb-2 mx-auto d-block"
+                              className="rounded-full shadow-sm mb-2 mx-auto block"
                               style={{
                                 width: "150px",
                                 height: "150px",
@@ -1341,7 +1335,7 @@ export default function ServiceOrBlogPage({ params }) {
                             />
                           )}
                           {item.icon && getIcon(item.icon)}
-                          <h6 className="fw-semibold mt-2">{item.title}</h6>
+                          <h6 className="font-semibold mt-2 text-sm sm:text-base">{item.title}</h6>
                           {item.desc && (
                             <p style={{ fontSize: "0.9rem" }}>{item.desc}</p>
                           )}
@@ -1351,10 +1345,7 @@ export default function ServiceOrBlogPage({ params }) {
                   )}
 
                   {isNonEmptyString(data.challenges.outroText) && (
-                    <div
-                      className="fs-5 text-center mx-auto mt-4"
-                      style={{ maxWidth: "800px" }}
-                    >
+                    <div className="text-base sm:text-lg text-center mx-auto mt-6 max-w-3xl">
                       {renderParagraphs(data.challenges.outroText)}
                     </div>
                   )}
@@ -1370,10 +1361,10 @@ export default function ServiceOrBlogPage({ params }) {
                   {(isNonEmptyArray(data.comparison.table) ||
                     isNonEmptyString(data.comparison.textContent)) &&
                     renderSectionTitle(data.comparison.title || "Comparison")}
-                  <div className="row g-4 align-items-start">
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
                     {isNonEmptyArray(data.comparison.table) && (
-                      <div className="col-md-7">
-                        <div className="table-responsive">
+                      <div className="md:col-span-7">
+                        <div className="overflow-x-auto">
                           <table style={styles.comparisonTable}>
                             <thead>
                               <tr>
@@ -1434,11 +1425,11 @@ export default function ServiceOrBlogPage({ params }) {
                       <div
                         className={
                           isNonEmptyArray(data.comparison.table)
-                            ? "col-md-5"
-                            : "col-12"
+                            ? "md:col-span-5"
+                            : "md:col-span-12"
                         }
                       >
-                        <div className="p-3 fs-5">
+                        <div className="p-3 text-base sm:text-lg leading-relaxed">
                           {renderParagraphs(data.comparison.textContent)}
                         </div>
                       </div>
@@ -1545,25 +1536,25 @@ export default function ServiceOrBlogPage({ params }) {
                     renderSectionTitle(
                       data.feedback.title || "Client Feedback"
                     )}
-                  <div className="row g-4 align-items-center">
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                     {isNonEmptyString(data.feedback.textContent) && (
                       <div
                         className={
-                          data.feedback.videoUrl ? "col-md-6" : "col-12"
+                          data.feedback.videoUrl ? "md:col-span-6" : "md:col-span-12"
                         }
                       >
-                        <div className="fs-5">
+                        <div className="text-base sm:text-lg leading-relaxed">
                           {renderParagraphs(data.feedback.textContent)}
                         </div>
                       </div>
                     )}
                     {data.feedback.videoUrl && (
-                      <div className="col-md-6">
-                        <div className="ratio ratio-16x9 rounded shadow overflow-hidden">
+                      <div className="md:col-span-6">
+                        <div className="aspect-video rounded-lg shadow-md overflow-hidden">
                           <video
                             controls
                             src={data.feedback.videoUrl}
-                            className="w-100"
+                            className="w-full h-full object-cover"
                           >
                             Your browser does not support the video tag.
                           </video>
@@ -1572,8 +1563,8 @@ export default function ServiceOrBlogPage({ params }) {
                     )}
                     {!data.feedback.videoUrl &&
                       isNonEmptyString(data.feedback.textContent) && ( // Placeholder if only text exists
-                        <div className="col-md-6 text-center text-muted fst-italic">
-                          <Icons.VideoOff size={50} className="mb-2" />
+                        <div className="md:col-span-6 text-center text-slate-500 italic">
+                          <Icons.VideoOff size={50} className="mb-2 mx-auto" />
                           <p>Video testimonial coming soon.</p>
                         </div>
                       )}
@@ -1704,7 +1695,7 @@ export default function ServiceOrBlogPage({ params }) {
               <section style={{ ...styles.dynamicSection, ...styles.dynamicSectionBgLight }} className="text-center">
                 {renderSectionTitle(data.targetAudience.title || "Who Should Attend?")}
                 {data.targetAudience.introText && (
-                  <div className="fs-5 text-center mx-auto mb-4" style={{ maxWidth: "800px" }}>
+                  <div className="text-base sm:text-lg text-center mx-auto mb-4 max-w-3xl">
                     {renderParagraphs(data.targetAudience.introText)}
                   </div>
                 )}
@@ -1888,7 +1879,7 @@ export default function ServiceOrBlogPage({ params }) {
                     ...styles.certificationSection,
                   }}
                 >
-                  <div className="container">
+                  <div className="max-w-7xl mx-auto px-4">
                     {/* --- MODIFIED: Conditional Title --- */}
                     {(isNonEmptyString(data.certification.content) ||
                       isNonEmptyArray(data.certification.process) ||
@@ -1900,24 +1891,21 @@ export default function ServiceOrBlogPage({ params }) {
                         </div>
                       )}
                     {isNonEmptyString(data.certification.content) && (
-                      <div
-                        className="mb-4 fs-5 text-center mx-auto"
-                        style={{ maxWidth: "800px" }}
-                      >
+                      <div className="mb-4 text-base sm:text-lg text-center mx-auto max-w-3xl">
                         {renderParagraphs(data.certification.content)}
                       </div>
                     )}
 
                     {isNonEmptyArray(data.certification.process) && (
                       <>
-                        <h4 className="mb-4 text-center fw-semibold">
+                        <h4 className="mb-4 text-center font-semibold text-lg">
                           {data.certification.subtitle ||
                             "Certification Process"}
                         </h4>
-                        <div className="row justify-content-center">
-                          <div className="col-md-10">
+                        <div className="max-w-4xl mx-auto">
+                          <div>
                             {/* Using ol for semantic ordered list */}
-                            <ol className="list-unstyled">
+                            <ol className="list-none p-0 m-0">
                               {data.certification.process.map((step, idx) => (
                                 <li key={idx} style={styles.stepItem}>
                                   <div style={styles.stepNumber}>{idx + 1}</div>
@@ -1931,8 +1919,8 @@ export default function ServiceOrBlogPage({ params }) {
                     )}
 
                     {isNonEmptyString(data.certification.note) && (
-                      <div className="alert alert-info mt-4 text-center">
-                        <p className="mb-0 fw-medium">
+                      <div className="mt-6 p-4 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-center">
+                        <p className="mb-0 font-medium">
                           {data.certification.note}
                         </p>
                       </div>
@@ -1951,19 +1939,19 @@ export default function ServiceOrBlogPage({ params }) {
                   {(data.implementationProcess.image ||
                     isNonEmptyArray(data.implementationProcess.steps) ||
                     isNonEmptyArray(data.implementationProcess.process)) && (
-                      <div className="text-center mb-5">
+                      <div className="text-center mb-8">
                         {renderSectionTitle(
                           data.implementationProcess.title || "Our Approach"
                         )}
                       </div>
                     )}
-                  <div className="row align-items-center g-4">
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                     {data.implementationProcess.image && (
-                      <div className="col-md-5 text-center">
+                      <div className="md:col-span-5 text-center">
                         <img
                           src={data.implementationProcess.image}
                           alt="Implementation Process"
-                          className="img-fluid rounded shadow-sm"
+                          className="w-full h-auto rounded-lg shadow-sm mx-auto"
                         />
                       </div>
                     )}
@@ -1972,11 +1960,11 @@ export default function ServiceOrBlogPage({ params }) {
                       <div
                         className={
                           data.implementationProcess.image
-                            ? "col-md-7"
-                            : "col-12"
+                            ? "md:col-span-7"
+                            : "md:col-span-12"
                         }
                       >
-                        <ol className="list-unstyled">
+                        <ol className="list-none p-0 m-0">
                           {data.implementationProcess.steps.map((step, idx) => (
                             <li key={idx} style={styles.stepItem}>
                               <div style={styles.stepNumber}>{idx + 1}</div>
@@ -1992,11 +1980,11 @@ export default function ServiceOrBlogPage({ params }) {
                         <div
                           className={
                             data.implementationProcess.image
-                              ? "col-md-7"
-                              : "col-12"
+                              ? "md:col-span-7"
+                              : "md:col-span-12"
                           }
                         >
-                          <ol className="list-unstyled">
+                          <ol className="list-none p-0 m-0">
                             {data.implementationProcess.process.map(
                               (step, idx) => (
                                 <li key={idx} style={styles.stepItem}>
@@ -2048,7 +2036,7 @@ export default function ServiceOrBlogPage({ params }) {
                       ...styles.caseStudySection,
                     }}
                   >
-                    <div className="container">
+                    <div className="max-w-7xl mx-auto px-4">
                       {/* --- MODIFIED: Conditional Title (based on hasCaseStudies) --- */}
                       {hasCaseStudies && (
                         <div className="text-center">
@@ -2083,118 +2071,108 @@ export default function ServiceOrBlogPage({ params }) {
                           return (
                             <div
                               key={studyIndex}
-                              className={`mb-5 ${studyIndex < studies.length - 1
-                                ? "border-bottom pb-4"
+                              className={`mb-10 ${studyIndex < studies.length - 1
+                                ? "border-b border-slate-200 pb-8"
                                 : ""
                                 }`}
                             >
                               {study.title && (
-                                <h4 className="mb-1 fw-semibold">
+                                <h4 className="mb-1 text-xl font-semibold text-[#001659]">
                                   {study.title}
                                 </h4>
                               )}
                               {study.company && (
-                                <h6 className="text-muted mb-3">
+                                <h6 className="text-slate-500 mb-3 text-sm font-medium">
                                   {study.company}
                                 </h6>
                               )}
                               {isNonEmptyString(study.content) && (
-                                <div className="mb-4 fs-5">
+                                <div className="mb-4 text-base sm:text-lg">
                                   {renderParagraphs(study.content)}
                                 </div>
                               )}
 
                               {hasCardContent && (
-                                <div className="row mt-4 g-4">
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
                                   {/* Challenges */}
                                   {isNonEmptyArray(challenges) && (
-                                    <div className="col-md-4">
-                                      <div className="card h-100 shadow-sm">
-                                        <div className="card-header bg-danger text-white">
-                                          <h5 className="mb-0 fw-semibold">
-                                            Challenges
-                                          </h5>
-                                        </div>
-                                        <div className="card-body">
-                                          <ul className="list-unstyled mb-0">
-                                            {challenges.map((item, idx) => (
-                                              <li
-                                                key={idx}
-                                                className="mb-2 d-flex align-items-start"
-                                              >
-                                                <Icons.XCircle
-                                                  size={18}
-                                                  className="text-danger flex-shrink-0"
-                                                  style={styles.listGroupIcon}
-                                                />{" "}
-                                                <span>{item}</span>
-                                              </li>
-                                            ))}
-                                          </ul>
-                                        </div>
+                                    <div className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden flex flex-col">
+                                      <div className="bg-red-600 text-white px-5 py-3">
+                                        <h5 className="mb-0 font-semibold text-base text-white">
+                                          Challenges
+                                        </h5>
+                                      </div>
+                                      <div className="p-5 flex-1">
+                                        <ul className="list-none p-0 m-0 space-y-2.5">
+                                          {challenges.map((item, idx) => (
+                                            <li
+                                              key={idx}
+                                              className="flex items-start gap-2.5 text-sm text-slate-700"
+                                            >
+                                              <Icons.XCircle
+                                                size={18}
+                                                className="text-red-600 shrink-0 mt-0.5"
+                                              />
+                                              <span>{item}</span>
+                                            </li>
+                                          ))}
+                                        </ul>
                                       </div>
                                     </div>
                                   )}
                                   {/* Approach */}
                                   {isNonEmptyArray(approach) && (
-                                    <div className="col-md-4">
-                                      <div className="card h-100 shadow-sm">
-                                        <div className="card-header bg-primary text-white">
-                                          <h5 className="mb-0 fw-semibold">
-                                            Approach
-                                          </h5>
-                                        </div>
-                                        <div className="card-body">
-                                          {/* Check if approach is text or list */}
-                                          {typeof approach === "string" ? (
-                                            <p>{approach}</p>
-                                          ) : (
-                                            <ul className="list-unstyled mb-0">
-                                              {approach.map((item, idx) => (
-                                                <li
-                                                  key={idx}
-                                                  className="mb-2 d-flex align-items-start"
-                                                >
-                                                  <Icons.ArrowRightCircle
-                                                    size={18}
-                                                    className="text-primary flex-shrink-0"
-                                                    style={styles.listGroupIcon}
-                                                  />{" "}
-                                                  <span>{item}</span>
-                                                </li>
-                                              ))}
-                                            </ul>
-                                          )}
-                                        </div>
+                                    <div className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden flex flex-col">
+                                      <div className="bg-blue-600 text-white px-5 py-3">
+                                        <h5 className="mb-0 font-semibold text-base text-white">
+                                          Approach
+                                        </h5>
+                                      </div>
+                                      <div className="p-5 flex-1">
+                                        {typeof approach === "string" ? (
+                                          <p className="text-sm text-slate-700 m-0">{approach}</p>
+                                        ) : (
+                                          <ul className="list-none p-0 m-0 space-y-2.5">
+                                            {approach.map((item, idx) => (
+                                              <li
+                                                key={idx}
+                                                className="flex items-start gap-2.5 text-sm text-slate-700"
+                                              >
+                                                <Icons.ArrowRightCircle
+                                                  size={18}
+                                                  className="text-blue-600 shrink-0 mt-0.5"
+                                                />
+                                                <span>{item}</span>
+                                              </li>
+                                            ))}
+                                          </ul>
+                                        )}
                                       </div>
                                     </div>
                                   )}
                                   {/* Results */}
                                   {isNonEmptyArray(results) && (
-                                    <div className="col-md-4">
-                                      <div className="card h-100 shadow-sm">
-                                        <div className="card-header bg-success text-white">
-                                          <h5 className="mb-0 fw-semibold">
-                                            Results
-                                          </h5>
-                                        </div>
-                                        <div className="card-body">
-                                          <ul className="list-unstyled mb-0">
-                                            {results.map((item, idx) => (
-                                              <li
-                                                key={idx}
-                                                className="mb-2 d-flex align-items-start"
-                                              >
-                                                <Icons.CheckCircle
-                                                  size={18}
-                                                  className="text-success flex-shrink-0"
-                                                  style={styles.listGroupIcon}
-                                                />{" "}
-                                                <span>{item}</span>
-                                              </li>
-                                            ))}
-                                          </ul>
-                                        </div>
+                                    <div className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden flex flex-col">
+                                      <div className="bg-emerald-600 text-white px-5 py-3">
+                                        <h5 className="mb-0 font-semibold text-base text-white">
+                                          Results
+                                        </h5>
+                                      </div>
+                                      <div className="p-5 flex-1">
+                                        <ul className="list-none p-0 m-0 space-y-2.5">
+                                          {results.map((item, idx) => (
+                                            <li
+                                              key={idx}
+                                              className="flex items-start gap-2.5 text-sm text-slate-700"
+                                            >
+                                              <Icons.CheckCircle
+                                                size={18}
+                                                className="text-emerald-600 shrink-0 mt-0.5"
+                                              />
+                                              <span>{item}</span>
+                                            </li>
+                                          ))}
+                                        </ul>
                                       </div>
                                     </div>
                                   )}
@@ -2227,26 +2205,25 @@ export default function ServiceOrBlogPage({ params }) {
                     ...styles.dynamicSectionBgAccent,
                   }}
                 >
-                  <div className="container">
+                  <div className="max-w-7xl mx-auto px-4">
                     {/* --- MODIFIED: Conditional Title --- */}
                     {(isNonEmptyArray(data.benefits.list) ||
                       data.benefits.cta) &&
                       renderSectionTitle(data.benefits.title || "Benefits")}
-                    <div className="row g-4 align-items-center">
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                       {isNonEmptyArray(data.benefits.list) && (
                         <div
-                          className={data.benefits.cta ? "col-md-7" : "col-12"}
+                          className={data.benefits.cta ? "md:col-span-7" : "md:col-span-12"}
                         >
-                          <ul className="list-unstyled row">
+                          <ul className="list-none p-0 m-0 grid grid-cols-1 sm:grid-cols-2 gap-3">
                             {data.benefits.list.map((item, index) => (
                               <li
                                 key={index}
-                                className="mb-2 d-flex align-items-center fs-5 col-sm-6"
+                                className="flex items-center gap-2.5 text-base sm:text-lg"
                               >
                                 <Icons.CheckSquare
                                   size={20}
-                                  className="text-success flex-shrink-0"
-                                  style={styles.listGroupIcon}
+                                  className="text-emerald-600 shrink-0"
                                 />
                                 <span>{item}</span>
                               </li>
@@ -2257,9 +2234,9 @@ export default function ServiceOrBlogPage({ params }) {
                       {data.benefits.cta &&
                         (isNonEmptyString(data.benefits.cta.text) ||
                           isNonEmptyString(data.benefits.cta.buttonText)) && (
-                          <div className="col-md-5 text-center text-md-start ps-md-5">
+                          <div className="md:col-span-5 text-center md:text-left md:pl-8">
                             {isNonEmptyString(data.benefits.cta.text) && (
-                              <h3 className="fw-semibold mb-3">
+                              <h3 className="font-semibold text-xl mb-3">
                                 {data.benefits.cta.text}
                               </h3>
                             )}
@@ -2285,25 +2262,23 @@ export default function ServiceOrBlogPage({ params }) {
                       data.visualTools.title || "Visual Tools Examples"
                     )}
                   {isNonEmptyString(data.visualTools.introText) && (
-                    <div
-                      className="fs-5 mx-auto mb-4"
-                      style={{ maxWidth: "800px" }}
-                    >
+                    <div className="text-base sm:text-lg mx-auto mb-6 max-w-3xl">
                       {renderParagraphs(data.visualTools.introText)}
                     </div>
                   )}
                   {isNonEmptyArray(data.visualTools.items) && (
-                    <div className="row g-4 justify-content-center">
+                    <div
+                      className={`grid gap-6 ${
+                        data.visualTools.items.length === 4
+                          ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
+                          : data.visualTools.items.length === 2
+                          ? "grid-cols-1 md:grid-cols-2"
+                          : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+                      }`}
+                    >
                       {data.visualTools.items.map((tool, index) => {
-                        const count = data.visualTools.items.length;
-                        const colClass =
-                          count === 4
-                            ? "col-lg-3 col-md-6"
-                            : count === 2
-                            ? "col-lg-6 col-md-6"
-                            : "col-lg-4 col-md-6";
                         return (
-                        <div key={index} className={colClass}>
+                        <div key={index}>
                           <div
                             style={{
                               ...styles.infoCard,
@@ -2346,17 +2321,18 @@ export default function ServiceOrBlogPage({ params }) {
                 {/* --- MODIFIED: Conditional Title --- */}
                 {isNonEmptyArray(data.layoutTypes.items) &&
                   renderSectionTitle(data.layoutTypes.title || "Layout Types")}
-                <div className="row g-4 justify-content-center">
+                <div
+                  className={`grid gap-6 ${
+                    data.layoutTypes.items.length === 4
+                      ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
+                      : data.layoutTypes.items.length === 2
+                      ? "grid-cols-1 md:grid-cols-2"
+                      : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+                  }`}
+                >
                   {data.layoutTypes.items.map((layout, index) => {
-                    const count = data.layoutTypes.items.length;
-                    const colClass =
-                      count === 4
-                        ? "col-lg-3 col-md-6"
-                        : count === 2
-                        ? "col-lg-6 col-md-6"
-                        : "col-lg-4 col-md-6";
                     return (
-                    <div key={index} className={colClass}>
+                    <div key={index}>
                       <div
                         style={{
                           ...styles.infoCard,
@@ -2396,25 +2372,23 @@ export default function ServiceOrBlogPage({ params }) {
                     isNonEmptyString(data.agvTypes.introText)) &&
                     renderSectionTitle(data.agvTypes.title || "Types of AGVs")}
                   {isNonEmptyString(data.agvTypes.introText) && (
-                    <div
-                      className="fs-5 mx-auto mb-4"
-                      style={{ maxWidth: "800px" }}
-                    >
+                    <div className="text-base sm:text-lg mx-auto mb-6 max-w-3xl">
                       {renderParagraphs(data.agvTypes.introText)}
                     </div>
                   )}
                   {isNonEmptyArray(data.agvTypes.items) && (
-                    <div className="row g-4 justify-content-center">
+                    <div
+                      className={`grid gap-6 ${
+                        data.agvTypes.items.length === 4
+                          ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
+                          : data.agvTypes.items.length === 2
+                          ? "grid-cols-1 md:grid-cols-2"
+                          : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+                      }`}
+                    >
                       {data.agvTypes.items.map((agv, index) => {
-                        const count = data.agvTypes.items.length;
-                        const colClass =
-                          count === 4
-                            ? "col-lg-3 col-md-6"
-                            : count === 2
-                            ? "col-lg-6 col-md-6"
-                            : "col-lg-4 col-md-6";
                         return (
-                        <div key={index} className={colClass}>
+                        <div key={index}>
                           <div
                             style={{
                               ...styles.infoCard,
@@ -2457,17 +2431,18 @@ export default function ServiceOrBlogPage({ params }) {
                 {/* --- MODIFIED: Conditional Title --- */}
                 {isNonEmptyArray(data.applications.items) &&
                   renderSectionTitle(data.applications.title || "Applications")}
-                <div className="row g-4 justify-content-center">
+                <div
+                  className={`grid gap-6 ${
+                    data.applications.items.length === 4
+                      ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
+                      : data.applications.items.length === 2
+                      ? "grid-cols-1 md:grid-cols-2"
+                      : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+                  }`}
+                >
                   {data.applications.items.map((app, index) => {
-                    const count = data.applications.items.length;
-                    const colClass =
-                      count === 4
-                        ? "col-lg-3 col-md-6"
-                        : count === 2
-                        ? "col-lg-6 col-md-6"
-                        : "col-lg-4 col-md-6";
                     return (
-                    <div key={index} className={colClass}>
+                    <div key={index}>
                       <div
                         style={{
                           ...styles.infoCard,
@@ -2633,19 +2608,19 @@ export default function ServiceOrBlogPage({ params }) {
                       data.coreConcepts.title || "Core Concepts"
                     )}
                   {data.coreConcepts.image && (
-                    <div className="mb-4">
+                    <div className="mb-6">
                       <img
                         src={data.coreConcepts.image}
                         alt={data.coreConcepts.title || "Core Concepts Image"}
-                        className="img-fluid rounded shadow-sm"
+                        className="w-full h-auto rounded-lg shadow-sm mx-auto"
                         style={{ maxWidth: "600px" }}
                       />
                     </div>
                   )}
                   {isNonEmptyArray(data.coreConcepts.items) && (
-                    <div className="row g-4 justify-content-center">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       {data.coreConcepts.items.map((concept, index) => (
-                        <div key={index} className="col-md-6">
+                        <div key={index}>
                           <div
                             style={{ ...styles.infoCard, textAlign: "justify" }}
                           >
@@ -2678,20 +2653,20 @@ export default function ServiceOrBlogPage({ params }) {
                   {(data.clients.image ||
                     isNonEmptyString(data.clients.text)) &&
                     renderSectionTitle(data.clients.title || "Our Clients")}
-                  <div className="container">
+                  <div className="max-w-7xl mx-auto px-4">
                     {data.clients.image && (
                       <>
                       <img
                         src={data.clients.image}
                         alt="Client Logos"
-                        className="img-fluid"
+                        className="max-w-full h-auto mx-auto block"
                         style={{ maxHeight: "1000px", width: "auto" }}
                       />
                        {data.clients.image2 && (
         <img
           src={data.clients.image2}
           alt="Client Logos"
-          className="img-fluid"
+          className="max-w-full h-auto mx-auto block"
           style={{ maxHeight: "1000px", width: "auto" }}
         />
       )}
@@ -2699,7 +2674,7 @@ export default function ServiceOrBlogPage({ params }) {
                       
                     )}
                     {isNonEmptyString(data.clients.text) && (
-                      <div className="fs-5 mt-3">
+                      <div className="text-base sm:text-lg mt-4">
                         {renderParagraphs(data.clients.text)}
                       </div>
                     )}
@@ -2755,21 +2730,21 @@ export default function ServiceOrBlogPage({ params }) {
           // SIMPLE CONTENT FOR NON-DETAILED PAGES
           // ==================================================
           <div style={styles.simpleContent}>
-            <h2 className="mb-4 fw-bold text-center">{data.title}</h2>
-            <div className="mb-4 fs-5">
+            <h2 className="mb-4 text-2xl sm:text-3xl font-bold text-center">{data.title}</h2>
+            <div className="mb-6 text-base sm:text-lg">
               {renderParagraphs(
                 data.content ||
                 "Detailed information about this service is tailored to specific client needs. Please contact us for more details."
               )}
             </div>
 
-            <div className="text-center mt-5">
+            <div className="text-center mt-8">
               {renderCtaButton("CONTACT US FOR MORE INFORMATION")}
             </div>
           </div>
         )}
       </div>{" "}
       {/* End Main Content Container */}
-    </Layout>
+    </ModernLayout>
   );
 }

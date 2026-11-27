@@ -1,0 +1,235 @@
+/* components/layout/navbar/Navbar.module.css */
+
+/* Keep the top contact bar in normal flow so it naturally scrolls out of view */
+.topBar {
+  position: static !important;
+  height: 38px !important;
+}
+
+.topBar a {
+  font-family: var(--font-poppins), Poppins, sans-serif !important;
+}
+
+.topBar :global(.top-link),
+.mainNavbar :global(.top-link) {
+  color: #001659 !important;
+  text-decoration: none !important;
+  font-size: 13px !important;
+}
+
+.topBar :global(.top-link):hover,
+.mainNavbar :global(.top-link):hover {
+  color: #FF5E14 !important;
+}
+
+/* Make only the main navigation stick to the top */
+.mainNavbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  background: #ffffff !important;
+}
+
+.mainNavbar a,
+.mainNavbar button {
+  font-family: var(--font-poppins), Poppins, sans-serif !important;
+}
+
+.mainNavbar :global(.nav-link-item) {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: #001659 !important;
+  letter-spacing: 0.1px !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  transition: color 0.15s ease !important;
+}
+
+@media (min-width: 1400px) {
+  .mainNavbar :global(.nav-link-item) {
+    font-size: 14px !important;
+  }
+}
+
+.mainNavbar :global(.nav-link-item):hover,
+.mainNavbar :global(.nav-link-active) {
+  color: #FF5E14 !important;
+}
+
+.mainNavbar :global(.quick-support-btn) {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+@media (min-width: 640px) {
+  .mainNavbar :global(.quick-support-btn) {
+    font-size: 11.5px !important;
+  }
+}
+
+/* ABOUT US DROPDOWN STYLES */
+.mainNavbar :global(.about-dropdown-container) {
+  position: absolute !important;
+  left: 50% !important;
+  top: 100% !important;
+  transform: translateX(-50%) translateY(4px) !important;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease !important;
+}
+
+.mainNavbar :global(.about-dropdown-container.is-open) {
+  transform: translateX(-50%) translateY(0px) !important;
+}
+
+/* CUSTOM MODERN SCROLLBAR FOR SKILL TRAINING COLUMNS */
+.mainNavbar :global(.custom-menu-scrollbar)::-webkit-scrollbar {
+  width: 3.5px !important;
+}
+
+.mainNavbar :global(.custom-menu-scrollbar)::-webkit-scrollbar-track {
+  background: #f1f5f9 !important;
+  border-radius: 4px !important;
+}
+
+.mainNavbar :global(.custom-menu-scrollbar)::-webkit-scrollbar-thumb {
+  background: #cbd5e1 !important;
+  border-radius: 4px !important;
+}
+
+.mainNavbar :global(.custom-menu-scrollbar)::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8 !important;
+}
+
+/* MEGA MENU - LEFT HERO CARD STYLES */
+.mainNavbar :global(.mega-hero-tag) {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.8px !important;
+  text-transform: uppercase !important;
+  color: #FF7A3D !important;
+  display: block !important;
+  margin-bottom: 6px !important;
+  line-height: 1.2 !important;
+}
+
+.mainNavbar :global(.mega-hero-heading),
+.mainNavbar :global(.mega-hero-title) {
+  font-size: 17.5px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  line-height: 1.25 !important;
+  margin-bottom: 8px !important;
+}
+
+.mainNavbar :global(.mega-hero-desc) {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: #cbd5e1 !important;
+  line-height: 1.45 !important;
+  margin-bottom: 12px !important;
+}
+
+.mainNavbar :global(.mega-hero-cta) {
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  text-decoration: none !important;
+  transition: color 0.15s ease !important;
+}
+
+.mainNavbar :global(.mega-hero-cta):hover {
+  color: #FF7A3D !important;
+}
+
+/* MEGA MENU - BOTTOM ACTION BAR */
+.mainNavbar :global(.mega-bottom-text) {
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+  color: #64748b !important;
+  line-height: 1.2 !important;
+}
+
+.mainNavbar :global(.mega-bottom-cta) {
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: #FF5E14 !important;
+  line-height: 1.2 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  transition: color 0.15s ease !important;
+}
+
+.mainNavbar :global(.mega-bottom-cta):hover {
+  color: #c2410c !important;
+}
+
+/* MEGA MENU - COLUMN HEADERS */
+.mainNavbar :global(.mega-col-heading),
+.mainNavbar :global(.mega-col-title) {
+  font-size: 15.5px !important;
+  font-weight: 700 !important;
+  color: #001659 !important;
+  line-height: 1.25 !important;
+  text-decoration: none !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  display: inline-block !important;
+  transition: color 0.15s ease !important;
+}
+
+.mainNavbar :global(.mega-col-heading):hover,
+.mainNavbar :global(.mega-col-title):hover {
+  color: #FF5E14 !important;
+}
+
+/* MEGA MENU - CONSULTING SERVICE ITEM TITLES & DESCRIPTIONS */
+.mainNavbar :global(.mega-item-heading),
+.mainNavbar :global(.mega-item-title) {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #001659 !important;
+  line-height: 1.3 !important;
+  transition: color 0.15s ease !important;
+}
+
+.mainNavbar a:hover :global(.mega-item-heading),
+.mainNavbar a:hover :global(.mega-item-title),
+.mainNavbar :global(.group\/sub):hover :global(.mega-item-heading),
+.mainNavbar :global(.group\/sub):hover :global(.mega-item-title) {
+  color: #FF5E14 !important;
+}
+
+.mainNavbar :global(.mega-item-desc) {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: #64748b !important;
+  line-height: 1.35 !important;
+  margin-top: 2px !important;
+}
+
+/* MEGA MENU - SKILL TRAINING COURSE TITLES */
+.mainNavbar :global(.mega-course-heading),
+.mainNavbar :global(.mega-course-title) {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #0f172a !important;
+  line-height: 1.4 !important;
+  transition: color 0.15s ease !important;
+}
+
+.mainNavbar a:hover :global(.mega-course-heading),
+.mainNavbar a:hover :global(.mega-course-title),
+.mainNavbar :global(.group\/sub):hover :global(.mega-course-heading),
+.mainNavbar :global(.group\/sub):hover :global(.mega-course-title) {
+  color: #FF5E14 !important;
+  font-weight: 600 !important;
+}

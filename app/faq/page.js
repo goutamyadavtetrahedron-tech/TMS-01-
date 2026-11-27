@@ -1,231 +1,174 @@
-'use client'
-import Layout from "@/components/layout/Layout"
-import Link from "next/link"
-import { useState } from 'react'
-import ContactFormModal from "@/components/ContactFormModal"
+"use client";
 
+import ModernLayout from "@/components/layout/ModernLayout";
+import { useState } from "react";
+import ContactFormModal from "@/components/ContactFormModal";
+import { ChevronDown, ArrowRight } from "lucide-react";
 
-export default function Home() {
-    const [isActive, setIsActive] = useState({
-        status: false,
-        key: 1,
-    })
-    const [isModalOpen, setIsModalOpen] = useState(false)
-    const [modalButtonText, setModalButtonText] = useState("")
+const LEFT_FAQS = [
+  {
+    key: 1,
+    question: "What consulting services does Tetrahedron provide?",
+    answer:
+      "Tetrahedron provides end-to-end manufacturing consulting services including Total Productive Maintenance (TPM), Lean Manufacturing, Six Sigma, Plant Layout Optimization, World Class Manufacturing (WCM), and Industry 4.0 automation.",
+  },
+  {
+    key: 2,
+    question: "What is DOJO 2.0 and how does it help manufacturers?",
+    answer:
+      "DOJO 2.0 is an experiential training academy featuring AR/VR industrial simulations, 5-sense sensory training rigs, and digital skill matrices that cut shop-floor operator onboarding time by up to 80% while establishing zero-defect habits.",
+  },
+  {
+    key: 3,
+    question: "What automated material handling solutions do you offer?",
+    answer:
+      "Tetrahedron manufactures heavy-duty Automated Guided Vehicles (AGVs), Autonomous Mobile Robots (AMRs), and Rail Guided Vehicles (RGVs) capable of payloads up to 50 tons for turnkey smart factory logistics.",
+  },
+];
 
-    const handleToggle = (key) => {
-        if (isActive.key === key) {
-            setIsActive({
-                status: false,
-            })
-        } else {
-            setIsActive({
-                status: true,
-                key,
-            })
-        }
-    }
+const RIGHT_FAQS = [
+  {
+    key: 4,
+    question: "Which industry sectors does Tetrahedron work with?",
+    answer:
+      "We actively partner with enterprise manufacturers across Automotive, Heavy Engineering, Steel & Metallurgy, Pharmaceuticals, FMCG, Electronics, and Defense sectors across India.",
+  },
+  {
+    key: 5,
+    question: "What measurable ROI can manufacturing plants expect?",
+    answer:
+      "Through structured lean diagnostics, waste elimination, energy cost reduction, and zero-defect orientation, our client plants consistently realize 10% to 20% operational cost reductions and significant productivity gains.",
+  },
+  {
+    key: 6,
+    question: "How do we begin a consulting engagement with Tetrahedron?",
+    answer:
+      "You can begin with an initial diagnostic plant audit by our expert consultants, followed by a customized roadmap and hands-on shop-floor execution. Contact us directly via our website form or call +91-7503949144.",
+  },
+];
 
-    const openModal = (buttonText) => {
-        setModalButtonText(buttonText)
-        setIsModalOpen(true)
-    }
+export default function FaqPage() {
+  const [activeKey, setActiveKey] = useState(1);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalButtonText, setModalButtonText] = useState("");
 
-    const closeModal = () => {
-        setIsModalOpen(false)
-        setModalButtonText("")
-    }
+  const handleToggle = (key) => {
+    setActiveKey((prev) => (prev === key ? null : key));
+  };
 
-    return (
-        <>
-            <Layout headerStyle={6} footerStyle={6} breadcrumbTitle="Frequently Asked Questions (FAQ)">
-                {/*Faq Page Start*/}
-                <section className="faq-page">
-                    <div className="container">
-                        <div className="row">
-                            <div className="col-xl-6 col-lg-6">
-                                <div className="faq-page__left">
-                                    <div className="faq-one__right">
-                                        <div className="accrodion-grp faq-one-accrodion" data-grp-name="faq-one-accrodion-1">
-                                            <div className={isActive.key == 1 ? "accrodion active" : "accrodion"} onClick={() => handleToggle(1)}>
-                                                <div className="accrodion-title">
-                                                    <h4>What consulting services does Tetrahedron provide?</h4>
-                                                </div>
-                                                <div className="accrodion-content">
-                                                    <div className="inner">
-                                                        <p>Tetrahedron provides end-to-end manufacturing consulting services including Total Productive Maintenance (TPM), Lean Manufacturing, Six Sigma, Plant Layout Optimization, World Class Manufacturing (WCM), and Industry 4.0 automation.</p>
-                                                    </div>{/* /.inner */}
-                                                </div>
-                                            </div>
-                                            <div className={isActive.key == 2 ? "accrodion active" : "accrodion"} onClick={() => handleToggle(2)}>
-                                                <div className="accrodion-title">
-                                                    <h4>What is DOJO 2.0 and how does it help manufacturers?</h4>
-                                                </div>
-                                                <div className="accrodion-content">
-                                                    <div className="inner">
-                                                        <p>DOJO 2.0 is an experiential training academy featuring AR/VR industrial simulations, 5-sense sensory training rigs, and digital skill matrices that cut shop-floor operator onboarding time by up to 80% while establishing zero-defect habits.</p>
-                                                    </div>{/* /.inner */}
-                                                </div>
-                                            </div>
-                                            <div className={isActive.key == 3 ? "accrodion active" : "accrodion"} onClick={() => handleToggle(3)}>
-                                                <div className="accrodion-title">
-                                                    <h4>What automated material handling solutions do you offer?</h4>
-                                                </div>
-                                                <div className="accrodion-content">
-                                                    <div className="inner">
-                                                        <p>Tetrahedron manufactures heavy-duty Automated Guided Vehicles (AGVs), Autonomous Mobile Robots (AMRs), and Rail Guided Vehicles (RGVs) capable of payloads up to 50 tons for turnkey smart factory logistics.</p>
-                                                    </div>{/* /.inner */}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="col-xl-6 col-lg-6">
-                                <div className="faq-page__right">
-                                    <div className="faq-one__right">
-                                        <div className="accrodion-grp faq-one-accrodion" data-grp-name="faq-one-accrodion-2">
-                                            <div className={isActive.key == 4 ? "accrodion active" : "accrodion"} onClick={() => handleToggle(4)}>
-                                                <div className="accrodion-title">
-                                                    <h4>Which industry sectors does Tetrahedron work with?</h4>
-                                                </div>
-                                                <div className="accrodion-content">
-                                                    <div className="inner">
-                                                        <p>We actively partner with enterprise manufacturers across Automotive, Heavy Engineering, Steel &amp; Metallurgy, Pharmaceuticals, FMCG, Electronics, and Defense sectors across India.</p>
-                                                    </div>{/* /.inner */}
-                                                </div>
-                                            </div>
-                                            <div className={isActive.key == 5 ? "accrodion active" : "accrodion"} onClick={() => handleToggle(5)}>
-                                                <div className="accrodion-title">
-                                                    <h4>What measurable ROI can manufacturing plants expect?</h4>
-                                                </div>
-                                                <div className="accrodion-content">
-                                                    <div className="inner">
-                                                        <p>Through structured lean diagnostics, waste elimination, energy cost reduction, and zero-defect orientation, our client plants consistently realize 10% to 20% operational cost reductions and significant productivity gains.</p>
-                                                    </div>{/* /.inner */}
-                                                </div>
-                                            </div>
-                                            <div className={isActive.key == 6 ? "accrodion active" : "accrodion"} onClick={() => handleToggle(6)}>
-                                                <div className="accrodion-title">
-                                                    <h4>How do we begin a consulting engagement with Tetrahedron?</h4>
-                                                </div>
-                                                <div className="accrodion-content">
-                                                    <div className="inner">
-                                                        <p>You can begin with an initial diagnostic plant audit by our expert consultants, followed by a customized roadmap and hands-on shop-floor execution. Contact us directly via our website form or call +91-7503949144.</p>
-                                                    </div>{/* /.inner */}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                {/*Faq Page End*/}
+  const openModal = (buttonText) => {
+    setModalButtonText(buttonText);
+    setIsModalOpen(true);
+  };
 
-                {/*CTA One Start*/}
-                <section
-                    className="cta-one"
-                    style={{ height: "auto", padding: "60px 0", boxSizing: "border-box", width: "100%" }}
-                >
-                    <div
-                        className="container"
-                        style={{
-                            margin: "0 auto",
-                            gap: "32px",
-                            width: "100%",
-                            maxWidth: "1200px",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "space-between",
-                            flexDirection: "row",
-                        }}
-                    >
-                        {/* Left Side: Text and Form */}
-                        <div
-                            style={{
-                                flex: 1,
-                                boxSizing: "border-box",
-                                display: "flex",
-                                flexDirection: "column",
-                                justifyContent: "center",
-                                alignItems: "flex-start",
-                                height: "100%",
-                                minHeight: "400px",
-                                padding: "0 0 0 24px",
-                            }}
-                        >
-                            <h3
-                                className=""
-                                style={{
-                                    marginBottom: "20px",
-                                    fontSize: "36px",
-                                    fontWeight: 700,
-                                    width: "200%",
-                                    color: "white"
-                                }}
-                            >
-                                Driving Operational &amp; Manufacturing Excellence
-                            </h3>
-                            <div className="cta-one__from-box">
-                                <form className="cta-one__form">
-                                    <div className="cta-one__input-box">
-                                        <input type="email" placeholder="Your E-mail" name="email" />
-                                    </div>
-                                    <button
-                                        type="button"
-                                        className="cta-one__btn thm-btn"
-                                        style={{ width: "60%" }}
-                                        onClick={() => openModal("Subscribe Us")}
-                                    >
-                                        Subscribe Us
-                                    </button>
-                                </form>
-                            </div>
-                        </div>
-                        {/* Right Side: Images */}
-                        <div
-                            style={{
-                                flex: 1,
-                                boxSizing: "border-box",
-                                display: "flex",
-                                flexDirection: "column",
-                                alignItems: "flex-end",
-                                justifyCenter: "center",
-                                height: "80%",
-                                gap: "16px",
-                                paddingRight: "24px",
-                            }}
-                        >
-                            <img
-                                src="assets/images/services/business2.jpg"
-                                alt="Tetrahedron Manufacturing Solutions &amp; Capability Building"
-                                style={{
-                                    marginBottom: "8px",
-                                    zIndex: 2,
-                                    maxWidth: "350px",
-                                    width: "90%",
-                                    minHeight: "150px",
-                                    maxHeight: "40%",
-                                    borderRadius: "10px",
-                                    objectFit: "cover",
-                                    background: "none",
-                                }}
-                            />
-                        </div>
-                    </div>
-                </section>
-                {/*CTA One End*/}
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setModalButtonText("");
+  };
 
-            </Layout>
-            {isModalOpen && (
-                <ContactFormModal
-                    isOpen={isModalOpen}
-                    onClose={closeModal}
-                    buttonText={modalButtonText}
-                />
+  const renderFaqColumn = (items) => (
+    <div className="space-y-4">
+      {items.map((item) => {
+        const isOpen = activeKey === item.key;
+        return (
+          <div
+            key={item.key}
+            className={`rounded-xl border transition-all duration-200 overflow-hidden ${
+              isOpen
+                ? "border-[#001659]/30 bg-white shadow-md"
+                : "border-slate-200 bg-slate-50/70 hover:border-slate-300"
+            }`}
+          >
+            <button
+              type="button"
+              onClick={() => handleToggle(item.key)}
+              aria-expanded={isOpen}
+              className="w-full flex items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-left cursor-pointer"
+            >
+              <span className="text-base sm:text-lg font-bold text-[#001659] leading-snug">
+                {item.question}
+              </span>
+              <span
+                className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 ${
+                  isOpen
+                    ? "bg-[#FF5E14] text-white rotate-180"
+                    : "bg-white text-[#001659] border border-slate-200"
+                }`}
+              >
+                <ChevronDown className="w-4 h-4" />
+              </span>
+            </button>
+            {isOpen && (
+              <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-1 border-t border-slate-100">
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed m-0">
+                  {item.answer}
+                </p>
+              </div>
             )}
-        </>
-    )
+          </div>
+        );
+      })}
+    </div>
+  );
+
+  return (
+    <ModernLayout breadcrumbTitle="Frequently Asked Questions (FAQ)">
+      {/* FAQ Grid */}
+      <section className="py-12 sm:py-16 lg:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+            {renderFaqColumn(LEFT_FAQS)}
+            {renderFaqColumn(RIGHT_FAQS)}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Banner */}
+      <section className="bg-gradient-to-r from-[#001659] via-[#051f6d] to-[#0a2c5e] py-14 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-6">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight m-0">
+                Driving Operational &amp; Manufacturing Excellence
+              </h2>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  openModal("Subscribe Us");
+                }}
+                className="flex flex-col sm:flex-row gap-3 max-w-xl"
+              >
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="Your E-mail"
+                  className="flex-1 px-4 py-3.5 rounded-xl bg-white/95 text-slate-900 placeholder:text-slate-500 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-[#FF5E14]"
+                />
+                <button
+                  type="submit"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#FF5E14] hover:bg-[#e04d0a] text-white font-bold text-sm sm:text-base transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <span>Subscribe Us</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </form>
+            </div>
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <img
+                src="/assets/images/services/business2.jpg"
+                alt="Tetrahedron Manufacturing Solutions & Capability Building"
+                className="w-full max-w-sm rounded-2xl shadow-2xl border border-white/15 object-cover aspect-video"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <ContactFormModal
+        open={isModalOpen}
+        onClose={closeModal}
+        buttonText={modalButtonText}
+      />
+    </ModernLayout>
+  );
 }
