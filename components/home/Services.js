@@ -1,33 +1,28 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import {
-  FaCarSide, FaTractor, FaTools, FaBicycle, FaUtensils, FaCapsules,
-  FaMicrochip, FaTv, FaDoorOpen, FaFighterJet, FaOilCan, FaLaptopCode,
-  FaCubes, FaIndustry, FaPlug, FaCogs, FaRobot, FaFlask
-} from "react-icons/fa";
+import Image from "next/image";
 
 const industries = [
-  { icon: FaCarSide, text: "4W 2W OEMs", image: "/assets/images/industries/1.1.png" },
-  { icon: FaTractor, text: "Construction & Agri Implement", image: "/assets/images/industries/2.2.png" },
-  { icon: FaTools, text: "Automotive Component Tier 1", image: "/assets/images/industries/3.3.png" },
-  { icon: FaCarSide, text: "2W EV / 3W EV and EV Component", image: "/assets/images/industries/4.4.png" },
-  { icon: FaBicycle, text: "Cycle and Cycle Parts", image: "/assets/images/industries/5.5.png" },
-  { icon: FaUtensils, text: "Food, Ice-cream & Confectionary", image: "/assets/images/industries/6.6.png" },
-  { icon: FaCapsules, text: "Pharma, Medical & Disposables", image: "/assets/images/industries/7.7.png" },
-  { icon: FaMicrochip, text: "Electrical & Electronics", image: "/assets/images/industries/8.8.png" },
-  { icon: FaTv, text: "Consumer Durable & Electronics", image: "/assets/images/industries/9.9.png" },
-  { icon: FaDoorOpen, text: "Windows, Doors, Glass, Lifts", image: "/assets/images/industries/10.10.png" },
-  { icon: FaFighterJet, text: "Aerospace, Defense, Explosive & Weapon", image: "/assets/images/industries/11.11.png" },
-  { icon: FaOilCan, text: "PSUs Energy, Oil & Gas", image: "/assets/images/industries/12.12.png" },
-  { icon: FaLaptopCode, text: "IT / Industry 4.0 / Software", image: "/assets/images/industries/13.13.png" },
-  { icon: FaCubes, text: "Plastic & Plastic Products", image: "/assets/images/industries/14.14.png" },
-  { icon: FaIndustry, text: "Steel, Aluminum & Metal", image: "/assets/images/industries/15.15.png" },
-  // { icon: FaPlug, text: "Cable Conductor Wires Nails", image: "/assets/images/industries/16.16.png" },
-  { icon: FaCogs, text: "Heavy Engg, Precision Fabrication, Project Infra", image: "/assets/images/industries/17.17.png" },
-  { icon: FaRobot, text: "Machine Manufacturing and Robot", image: "/assets/images/industries/18.18.png" },
-  { icon: FaFlask, text: "Fertilizer, Paper, Cement, Carbon, Refractory, ElectroCeramic", image: "/assets/images/industries/19.19.png" },
-  { icon: FaCogs, text: "Logistics / 3PL / SCM", image: "/assets/images/industries/22.22.png" }
+  { text: "4W 2W OEMs", image: "/assets/images/industries/oem-4w-2w-manufacturing.webp" },
+  { text: "Construction & Agri Implement", image: "/assets/images/industries/construction-agri-implement-manufacturing.webp" },
+  { text: "Automotive Component Tier 1", image: "/assets/images/industries/automotive-components-tier-1.webp" },
+  { text: "2W EV / 3W EV and EV Component", image: "/assets/images/industries/electric-vehicles-2w-3w-components.webp" },
+  { text: "Cycle and Cycle Parts", image: "/assets/images/industries/cycle-and-bicycle-parts-manufacturing.webp" },
+  { text: "Food, Ice-cream & Confectionary", image: "/assets/images/industries/food-icecream-confectionery-processing.webp" },
+  { text: "Pharma, Medical & Disposables", image: "/assets/images/industries/pharma-medical-devices-disposables.webp" },
+  { text: "Electrical & Electronics", image: "/assets/images/industries/electrical-and-electronics-manufacturing.webp" },
+  { text: "Consumer Durable & Electronics", image: "/assets/images/industries/consumer-durables-and-electronics.webp" },
+  { text: "Windows, Doors, Glass, Lifts", image: "/assets/images/industries/doors-windows-glass-and-elevators.webp" },
+  { text: "Aerospace, Defense, Explosive & Weapon", image: "/assets/images/industries/aerospace-defense-and-strategic-engineering.webp" },
+  { text: "PSUs Energy, Oil & Gas", image: "/assets/images/industries/psu-energy-oil-gas-infrastructure.webp" },
+  { text: "IT / Industry 4.0 / Software", image: "/assets/images/industries/it-industry-4-smart-software.webp" },
+  { text: "Plastic & Plastic Products", image: "/assets/images/industries/plastic-polymers-manufacturing.webp" },
+  { text: "Steel, Aluminum & Metal", image: "/assets/images/industries/steel-aluminum-and-metal-processing.webp" },
+  { text: "Heavy Engg, Precision Fabrication, Project Infra", image: "/assets/images/industries/heavy-engineering-precision-fabrication.webp" },
+  { text: "Machine Manufacturing and Robot", image: "/assets/images/industries/machine-tools-robotics-automation.webp" },
+  { text: "Fertilizer, Paper, Cement, Carbon, Refractory, ElectroCeramic", image: "/assets/images/industries/process-industries-fertilizer-cement-refractory.webp" },
+  { text: "Logistics / 3PL / SCM", image: "/assets/images/industries/logistics-supply-chain-3pl-warehousing.webp" }
 ];
 
 export default function IndustriesSection() {
@@ -126,24 +121,91 @@ export default function IndustriesSection() {
   return (
     <section style={{ padding: "60px 20px", backgroundColor: "#f8fafc" }}>
       <style jsx>{`
-        .industries-grid-7x3 {
-          display: grid;
+        .industries-flex-container {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
           gap: 14px;
           width: 100%;
         }
-        @media (min-width: 1024px) {
-          .industries-grid-7x3 {
-            grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
-          }
+        .industry-card {
+          flex: 0 0 calc((100% - (6 * 14px)) / 7);
+          max-width: calc((100% - (6 * 14px)) / 7);
+          background-color: white;
+          padding: 0 0 10px 0;
+          border-radius: 12px;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+          border: 1px solid rgba(0, 0, 0, 0.06);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justifyContent: flex-start;
+          min-height: 145px;
+          cursor: pointer;
+          transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+          overflow: hidden;
         }
-        @media (min-width: 640px) and (max-width: 1023px) {
-          .industries-grid-7x3 {
-            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        .industry-card:hover {
+          transform: translateY(-4px) scale(1.03);
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+          border-color: #ff5e14;
+        }
+        .industry-image-wrapper {
+          width: 100%;
+          height: 82px;
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: 8px;
+          overflow: hidden;
+          border-top-left-radius: 11px;
+          border-top-right-radius: 11px;
+        }
+        .industry-image {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.3s ease;
+        }
+        .industry-card:hover .industry-image {
+          transform: scale(1.06);
+        }
+        .industry-title {
+          font-size: 13px;
+          font-weight: 700;
+          color: #0f172a;
+          text-align: center;
+          line-height: 1.35;
+          padding: 0 8px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-grow: 1;
+        }
+        @media (max-width: 1023px) and (min-width: 640px) {
+          .industry-card {
+            flex: 0 0 calc((100% - (2 * 14px)) / 3);
+            max-width: calc((100% - (2 * 14px)) / 3);
+          }
+          .industry-image-wrapper {
+            height: 95px;
           }
         }
         @media (max-width: 639px) {
-          .industries-grid-7x3 {
-            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          .industry-card {
+            flex: 0 0 calc((100% - 14px) / 2);
+            max-width: calc((100% - 14px) / 2);
+            padding: 0 0 8px 0;
+            min-height: 135px;
+          }
+          .industry-image-wrapper {
+            height: 78px;
+          }
+          .industry-title {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 0 6px;
           }
         }
       `}</style>
@@ -151,60 +213,26 @@ export default function IndustriesSection() {
         <h2 style={{ fontSize: "32px", fontWeight: "700", fontFamily: "var(--font-poppins, 'Poppins', sans-serif)", color: "#0a1c4c", marginBottom: "24px" }}>
           INDUSTRIES WE SERVE
         </h2>
-        <div className="industries-grid-7x3">
+        <div className="industries-flex-container">
           {industries.map((item, index) => (
             <div
               key={index}
+              className="industry-card"
               onClick={() =>
                 setSelectedIndustry(selectedIndustry === item ? null : item)
               }
-              style={{
-                backgroundColor: "white",
-                padding: "16px 10px",
-                borderRadius: "12px",
-                boxShadow: "0 4px 10px rgba(0, 0, 0, 0.06)",
-                border: "1px solid rgba(0, 0, 0, 0.06)",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                minHeight: "135px",
-                cursor: "pointer",
-                transition: "transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease",
-                overflow: "hidden",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "translateY(-4px) scale(1.03)";
-                e.currentTarget.style.boxShadow = "0 10px 20px rgba(0,0,0,0.12)";
-                e.currentTarget.style.borderColor = "#ff5e14";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = "translateY(0) scale(1)";
-                e.currentTarget.style.boxShadow = "0 4px 10px rgba(0,0,0,0.06)";
-                e.currentTarget.style.borderColor = "rgba(0,0,0,0.06)";
-              }}
             >
-              <span
-                style={{
-                  fontSize: "38px",
-                  color: "#0a1c4c",
-                  marginBottom: "10px",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                {React.createElement(item.icon)}
-              </span>
-              <span
-                style={{
-                  fontSize: "13px",
-                  fontWeight: "600",
-                  color: "#1e293b",
-                  textAlign: "center",
-                  lineHeight: "1.3",
-                }}
-              >
+              <div className="industry-image-wrapper">
+                <Image
+                  src={item.image}
+                  alt={item.text}
+                  width={220}
+                  height={110}
+                  className="industry-image"
+                  loading="lazy"
+                />
+              </div>
+              <span className="industry-title">
                 {item.text}
               </span>
             </div>
