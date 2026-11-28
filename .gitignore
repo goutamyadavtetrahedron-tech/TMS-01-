@@ -57,3 +57,5 @@ Thumbs.db
 *.swc
 *.node
 .cursor/rules/edit-rules-and-steps.mdc
+.vercel
+.env*
