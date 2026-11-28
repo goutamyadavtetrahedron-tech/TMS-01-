@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
 import { getOptimizedCloudinaryUrl, stripHtmlAndMarkdown } from "@/lib/richTextRenderer";
@@ -50,10 +51,33 @@ export default function BlogCard({ blog }) {
 
   const rawImageUrl =
     blog.image?.url || (typeof blog.image === "string" ? blog.image : "");
-  const imageUrl = getOptimizedCloudinaryUrl(
-    rawImageUrl || "/images/smart-factory1.png",
-    { width: 800, quality: "auto" }
-  );
+  const optimizedUrl = rawImageUrl
+    ? getOptimizedCloudinaryUrl(rawImageUrl, { width: 800, quality: "auto" })
+    : "";
+  const initialUrl = optimizedUrl || rawImageUrl || "/images/smart-factory1.png";
+
+  const [imgSrc, setImgSrc] = useState(initialUrl);
+  const [triedDirect, setTriedDirect] = useState(false);
+
+  useEffect(() => {
+    const updatedRaw = blog.image?.url || (typeof blog.image === "string" ? blog.image : "");
+    const updatedOptimized = updatedRaw
+      ? getOptimizedCloudinaryUrl(updatedRaw, { width: 800, quality: "auto" })
+      : "";
+    setImgSrc(updatedOptimized || updatedRaw || "/images/smart-factory1.png");
+    setTriedDirect(false);
+  }, [blog.image]);
+
+  const handleImgError = () => {
+    // If optimized URL was tried and failed, fall back to direct raw URL
+    if (rawImageUrl && !triedDirect && imgSrc !== rawImageUrl) {
+      setTriedDirect(true);
+      setImgSrc(rawImageUrl);
+    } else {
+      // If direct raw also fails or doesn't exist, use fallback placeholder
+      setImgSrc("/images/smart-factory1.png");
+    }
+  };
 
   const category = blog.category || "Manufacturing";
 
@@ -62,18 +86,11 @@ export default function BlogCard({ blog }) {
       {/* Thumbnail with floating category */}
       <Link href={blogLink} className="relative aspect-[16/10] overflow-hidden bg-slate-100 block">
         <img
-          src={imageUrl}
+          src={imgSrc}
           alt={blog.image?.alt || blog.title}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           loading="lazy"
-          onError={(e) => {
-            if (rawImageUrl && e.currentTarget.src !== rawImageUrl) {
-              e.currentTarget.src = rawImageUrl;
-            } else {
-              e.currentTarget.onerror = null;
-              e.currentTarget.src = "/images/smart-factory1.png";
-            }
-          }}
+          onError={handleImgError}
         />
         <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 text-xs font-semibold tracking-wider uppercase rounded-full bg-white/95 text-[#001659] shadow-2xs backdrop-blur-xs">
           {category}

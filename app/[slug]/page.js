@@ -19,6 +19,7 @@ import * as Icons from "lucide-react";
 import ContactFormModal from "@/components/ContactFormModal";
 import ContactForm from "@/components/ContactForm";
 import { renderRichText } from "@/lib/richTextRenderer";
+import IndustriesSection from "@/components/home/Services";
 
 // Internal CSS styles (keep the styles object as it is)
 const styles = {
@@ -1572,71 +1573,14 @@ export default function ServiceOrBlogPage({ params }) {
                 </section>
               )}
 
-            {/* Industries Served / Project Highlights (Grid of Images) */}
-            {/* Handles both data.industries (array of strings) and data.industriesServed (object with images array) */}
+            {/* Industries We Serve */}
             {(isNonEmptyArray(data.industries) ||
               (data.industriesServed &&
                 isNonEmptyArray(data.industriesServed.images))) && (
-                <section
-                  className="text-center py-10 px-4 w-full mx-auto mb-16"
-                  style={{
-                    maxWidth: "min(70vw, 1200px)",
-                    margin: "0 auto 4rem auto",
-                  }}
-                >
-                  <h2
-                    style={{
-                      fontSize: "clamp(1.75rem, 3vw, 2.375rem)",
-                      fontWeight: "800",
-                      color: "#00265b",
-                      marginBottom: "30px",
-                      fontFamily: "var(--font-poppins, 'Poppins', sans-serif)",
-                    }}
-                  >
-                    {data.industriesServed?.title ||
-                      data.industriesTitle ||
-                      "Industries We Serve"}
-                  </h2>
-                  <div
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns:
-                        (data.industriesServed?.images || data.industries).length === 3
-                          ? "repeat(auto-fit, minmax(280px, 1fr))"
-                          : "repeat(auto-fit, minmax(200px, 1fr))",
-                      gap: "20px",
-                      justifyContent: "center",
-                      alignItems: "center",
-                      marginTop: "30px",
-                    }}
-                  >
-                    {(data.industriesServed?.images || data.industries).map(
-                      (imgSrc, idx) => (
-                        <img
-                          key={idx}
-                          src={
-                            typeof imgSrc === "string"
-                              ? imgSrc
-                              : imgSrc.url /* Handle object if needed */
-                          }
-                          className="img-fluid"
-                          alt={
-                            typeof imgSrc === "string"
-                              ? `Industry ${idx + 1}`
-                              : imgSrc.alt || `Industry ${idx + 1}`
-                          }
-                          style={{
-                            width: "100%",
-                            height: "auto",
-                            borderRadius: "10px",
-                            display: "block",
-                          }}
-                        />
-                      )
-                    )}
-                  </div>
-                </section>
-              )}
+              <div className="mb-12">
+                <IndustriesSection />
+              </div>
+            )}
 
             {/* Core Strengths / Features (Card Layout) */}
             {isNonEmptyArray(data.features) && ( // Check if the features array itself exists and is not empty

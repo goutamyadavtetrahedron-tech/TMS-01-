@@ -4,25 +4,24 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 
 const industries = [
-  { text: "4W 2W OEMs", image: "/assets/images/industries/oem-4w-2w-manufacturing.webp" },
-  { text: "Construction & Agri Implement", image: "/assets/images/industries/construction-agri-implement-manufacturing.webp" },
-  { text: "Automotive Component Tier 1", image: "/assets/images/industries/automotive-components-tier-1.webp" },
-  { text: "2W EV / 3W EV and EV Component", image: "/assets/images/industries/electric-vehicles-2w-3w-components.webp" },
-  { text: "Cycle and Cycle Parts", image: "/assets/images/industries/cycle-and-bicycle-parts-manufacturing.webp" },
-  { text: "Food, Ice-cream & Confectionary", image: "/assets/images/industries/food-icecream-confectionery-processing.webp" },
-  { text: "Pharma, Medical & Disposables", image: "/assets/images/industries/pharma-medical-devices-disposables.webp" },
-  { text: "Electrical & Electronics", image: "/assets/images/industries/electrical-and-electronics-manufacturing.webp" },
-  { text: "Consumer Durable & Electronics", image: "/assets/images/industries/consumer-durables-and-electronics.webp" },
-  { text: "Windows, Doors, Glass, Lifts", image: "/assets/images/industries/doors-windows-glass-and-elevators.webp" },
-  { text: "Aerospace, Defense, Explosive & Weapon", image: "/assets/images/industries/aerospace-defense-and-strategic-engineering.webp" },
-  { text: "PSUs Energy, Oil & Gas", image: "/assets/images/industries/psu-energy-oil-gas-infrastructure.webp" },
-  { text: "IT / Industry 4.0 / Software", image: "/assets/images/industries/it-industry-4-smart-software.webp" },
-  { text: "Plastic & Plastic Products", image: "/assets/images/industries/plastic-polymers-manufacturing.webp" },
-  { text: "Steel, Aluminum & Metal", image: "/assets/images/industries/steel-aluminum-and-metal-processing.webp" },
-  { text: "Heavy Engg, Precision Fabrication, Project Infra", image: "/assets/images/industries/heavy-engineering-precision-fabrication.webp" },
-  { text: "Machine Manufacturing and Robot", image: "/assets/images/industries/machine-tools-robotics-automation.webp" },
-  { text: "Fertilizer, Paper, Cement, Carbon, Refractory, ElectroCeramic", image: "/assets/images/industries/process-industries-fertilizer-cement-refractory.webp" },
-  { text: "Logistics / 3PL / SCM", image: "/assets/images/industries/logistics-supply-chain-3pl-warehousing.webp" }
+  { text: "Automotive", image: "/assets/images/industries/automotive-manufacturing.webp" },
+  { text: "UPVC, CPVC Pipes", image: "/assets/images/industries/upvc-cpvc-pipes-manufacturing.webp" },
+  { text: "Heavy Engineering", image: "/assets/images/industries/heavy-engineering-equipment.webp" },
+  { text: "Chemical", image: "/assets/images/industries/chemical-process-industry.webp" },
+  { text: "Steel Wire", image: "/assets/images/industries/steel-wire-manufacturing.webp" },
+  { text: "Electronics", image: "/assets/images/industries/electronics-pcb-manufacturing.webp" },
+  { text: "Gear", image: "/assets/images/industries/gear-precision-manufacturing.webp" },
+  { text: "Aluminium Refinery", image: "/assets/images/industries/aluminium-refinery-plant.webp" },
+  { text: "Paper", image: "/assets/images/industries/paper-rolls-manufacturing.webp" },
+  { text: "Electric Vehicle", image: "/assets/images/industries/electric-vehicle-ev-charging.webp" },
+  { text: "TMT Bars", image: "/assets/images/industries/tmt-bars-steel-manufacturing.webp" },
+  { text: "Consumer Durables", image: "/assets/images/industries/consumer-durables-appliances.webp" },
+  { text: "Casting & Forging", image: "/assets/images/industries/casting-and-forging-foundry.webp" },
+  { text: "Surgical Disposables", image: "/assets/images/industries/surgical-disposables-medical.webp" },
+  { text: "Agricultural Equipment", image: "/assets/images/industries/agricultural-equipment-tractor.webp" },
+  { text: "Elevators", image: "/assets/images/industries/elevators-and-lifts.webp" },
+  { text: "UPVC Door & Window", image: "/assets/images/industries/upvc-door-and-window.webp" },
+  { text: "Heavy Fabrication", image: "/assets/images/industries/heavy-fabrication-steel-structure.webp" }
 ];
 
 export default function IndustriesSection() {
@@ -36,19 +35,6 @@ export default function IndustriesSection() {
   });
   const [modal, setModal] = useState({ open: false, message: '', success: false });
   const [loading, setLoading] = useState(false);
-  const images = [
-    // "/assets/images/industries/1.1.png",
-    "/assets/images/industries/2.2.png",
-    "/assets/images/industries/3.3.png",
-    "/assets/images/industries/4.4.png",
-    // "/assets/images/industries/5.5.png",
-    // "/assets/images/industries/6.6.png",
-    // "/assets/images/industries/7.7.png",
-    // "/assets/images/industries/img8.jpg",
-    // "/assets/images/industries/img9.jpg",
-    // "/assets/images/industries/img10.jpg"
-    // Add as many as you want
-  ];
 
   useEffect(() => {
     if (selectedIndustry) {
@@ -129,10 +115,10 @@ export default function IndustriesSection() {
           width: 100%;
         }
         .industry-card {
-          flex: 0 0 calc((100% - (6 * 14px)) / 7);
-          max-width: calc((100% - (6 * 14px)) / 7);
+          flex: 0 0 calc((100% - (5 * 14px)) / 6);
+          max-width: calc((100% - (5 * 14px)) / 6);
           background-color: white;
-          padding: 0 0 10px 0;
+          padding: 0 0 4px 0;
           border-radius: 12px;
           box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
           border: 1px solid rgba(0, 0, 0, 0.06);
@@ -140,7 +126,6 @@ export default function IndustriesSection() {
           flex-direction: column;
           align-items: center;
           justifyContent: flex-start;
-          min-height: 145px;
           cursor: pointer;
           transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
           overflow: hidden;
@@ -152,12 +137,12 @@ export default function IndustriesSection() {
         }
         .industry-image-wrapper {
           width: 100%;
-          height: 82px;
+          height: 110px;
           position: relative;
           display: flex;
           align-items: center;
           justify-content: center;
-          margin-bottom: 8px;
+          margin-bottom: 0;
           overflow: hidden;
           border-top-left-radius: 11px;
           border-top-right-radius: 11px;
@@ -176,12 +161,12 @@ export default function IndustriesSection() {
           font-weight: 700;
           color: #0f172a;
           text-align: center;
-          line-height: 1.35;
-          padding: 0 8px;
+          line-height: 1.2;
+          padding: 3px 2px 2px 2px;
           display: flex;
           align-items: center;
           justify-content: center;
-          flex-grow: 1;
+          width: 100%;
         }
         @media (max-width: 1023px) and (min-width: 640px) {
           .industry-card {
@@ -189,23 +174,22 @@ export default function IndustriesSection() {
             max-width: calc((100% - (2 * 14px)) / 3);
           }
           .industry-image-wrapper {
-            height: 95px;
+            height: 120px;
           }
         }
         @media (max-width: 639px) {
           .industry-card {
             flex: 0 0 calc((100% - 14px) / 2);
             max-width: calc((100% - 14px) / 2);
-            padding: 0 0 8px 0;
-            min-height: 135px;
+            padding: 0 0 4px 0;
           }
           .industry-image-wrapper {
-            height: 78px;
+            height: 100px;
           }
           .industry-title {
             font-size: 12px;
             font-weight: 700;
-            padding: 0 6px;
+            padding: 3px 2px 2px 2px;
           }
         }
       `}</style>
@@ -379,28 +363,28 @@ export default function IndustriesSection() {
 
             <div
               style={{
-                width: window.innerWidth > 768 ? "40%" : "100%",
+                width: typeof window !== "undefined" && window.innerWidth > 768 ? "40%" : "100%",
                 display: "flex",
                 flexDirection: "column",
                 gap: "16px",
-                justifyContent: "space-between",
+                justifyContent: "center",
+                alignItems: "center",
               }}
             >
-              {images.map((imgSrc, idx) => (
+              {selectedIndustry?.image && (
                 <img
-                  key={idx}
-                  src={imgSrc}
-                  alt={`Industry ${idx}`}
+                  src={selectedIndustry.image}
+                  alt={selectedIndustry.text}
                   style={{
                     width: "100%",
-                    height: "100%",
+                    maxHeight: "280px",
                     objectFit: "cover",
                     borderRadius: "12px",
                     border: "2px solid #fff",
-                    boxShadow: "0 5px 10px rgba(0,0,0,0.08)",
+                    boxShadow: "0 5px 15px rgba(0,0,0,0.1)",
                   }}
                 />
-              ))}
+              )}
             </div>
 
             <form
