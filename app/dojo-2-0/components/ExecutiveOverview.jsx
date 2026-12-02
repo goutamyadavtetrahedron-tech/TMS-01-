@@ -16,9 +16,9 @@ export default function ExecutiveOverview() {
         
         {/* Section Heading: Strictly 1 Line */}
         <div className="max-w-4xl mx-auto text-center mb-8 sm:mb-10">
-          <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#001730] tracking-tight leading-tight whitespace-nowrap">
-            Industrial Training:{" "}
-            <span className="text-[#ff5722]">From Physical to Phygital</span>
+          <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#001730] tracking-tight leading-tight sm:whitespace-nowrap">
+            DOJO 2.0:{" "}
+            <span className="text-[#ff5722]">Smart &amp; Connected Industrial Training</span>
           </h2>
           <div className="w-16 h-1 bg-[#ff5722] mx-auto mt-2.5 rounded-full" />
         </div>

@@ -10,6 +10,7 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   fetchBlogBySlug,
   fetchBlogs,
+  clearCurrentBlog,
   selectCurrentBlog,
   selectBlogs,
   selectBlogsLoading,
@@ -679,6 +680,7 @@ export default function ServiceOrBlogPage({ params }) {
     // console.log("🔄 Current isInitialized:", isInitialized);
 
     // Reset states for new slug
+    dispatch(clearCurrentBlog());
     setBlogNotFound(false);
     setDebugInfo(null);
     setFallbackType(null);
@@ -686,33 +688,15 @@ export default function ServiceOrBlogPage({ params }) {
     // If this slug is already known as a consulting page or skill training page, do not query blog API
     if ((consultingPages && consultingPages[params.slug]) || (skillTrainingData && skillTrainingData[params.slug])) {
       const fallback = getFallbackData(params.slug);
+      setBlogNotFound(true);
       setFallbackType(fallback.type);
       setIsInitialized(true);
       return;
     }
 
     const fetchBlogData = async () => {
-      // console.log("📡 Starting fetchBlogData for:", params.slug);
-
       try {
-        // Test the API endpoint directly first
-        // console.log("🔍 Testing direct API call...");
-        const directFetch = await fetch(`/api/blogs/slug/${params.slug}`);
-        // console.log("🔍 Direct fetch response status:", directFetch.status);
-
-        if (!directFetch.ok) {
-          const errorText = await directFetch.text();
-          // Fall back gracefully without cluttering console with expected 404s
-          throw new Error(`API returned ${directFetch.status}: ${errorText}`);
-        }
-
-        const directResult = await directFetch.json();
-        // console.log("✅ Direct fetch success:", directResult);
-
-        // Now try the Redux dispatch
-        // console.log("📡 Dispatching Redux action...");
         const result = await dispatch(fetchBlogBySlug(params.slug)).unwrap();
-        // console.log("✅ Redux fetchBlogBySlug success:", result);
 
         setBlogNotFound(false);
         setDebugInfo({
@@ -883,8 +867,12 @@ export default function ServiceOrBlogPage({ params }) {
     );
   }
 
-  // Success: Found blog from Redux
-  if (currentBlog && !blogNotFound) {
+  // Success: Found blog from Redux matching the current route slug
+  if (
+    currentBlog &&
+    !blogNotFound &&
+    (currentBlog.slug === params.slug || currentBlog._id === params.slug)
+  ) {
     const recentBlogsData = allBlogs
       .filter(
         (blog) => blog._id !== currentBlog._id && blog.status === "published"
@@ -896,7 +884,6 @@ export default function ServiceOrBlogPage({ params }) {
         image: blog.image?.url,
       }));
 
-    // console.log("✅ Rendering BlogDetails with currentBlog");
     return (
       <ModernLayout>
         <BlogDetails blog={currentBlog} recentBlogs={recentBlogsData} />
@@ -911,7 +898,6 @@ export default function ServiceOrBlogPage({ params }) {
     typeof blogPages !== "undefined" &&
     blogPages[params.slug]
   ) {
-    // console.log("📝 Using static fallback for:", params.slug);
     return (
       <ModernLayout>
         <BlogDetails blog={blogPages[params.slug]} recentBlogs={recentBlogs} />
@@ -919,21 +905,15 @@ export default function ServiceOrBlogPage({ params }) {
     );
   }
 
-  // If loading blogs, show loading state
-  if (blogsLoading && !blogNotFound) {
+  // If still loading and no fallback page data exists yet, show loading spinner
+  if (!data && blogsLoading && !blogNotFound) {
     return (
       <ModernLayout>
-        <div className="max-w-3xl mx-auto px-4 py-16 text-center">
-          <h2 className="text-2xl font-bold text-[#001659] mb-2">Blog Not Found</h2>
-          <p className="text-slate-600">
-            Sorry, we couldn't find a blog post for{" "}
-            <strong className="text-slate-900">{params.slug}</strong>.
-          </p>
-          {blogsError && (
-            <div className="mt-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
-              {blogsError}
-            </div>
-          )}
+        <div className="flex items-center justify-center min-h-screen">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+            <p>Loading...</p>
+          </div>
         </div>
       </ModernLayout>
     );

@@ -212,29 +212,6 @@ export default function HardwareCatalog({ onOpenVideoModal, onOpenImage }) {
           })}
         </div>
 
-        {/* Bottom Custom Inquiry Strip - Single-Line Clean Action Strip */}
-        <div className="mt-5 max-w-5xl mx-auto py-3 sm:py-3.5 px-5 sm:px-6 rounded-2xl bg-orange-50/70 border border-orange-200/60 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs">
-          <div className="flex items-center gap-3 sm:gap-3.5">
-            <div className="w-8 h-8 rounded-lg bg-orange-100 text-[#ff5722] flex items-center justify-center shrink-0">
-              <Wrench className="w-4 h-4 text-[#ff5722]" />
-            </div>
-            <h4 className="text-sm sm:text-[15px] font-bold text-slate-900">
-              Need custom simulation rigs for your specific parts?
-            </h4>
-          </div>
-          <a
-            href="https://cal.com/tetrahedron/dojo"
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              onOpenVideoModal?.();
-            }}
-            className="whitespace-nowrap px-5 py-2 rounded-lg bg-[#001730] hover:bg-[#ff5722] text-white font-semibold shadow-xs transition-colors cursor-pointer text-xs shrink-0"
-          >
-            Discuss Custom Jigs
-          </a>
-        </div>
-
         {/* Full-View Translucent Lightbox Modal */}
         {lightboxIndex !== null && (
           <ImageLightboxModal

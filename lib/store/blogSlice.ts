@@ -270,7 +270,11 @@ const blogSlice = createSlice({
       .addCase(fetchBlogs.fulfilled, (state, action) => {
         state.loading = false;
         state.blogs = action.payload.data;
-        state.pagination = action.payload.pagination;
+        if (action.payload.pagination) {
+          state.pagination = action.payload.pagination;
+        } else if (typeof action.payload.totalBlogs === 'number') {
+          state.pagination.totalBlogs = action.payload.totalBlogs;
+        }
       })
       .addCase(fetchBlogs.rejected, (state, action) => {
         state.loading = false;
@@ -282,6 +286,7 @@ const blogSlice = createSlice({
       .addCase(fetchBlogBySlug.pending, (state) => {
         state.loading = true;
         state.error = null;
+        state.currentBlog = null;
       })
       .addCase(fetchBlogBySlug.fulfilled, (state, action) => {
         state.loading = false;

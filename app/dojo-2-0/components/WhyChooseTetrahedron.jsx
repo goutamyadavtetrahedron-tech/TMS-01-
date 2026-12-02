@@ -73,25 +73,25 @@ export default function WhyChooseTetrahedron({ onOpenVideoModal }) {
       num: "10",
       title: "ADVANCED DESIGN",
       image: "/images/dojo/why-tetrahedron-icons/card-10.png",
-      desc: "Modern, ergonomic and modular designs focused on safety, efficiency and high trainee engagement.",
+      desc: "Advanced 2D/3D design & simulation for realistic, safe and highly effective training experiences.",
     },
     {
       num: "11",
-      title: "SAFETY & STANDARDS COMPLIANCE",
+      title: "MAN–MACHINE LINKED SIMULATOR",
       image: "/images/dojo/why-tetrahedron-icons/card-11.png",
-      desc: "Designed in compliance with national and international safety, quality and industrial training standards.",
+      desc: "Man-machine linked simulators that replicate real operations for hands-on & immersive training.",
     },
     {
       num: "12",
-      title: "TRAIN THE TRAINER (TTT)",
+      title: "AUTOMATIC ASSESSMENT (NOT SUPERVISION DEPENDENT)",
       image: "/images/dojo/why-tetrahedron-icons/card-12.png",
-      desc: "Comprehensive TTT programs to empower internal trainers for sustainable and long-term impact.",
+      desc: "AI based automatic assessment ensures objective evaluation, accuracy and reduces human bias.",
     },
     {
       num: "13",
-      title: "CONTINUOUS SUPPORT & UPGRADES",
+      title: "DOJO 2.0 – COMPLETE INTEGRATION",
       image: "/images/dojo/why-tetrahedron-icons/card-13.png",
-      desc: "Ongoing support, content upgrades, maintenance and continuous improvement for sustained results.",
+      desc: "DOJO 2.0 platform with complete integration of training, assessment, analytics, certification and continuous improvement.",
     },
   ];
 
