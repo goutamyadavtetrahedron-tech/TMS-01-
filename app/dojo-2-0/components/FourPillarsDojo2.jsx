@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 
 export default function FourPillarsDojo2({
-  onOpenVideoModal,
   activeTab: controlledActiveTab,
   onTabChange,
 }) {

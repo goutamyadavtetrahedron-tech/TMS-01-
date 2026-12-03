@@ -17,7 +17,7 @@ import {
 export default function DownloadBrochureModal({
   open,
   onClose,
-  onOpenVideoModal,
+  onOpenConsultModal,
 }) {
   const backdropRef = useRef(null);
 
@@ -161,12 +161,12 @@ export default function DownloadBrochureModal({
                 type="button"
                 onClick={() => {
                   onClose();
-                  if (onOpenVideoModal) onOpenVideoModal();
+                  if (onOpenConsultModal) onOpenConsultModal();
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-bold text-white bg-gradient-to-r from-[#ff5722] to-[#ff6f00] hover:shadow-lg transition-all"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-bold text-white bg-gradient-to-r from-[#ff5722] to-[#ff6f00] hover:shadow-lg transition-all cursor-pointer"
               >
                 <Calendar className="w-4 h-4" />
-                <span>Book a Virtual Meeting</span>
+                <span>Schedule a Consultation</span>
               </button>
             </div>
 

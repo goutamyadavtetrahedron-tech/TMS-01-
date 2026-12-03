@@ -17,7 +17,7 @@ import {
 export default function DownloadBrochureModal({
   open,
   onClose,
-  onOpenVideoModal,
+  onOpenConsultModal,
 }) {
   const backdropRef = useRef(null);
 
@@ -312,18 +312,17 @@ export default function DownloadBrochureModal({
                 </div>
 
                 <div className="flex items-center gap-2 w-full sm:w-auto">
-                  <a
-                    href="https://cal.com/tetrahedron/dojo"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      onOpenVideoModal?.();
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onOpenConsultModal?.();
                     }}
                     className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#001730] hover:bg-[#00254d] text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer"
                   >
                     <Calendar className="w-4 h-4 text-orange-400" />
-                    <span>Book a Virtual Meeting</span>
-                  </a>
+                    <span>Schedule a Consultation</span>
+                  </button>
 
                   <button
                     type="button"

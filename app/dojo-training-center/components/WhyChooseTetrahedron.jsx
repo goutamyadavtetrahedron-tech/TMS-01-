@@ -7,11 +7,10 @@ import {
   ShieldCheck,
   CheckCircle2,
   Trophy,
-  Video,
   ArrowRight,
 } from "lucide-react";
 
-export default function WhyChooseTetrahedron({ onOpenVideoModal }) {
+export default function WhyChooseTetrahedron({ onOpenConsultModal }) {
   const capabilities = [
     {
       num: "01",
@@ -310,18 +309,14 @@ export default function WhyChooseTetrahedron({ onOpenVideoModal }) {
                 <span className="text-xs text-slate-400 font-medium tracking-tight">
                   Built for Today. Ready for Tomorrow.
                 </span>
-                <a
-                  href="https://cal.com/tetrahedron/dojo"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    onOpenVideoModal?.();
-                  }}
+                <button
+                  type="button"
+                  onClick={onOpenConsultModal}
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#ff5722] hover:bg-[#f4511e] active:scale-[0.98] text-white text-xs font-semibold transition-all cursor-pointer shadow-xs shrink-0"
                 >
                   <span>Consult Expert</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </a>
+                </button>
               </div>
             </div>
           </div>

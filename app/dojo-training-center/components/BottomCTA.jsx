@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { Video, Download } from "lucide-react";
+import { Calendar, Download } from "lucide-react";
 
-export default function BottomCTA({ onOpenVideoModal, onOpenBrochureModal }) {
+export default function BottomCTA({ onOpenConsultModal, onOpenBrochureModal }) {
   return (
     <section className="relative overflow-hidden pt-8 sm:pt-10 pb-8 sm:pb-10 bg-[#001730] text-white border-t border-white/10 border-b border-slate-800/80">
       {/* Subtle Ambient Radial Glow */}
@@ -19,18 +19,14 @@ export default function BottomCTA({ onOpenVideoModal, onOpenBrochureModal }) {
         {/* Action Buttons: Unified Primary & Secondary Hierarchy */}
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
           {/* Primary CTA */}
-          <a
-            href="https://cal.com/tetrahedron/dojo"
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              onOpenVideoModal?.();
-            }}
+          <button
+            type="button"
+            onClick={onOpenConsultModal}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#ff5722] to-[#ff6f00] hover:from-[#f4511e] hover:to-[#ff5722] active:scale-[0.98] text-white font-semibold text-sm shadow-lg shadow-orange-950/40 hover:shadow-orange-900/60 hover:-translate-y-0.5 transition-all cursor-pointer border border-orange-400/30"
           >
-            <Video className="w-4 h-4 text-white shrink-0" />
-            <span>Book a Virtual Meeting</span>
-          </a>
+            <Calendar className="w-4 h-4 text-white shrink-0" />
+            <span>Schedule a Consultation</span>
+          </button>
 
           {/* Secondary CTA - Matching Hero White Solid Button */}
           <button

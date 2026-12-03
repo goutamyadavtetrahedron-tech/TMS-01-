@@ -3,13 +3,13 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import {
-  Video,
+  Calendar,
   Maximize2,
   X,
   ArrowRight,
 } from "lucide-react";
 
-export default function DojoSetupJourney({ onOpenVideoModal }) {
+export default function DojoSetupJourney({ onOpenConsultModal }) {
   const [isFloorplanModalOpen, setIsFloorplanModalOpen] = useState(false);
 
   const steps = [
@@ -138,18 +138,14 @@ export default function DojoSetupJourney({ onOpenVideoModal }) {
 
         {/* Bottom CTA Bar */}
         <div className="mt-6 text-center">
-          <a
-            href="https://cal.com/tetrahedron/dojo"
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              onOpenVideoModal?.();
-            }}
+          <button
+            type="button"
+            onClick={onOpenConsultModal}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#ff5722] to-[#ff6f00] hover:from-[#f4511e] hover:to-[#ff5722] text-white text-xs sm:text-sm font-semibold shadow-lg shadow-orange-950/20 hover:shadow-orange-900/40 transition-all cursor-pointer"
           >
-            <Video className="w-4 h-4" />
-            <span>Book a Virtual Meeting</span>
-          </a>
+            <Calendar className="w-4 h-4" />
+            <span>Schedule a Consultation</span>
+          </button>
         </div>
 
         {/* Floorplan Modal */}

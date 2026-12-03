@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import {
-  Video,
+  Calendar,
   Download,
   Monitor,
   Glasses,
@@ -16,7 +16,7 @@ import {
   HardHat,
 } from "lucide-react";
 
-export default function HeroSection({ onOpenVideoModal, onOpenBrochureModal }) {
+export default function HeroSection({ onOpenConsultModal, onOpenBrochureModal }) {
   const capabilityFeatures = [
     { label: "Digital Training", Icon: Monitor },
     { label: "VR / AR Learning", Icon: Glasses },
@@ -50,19 +50,15 @@ export default function HeroSection({ onOpenVideoModal, onOpenBrochureModal }) {
 
             {/* Focused Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <a
-                href="https://cal.com/tetrahedron/dojo"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  onOpenVideoModal?.();
-                }}
+              <button
+                type="button"
+                onClick={onOpenConsultModal}
                 id="hero-book-meeting-btn"
                 className="group inline-flex items-center gap-2.5 px-6 sm:px-7 py-3 rounded-full bg-gradient-to-r from-[#ff5722] to-[#ff6f00] hover:from-[#f4511e] hover:to-[#ff5722] text-white font-semibold text-sm shadow-lg shadow-orange-950/40 hover:shadow-orange-900/60 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer border border-orange-400/30"
               >
-                <Video className="w-4 h-4 text-white shrink-0 group-hover:scale-110 transition-transform" />
-                <span>Book a Virtual Meeting</span>
-              </a>
+                <Calendar className="w-4 h-4 text-white shrink-0 group-hover:scale-110 transition-transform" />
+                <span>Schedule a Consultation</span>
+              </button>
 
               <button
                 type="button"

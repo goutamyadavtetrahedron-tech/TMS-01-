@@ -2,10 +2,10 @@
 
 import React from "react";
 import Image from "next/image";
-import { Video, Download } from "lucide-react";
+import { Calendar, Download } from "lucide-react";
 
 export default function HeroSection({
-  onOpenVideoModal,
+  onOpenConsultModal,
   onOpenBrochureModal,
   onSelectPillar,
 }) {
@@ -149,19 +149,15 @@ export default function HeroSection({
 
             {/* Dual Action CTAs: Sleek, Compact, High-Craft Buttons with Proper Breathing Room */}
             <div className="flex flex-wrap items-center gap-3 pt-2.5 sm:pt-3">
-              <a
-                href="https://cal.com/tetrahedron/dojo"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  onOpenVideoModal?.();
-                }}
+              <button
+                type="button"
+                onClick={onOpenConsultModal}
                 id="hero-book-meeting-btn"
                 className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#ff5722] to-[#ff6f00] hover:from-[#f4511e] hover:to-[#ff5722] text-white font-semibold text-xs sm:text-[13px] shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 cursor-pointer border border-orange-400/30"
               >
-                <Video className="w-4 h-4 text-white shrink-0 group-hover:scale-110 transition-transform" />
-                <span>Book a Virtual Meeting</span>
-              </a>
+                <Calendar className="w-4 h-4 text-white shrink-0 group-hover:scale-110 transition-transform" />
+                <span>Schedule a Consultation</span>
+              </button>
 
               <button
                 type="button"

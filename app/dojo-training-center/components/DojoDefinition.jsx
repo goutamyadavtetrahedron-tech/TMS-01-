@@ -3,7 +3,7 @@
 import React from "react";
 import { CheckCircle2, XCircle, ShieldCheck, Layers } from "lucide-react";
 
-export default function DojoDefinition({ onOpenVideoModal }) {
+export default function DojoDefinition() {
   return (
     <section className="pt-10 sm:pt-12 pb-8 sm:pb-10 bg-slate-50 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

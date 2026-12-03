@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import ImageLightboxModal from "./ImageLightboxModal";
 
-export default function HardwareCatalog({ onOpenVideoModal, onOpenImage }) {
+export default function HardwareCatalog({ onOpenImage }) {
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   const simulations = [
