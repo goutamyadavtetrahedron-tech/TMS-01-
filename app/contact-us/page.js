@@ -17,13 +17,6 @@ export default function ContactUsPage() {
     setErrors({});
 
     const email = form.email.value;
-    if (email.endsWith("@gmail.com")) {
-      setErrors((prev) => ({
-        ...prev,
-        email: "Please enter a valid business email address.",
-      }));
-      return;
-    }
 
     const data = {
       name: form.name.value,

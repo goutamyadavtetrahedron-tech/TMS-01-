@@ -55,11 +55,6 @@ export default function ContactForm({
     e.preventDefault();
     setErrors({});
 
-    if (formData.email.endsWith("@gmail.com")) {
-      setErrors((prev) => ({ ...prev, email: "Please enter a valid business email address." }));
-      return;
-    }
-
     setLoading(true);
     try {
       const payload = {
