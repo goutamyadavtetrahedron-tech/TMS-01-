@@ -105,11 +105,6 @@ export const navigationData = [
             href: "/dojo-2-0/",
             description: "Next-gen experiential training labs",
           },
-          {
-            title: "Mini DOJO Modular Stations",
-            href: "/mini-dojo-training-center/",
-            description: "Compact on-site modular stations",
-          },
         ],
       },
       {
