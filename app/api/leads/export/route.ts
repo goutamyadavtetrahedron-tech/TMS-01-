@@ -78,10 +78,12 @@ export async function GET(request: NextRequest) {
       l.isRepeatLead ? 'Yes' : 'No',
     ]);
 
-    const csv = [
-      headers.map(escapeCsvCell).join(','),
-      ...rows.map((r) => r.map(escapeCsvCell).join(',')),
-    ].join('\n');
+    const csv =
+      '\uFEFF' +
+      [
+        headers.map(escapeCsvCell).join(','),
+        ...rows.map((r) => r.map(escapeCsvCell).join(',')),
+      ].join('\n');
 
     const dateTag = new Date().toISOString().slice(0, 10);
     return new NextResponse(csv, {
@@ -89,6 +91,7 @@ export async function GET(request: NextRequest) {
       headers: {
         'Content-Type': 'text/csv; charset=utf-8',
         'Content-Disposition': `attachment; filename="tetrahedron-leads-${dateTag}.csv"`,
+        ...(leads.length === 5000 ? { 'X-Export-Truncated': 'true' } : {}),
       },
     });
   } catch (error: any) {

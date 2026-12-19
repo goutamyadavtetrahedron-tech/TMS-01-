@@ -34,6 +34,8 @@ export default function DownloadBrochureModal({
   const [loading, setLoading] = useState(false);
   const [downloadSuccess, setDownloadSuccess] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [honeypot, setHoneypot] = useState("");
+  const hasStartedRef = useRef(false);
 
   // Close on Escape key press
   useEffect(() => {
@@ -65,6 +67,10 @@ export default function DownloadBrochureModal({
   if (!open) return null;
 
   const handleChange = (e) => {
+    if (!hasStartedRef.current) {
+      hasStartedRef.current = true;
+      trackEvent("form_start", { label: "DOJO 2.0 Brochure" });
+    }
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
@@ -80,6 +86,7 @@ export default function DownloadBrochureModal({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
+          _hp: honeypot,
           formSource: "DOJO 2.0 Brochure Modal",
           pageSource: "DOJO 2.0 Page (/dojo-2-0)",
           brochureName: "Tetrahedron DOJO 2.0 Technical Specification Brochure",
@@ -97,6 +104,7 @@ export default function DownloadBrochureModal({
       }
 
       trackEvent("brochure_download", { label: "DOJO 2.0 Brochure" });
+      hasStartedRef.current = false;
       setDownloadSuccess(true);
 
       // Trigger actual download of brochure PDF
@@ -108,7 +116,8 @@ export default function DownloadBrochureModal({
       document.body.removeChild(link);
     } catch (err) {
       console.error("Brochure download error:", err);
-      // Fallback: trigger download directly
+      trackEvent("form_error", { label: "DOJO 2.0 Brochure" });
+      // Fallback: trigger download directly so UX is unblocked, while error is logged in analytics
       const link = document.createElement("a");
       link.href = "/brochures/Tetrahedron-Dojo-Training-Center-Brochure.pdf";
       link.download = "Tetrahedron-DOJO-2.0-Brochure.pdf";
@@ -217,6 +226,16 @@ export default function DownloadBrochureModal({
             )}
 
             <form onSubmit={handleSubmit} className="space-y-3.5">
+              <input
+                type="text"
+                name="website_url"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
               {/* Full Name */}
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">

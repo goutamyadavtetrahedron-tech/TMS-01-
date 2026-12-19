@@ -32,6 +32,8 @@ export default function DownloadBrochureModal({
   });
   const [errors, setErrors] = useState({});
   const [isSuccess, setIsSuccess] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+  const hasStartedRef = useRef(false);
 
   useEffect(() => {
     if (!open) {
@@ -60,6 +62,10 @@ export default function DownloadBrochureModal({
   };
 
   const handleInputChange = (e) => {
+    if (!hasStartedRef.current) {
+      hasStartedRef.current = true;
+      trackEvent("form_start", { label: "DOJO Training Center Brochure" });
+    }
     setFormData({ ...formData, [e.target.name]: e.target.value });
     if (errors[e.target.name]) {
       setErrors((prev) => ({ ...prev, [e.target.name]: null }));
@@ -102,14 +108,14 @@ export default function DownloadBrochureModal({
     e.preventDefault();
     if (!validate()) return;
 
-    // Non-blocking lead capture with keepalive so PDF download is instant
-    trackEvent("brochure_download", { label: "DOJO Training Center Brochure" });
+    // Non-blocking lead capture so PDF download is instant
     fetch("/api/send-brochure", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       keepalive: true,
       body: JSON.stringify({
         ...formData,
+        _hp: honeypot,
         formSource: "DOJO Training Center Brochure Modal",
         brochureName: "DOJO Training Center Brochure",
         pageUrl: typeof window !== "undefined" ? window.location.href : "",
@@ -119,7 +125,19 @@ export default function DownloadBrochureModal({
         submissionTime: new Date().toISOString(),
         tracking: getTrackingContext(),
       }),
-    }).catch(() => {});
+    })
+      .then((res) => {
+        if (res.ok) {
+          trackEvent("brochure_download", { label: "DOJO Training Center Brochure" });
+        } else {
+          trackEvent("form_error", { label: "DOJO Training Center Brochure" });
+        }
+      })
+      .catch(() => {
+        trackEvent("form_error", { label: "DOJO Training Center Brochure" });
+      });
+
+    hasStartedRef.current = false;
 
     // Instantly trigger PDF download with zero network delay
     triggerDownload();
@@ -168,6 +186,16 @@ export default function DownloadBrochureModal({
         <div className="p-6 sm:p-7">
           {!isSuccess ? (
             <form onSubmit={handleSubmit} className="space-y-4">
+              <input
+                type="text"
+                name="website_url"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
               {/* Form Input Grid */}
               <div className="space-y-3.5">
                 {/* Name */}

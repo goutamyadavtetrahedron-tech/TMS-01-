@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useMemo, useRef, useCallback, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
 import ModernLayout from "@/components/layout/ModernLayout";
@@ -16,6 +17,17 @@ import BlogFilterBar from "@/components/blog/BlogFilterBar";
 import BlogPagination from "@/components/blog/BlogPagination";
 import BlogListSkeleton from "@/components/blog/BlogListSkeleton";
 import { ChevronRight, BookOpen, AlertCircle, Sparkles, CheckCircle2 } from "lucide-react";
+
+function SearchParamSync({ onSearch }) {
+  const searchParams = useSearchParams();
+  useEffect(() => {
+    const q = searchParams?.get("search");
+    if (q !== null && q !== undefined) {
+      onSearch(q);
+    }
+  }, [searchParams, onSearch]);
+  return null;
+}
 
 export default function BlogListingPage() {
   const dispatch = useDispatch();
@@ -161,8 +173,16 @@ export default function BlogListingPage() {
     }
   };
 
+  const handleSearchParam = useCallback((q) => {
+    setSearchQuery(q);
+    setCurrentPage(1);
+  }, []);
+
   return (
     <ModernLayout>
+      <Suspense fallback={null}>
+        <SearchParamSync onSearch={handleSearchParam} />
+      </Suspense>
       <div className="blog-modern-layout bg-[#f8fafc] min-h-screen pb-16">
         {/* Balanced Full-Width Editorial Hero Banner */}
         <section className="bg-gradient-to-b from-[#001659] via-[#051f6d] to-[#0a2c5e] text-white py-8 sm:py-10 lg:py-12 px-4 sm:px-6 lg:px-8 mb-8 sm:mb-10 shadow-sm">

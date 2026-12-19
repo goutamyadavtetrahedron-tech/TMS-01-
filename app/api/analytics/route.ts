@@ -6,6 +6,63 @@ import Lead from '@/models/Lead';
 import { requireAdminSession, unauthorizedResponse } from '@/lib/adminAuth';
 import { checkRateLimit, extractClientContext } from '@/lib/trackingServer';
 
+const ALLOWED_EVENT_TYPES = new Set([
+  'page_view',
+  'page_engagement',
+  'whatsapp_click',
+  'phone_click',
+  'email_click',
+  'cta_click',
+  'modal_open',
+  'form_start',
+  'form_submit',
+  'form_error',
+  'brochure_download',
+  'search',
+  'social_click',
+]);
+
+function safeStr(val: unknown, maxLen: number): string {
+  if (typeof val !== 'string') return '';
+  return val.trim().slice(0, maxLen);
+}
+
+function clampNum(val: unknown, min: number, max: number): number {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return min;
+  return Math.min(max, Math.max(min, n));
+}
+
+function sanitizeMetadata(raw: any): Record<string, any> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  const out: Record<string, any> = {};
+  if (raw.durationDeltaSec !== undefined) {
+    out.durationDeltaSec = clampNum(raw.durationDeltaSec, 0, 3600);
+  }
+  if (raw.scrollDepthPct !== undefined) {
+    out.scrollDepthPct = clampNum(raw.scrollDepthPct, 0, 100);
+  }
+  if (typeof raw.href === 'string') out.href = raw.href.slice(0, 300);
+  if (typeof raw.formType === 'string') out.formType = raw.formType.slice(0, 60);
+  return out;
+}
+
+function sanitizeUtm(raw: any) {
+  return {
+    source: safeStr(raw?.source, 150),
+    medium: safeStr(raw?.medium, 150),
+    campaign: safeStr(raw?.campaign, 150),
+    term: safeStr(raw?.term, 150),
+    content: safeStr(raw?.content, 150),
+    gclid: safeStr(raw?.gclid, 200),
+    fbclid: safeStr(raw?.fbclid, 200),
+  };
+}
+
+function formatDateIST(date: Date): string {
+  return date.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }); // YYYY-MM-DD
+}
+
 export async function POST(request: NextRequest) {
   try {
     const clientCtx = extractClientContext(request);
@@ -22,7 +79,10 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: true, skipped: 'rate_limit' });
     }
 
-    const body = await request.json();
+    const body = await request.json().catch(() => null);
+    if (!body) {
+      return NextResponse.json({ success: true, skipped: 'empty' });
+    }
     const events = Array.isArray(body?.events) ? body.events : [body];
     if (!events.length) {
       return NextResponse.json({ success: true });
@@ -34,30 +94,37 @@ export async function POST(request: NextRequest) {
     const docsToInsert: any[] = [];
 
     for (const ev of events.slice(0, 20)) {
-      if (!ev?.visitorId || !ev?.sessionId || !ev?.eventType || !ev?.path) {
+      if (
+        !ev?.visitorId ||
+        !ev?.sessionId ||
+        !ev?.eventType ||
+        !ev?.path ||
+        !ALLOWED_EVENT_TYPES.has(ev.eventType)
+      ) {
         continue;
       }
 
-      const path = String(ev.path).slice(0, 500);
-      if (path.startsWith('/dashboard')) continue;
+      const path = safeStr(String(ev.path), 500);
+      if (!path || path.startsWith('/dashboard')) continue;
+
+      const sessionId = safeStr(String(ev.sessionId), 100);
+      const visitorId = safeStr(String(ev.visitorId), 100);
+      const utm = sanitizeUtm(ev.utm);
+      const metadata = sanitizeMetadata(ev.metadata);
 
       docsToInsert.push({
-        visitorId: String(ev.visitorId).slice(0, 100),
-        sessionId: String(ev.sessionId).slice(0, 100),
+        visitorId,
+        sessionId,
         eventType: ev.eventType,
         path,
-        title: String(ev.title || '').slice(0, 300),
-        label: String(ev.label || '').slice(0, 200),
-        metadata: ev.metadata || {},
-        utmSource: ev.utm?.source || '',
+        title: safeStr(ev.title, 200),
+        label: safeStr(ev.label, 200),
+        metadata,
+        utmSource: utm.source,
         deviceType: clientCtx.device.type,
         country: clientCtx.geo.country,
         createdAt: now,
       });
-
-      // Upsert compact VisitorSession
-      const sessionId = String(ev.sessionId).slice(0, 100);
-      const visitorId = String(ev.visitorId).slice(0, 100);
 
       const incFields: Record<string, number> = {};
       if (ev.eventType === 'page_view') incFields.pageCount = 1;
@@ -69,37 +136,39 @@ export async function POST(request: NextRequest) {
       if (ev.eventType === 'form_start') incFields['microConversions.formStart'] = 1;
       if (ev.eventType === 'search') incFields['microConversions.search'] = 1;
 
-      const durationDelta = Number(ev.metadata?.durationDeltaSec) || 0;
-      if (durationDelta > 0 && durationDelta < 3600) {
+      const durationDelta = metadata.durationDeltaSec || 0;
+      if (durationDelta > 0) {
         incFields.totalDurationSec = durationDelta;
       }
 
-      const scrollPct = Math.min(100, Math.max(0, Number(ev.metadata?.scrollDepthPct) || 0));
+      const scrollPct = metadata.scrollDepthPct || 0;
+
+      const setOnInsert = {
+        sessionId,
+        visitorId,
+        landingPage: safeStr(ev.landingPage || path, 500),
+        referrer: safeStr(ev.referrer, 500),
+        utm,
+        device: {
+          type: clientCtx.device.type,
+          browser: clientCtx.device.browser,
+          os: clientCtx.device.os,
+          screenWidth: clampNum(ev.device?.screenWidth, 0, 10000) || undefined,
+          screenHeight: clampNum(ev.device?.screenHeight, 0, 10000) || undefined,
+          language: safeStr(ev.device?.language, 40),
+          timezone: safeStr(ev.device?.timezone, 80),
+        },
+        geo: {
+          country: clientCtx.geo.country,
+          region: clientCtx.geo.region,
+          city: clientCtx.geo.city,
+          ipHash: clientCtx.geo.ipHash,
+        },
+        startedAt: now,
+      };
 
       const updateOps: any = {
-        $setOnInsert: {
-          sessionId,
-          visitorId,
-          landingPage: ev.landingPage || path,
-          referrer: ev.referrer || '',
-          utm: ev.utm || {},
-          device: {
-            type: clientCtx.device.type,
-            browser: clientCtx.device.browser,
-            os: clientCtx.device.os,
-            screenWidth: ev.device?.screenWidth,
-            screenHeight: ev.device?.screenHeight,
-            language: ev.device?.language || '',
-            timezone: ev.device?.timezone || '',
-          },
-          geo: {
-            country: clientCtx.geo.country,
-            region: clientCtx.geo.region,
-            city: clientCtx.geo.city,
-            ipHash: clientCtx.geo.ipHash,
-          },
-          startedAt: now,
-        },
+        $setOnInsert: setOnInsert,
         $set: {
           lastActivityAt: now,
           exitPage: path,
@@ -113,7 +182,18 @@ export async function POST(request: NextRequest) {
         updateOps.$max = { maxScrollDepthPct: scrollPct };
       }
 
-      await VisitorSession.updateOne({ sessionId }, updateOps, { upsert: true });
+      // Guard against concurrent upsert E11000 race on unique sessionId
+      try {
+        await VisitorSession.updateOne({ sessionId }, updateOps, { upsert: true });
+      } catch (err: any) {
+        if (err?.code === 11000) {
+          const retryOps = { ...updateOps };
+          delete retryOps.$setOnInsert;
+          await VisitorSession.updateOne({ sessionId }, retryOps);
+        } else {
+          throw err;
+        }
+      }
 
       // Update per-page stats inside VisitorSession
       if (ev.eventType === 'page_view' || ev.eventType === 'page_engagement') {
@@ -122,7 +202,7 @@ export async function POST(request: NextRequest) {
           {
             $set: { 'pages.$.lastVisitedAt': now },
             ...(ev.eventType === 'page_view' ? { $inc: { 'pages.$.views': 1 } } : {}),
-            ...(durationDelta > 0 && durationDelta < 3600
+            ...(durationDelta > 0
               ? { $inc: { 'pages.$.durationSec': durationDelta } }
               : {}),
             ...(scrollPct > 0 ? { $max: { 'pages.$.maxScrollPct': scrollPct } } : {}),
@@ -138,8 +218,8 @@ export async function POST(request: NextRequest) {
                   $each: [
                     {
                       path,
-                      title: String(ev.title || '').slice(0, 200),
-                      views: 1,
+                      title: safeStr(ev.title, 160),
+                      views: ev.eventType === 'page_view' ? 1 : 0,
                       durationSec: durationDelta,
                       maxScrollPct: scrollPct,
                       firstVisitedAt: now,
@@ -183,14 +263,16 @@ export async function GET(request: NextRequest) {
 
     const [
       sessionOverview,
+      uniqueVisitorsAgg,
       totalLeads,
+      leadsByTypeAgg,
       dailyEvents,
       dailyLeads,
       topPagesAgg,
       sourcesAgg,
       devicesAgg,
       geoAgg,
-      eventCountsAgg,
+      socialClicksCount,
     ] = await Promise.all([
       VisitorSession.aggregate([
         { $match: sessionMatch },
@@ -198,20 +280,45 @@ export async function GET(request: NextRequest) {
           $group: {
             _id: null,
             totalSessions: { $sum: 1 },
-            uniqueVisitors: { $addToSet: '$visitorId' },
+            sessionsWithLead: {
+              $sum: { $cond: [{ $gt: [{ $size: '$convertedLeadIds' }, 0] }, 1, 0] },
+            },
             totalPageViews: { $sum: '$pageCount' },
             avgDurationSec: { $avg: '$totalDurationSec' },
             avgScrollPct: { $avg: '$maxScrollDepthPct' },
+            whatsapp: { $sum: '$microConversions.whatsapp' },
+            phone: { $sum: '$microConversions.phone' },
+            email: { $sum: '$microConversions.email' },
+            brochure: { $sum: '$microConversions.brochure' },
+            modalOpens: { $sum: '$microConversions.modalOpen' },
+            formStarts: { $sum: '$microConversions.formStart' },
+            search: { $sum: '$microConversions.search' },
           },
         },
       ]),
+      // Scalable distinct visitor count (avoids MongoDB 16MB $addToSet limit)
+      VisitorSession.aggregate([
+        { $match: sessionMatch },
+        { $group: { _id: '$visitorId' } },
+        { $count: 'count' },
+      ]),
       Lead.countDocuments(leadMatch),
+      Lead.aggregate([
+        { $match: leadMatch },
+        { $group: { _id: '$leadType', count: { $sum: 1 } } },
+      ]),
       AnalyticsEvent.aggregate([
         { $match: eventMatch },
         {
           $group: {
             _id: {
-              date: { $dateToString: { format: '%Y-%m-%d', date: '$createdAt' } },
+              date: {
+                $dateToString: {
+                  format: '%Y-%m-%d',
+                  date: '$createdAt',
+                  timezone: 'Asia/Kolkata',
+                },
+              },
               type: '$eventType',
             },
             count: { $sum: 1 },
@@ -222,7 +329,13 @@ export async function GET(request: NextRequest) {
         { $match: leadMatch },
         {
           $group: {
-            _id: { $dateToString: { format: '%Y-%m-%d', date: '$createdAt' } },
+            _id: {
+              $dateToString: {
+                format: '%Y-%m-%d',
+                date: '$createdAt',
+                timezone: 'Asia/Kolkata',
+              },
+            },
             count: { $sum: 1 },
           },
         },
@@ -257,7 +370,7 @@ export async function GET(request: NextRequest) {
           },
         },
         { $sort: { sessions: -1 } },
-        { $limit: 12 },
+        { $limit: 50 },
       ]),
       VisitorSession.aggregate([
         { $match: sessionMatch },
@@ -275,33 +388,51 @@ export async function GET(request: NextRequest) {
         { $sort: { count: -1 } },
         { $limit: 10 },
       ]),
-      AnalyticsEvent.aggregate([
-        { $match: eventMatch },
-        { $group: { _id: '$eventType', count: { $sum: 1 } } },
-      ]),
+      AnalyticsEvent.countDocuments({ ...eventMatch, eventType: 'social_click' }),
     ]);
 
     const ov = sessionOverview[0] || {
       totalSessions: 0,
-      uniqueVisitors: [],
+      sessionsWithLead: 0,
       totalPageViews: 0,
       avgDurationSec: 0,
       avgScrollPct: 0,
+      whatsapp: 0,
+      phone: 0,
+      email: 0,
+      brochure: 0,
+      modalOpens: 0,
+      formStarts: 0,
+      search: 0,
     };
 
-    const uniqueVisitorsCount = Array.isArray(ov.uniqueVisitors)
-      ? ov.uniqueVisitors.length
-      : 0;
+    const uniqueVisitorsCount = uniqueVisitorsAgg[0]?.count || 0;
     const conversionRate =
       ov.totalSessions > 0
-        ? Number(((totalLeads / ov.totalSessions) * 100).toFixed(2))
+        ? Math.min(100, Number(((ov.sessionsWithLead / ov.totalSessions) * 100).toFixed(2)))
         : 0;
 
-    // Build daily series map
+    const leadsByType: Record<string, number> = {
+      contact: 0,
+      brochure: 0,
+      newsletter: 0,
+      apply: 0,
+    };
+    leadsByTypeAgg.forEach((item: any) => {
+      if (item._id) leadsByType[item._id] = item.count;
+    });
+
+    // Build daily series map & zero-fill missing days for 7d/30d/90d
     const dailyMap: Record<
       string,
       { date: string; pageViews: number; microConversions: number; leads: number }
     > = {};
+    if (days > 0) {
+      for (let i = days - 1; i >= 0; i--) {
+        const d = formatDateIST(new Date(Date.now() - i * 24 * 60 * 60 * 1000));
+        dailyMap[d] = { date: d, pageViews: 0, microConversions: 0, leads: 0 };
+      }
+    }
     dailyEvents.forEach((item: any) => {
       const date = item._id.date;
       if (!dailyMap[date]) {
@@ -325,28 +456,35 @@ export async function GET(request: NextRequest) {
       a.date.localeCompare(b.date)
     );
 
-    const eventMap: Record<string, number> = {};
-    eventCountsAgg.forEach((e: any) => {
-      eventMap[e._id] = e.count;
-    });
-
-    const trafficSources = sourcesAgg.map((s: any) => {
+    // Re-aggregate normalized traffic sources & fold internal tetrahedron.in referrers into Direct
+    const sourceMap = new Map<string, { source: string; sessions: number; conversions: number }>();
+    for (const s of sourcesAgg) {
       let label = 'Direct';
       if (s._id?.utmSource) {
         label = `UTM: ${s._id.utmSource}`;
       } else if (s._id?.referrer) {
         try {
-          label = new URL(s._id.referrer).hostname.replace(/^www\./, '');
+          const host = new URL(s._id.referrer).hostname.replace(/^www\./, '').toLowerCase();
+          label = host.includes('tetrahedron.in') || host === 'localhost' ? 'Direct' : host;
         } catch {
           label = s._id.referrer;
         }
       }
-      return {
-        source: label,
-        sessions: s.sessions,
-        conversions: s.conversions,
-      };
-    });
+      const existing = sourceMap.get(label);
+      if (existing) {
+        existing.sessions += s.sessions;
+        existing.conversions += s.conversions;
+      } else {
+        sourceMap.set(label, {
+          source: label,
+          sessions: s.sessions,
+          conversions: s.conversions,
+        });
+      }
+    }
+    const trafficSources = Array.from(sourceMap.values())
+      .sort((a, b) => b.sessions - a.sessions)
+      .slice(0, 12);
 
     return NextResponse.json({
       success: true,
@@ -354,10 +492,12 @@ export async function GET(request: NextRequest) {
         overview: {
           uniqueVisitors: uniqueVisitorsCount,
           totalSessions: ov.totalSessions,
+          sessionsWithLead: ov.sessionsWithLead,
           totalPageViews: ov.totalPageViews,
           avgDurationSec: Math.round(ov.avgDurationSec || 0),
           avgScrollPct: Math.round(ov.avgScrollPct || 0),
           totalLeads,
+          leadsByType,
           conversionRate,
         },
         dailySeries,
@@ -378,19 +518,21 @@ export async function GET(request: NextRequest) {
           city: g._id?.city || '',
           count: g.count,
         })),
+        // Read from VisitorSession so 180-day AnalyticsEvent TTL never drops All Time totals
         microConversions: {
-          whatsapp: eventMap.whatsapp_click || 0,
-          phone: eventMap.phone_click || 0,
-          email: eventMap.email_click || 0,
-          brochure: eventMap.brochure_download || 0,
-          search: eventMap.search || 0,
-          social: eventMap.social_click || 0,
+          whatsapp: ov.whatsapp || 0,
+          phone: ov.phone || 0,
+          email: ov.email || 0,
+          brochure: ov.brochure || 0,
+          search: ov.search || 0,
+          social: socialClicksCount || 0,
         },
         formFunnel: {
           sessions: ov.totalSessions,
-          modalOpens: eventMap.modal_open || 0,
-          formStarts: eventMap.form_start || 0,
+          modalOpens: ov.modalOpens || 0,
+          formStarts: ov.formStarts || 0,
           formSubmits: totalLeads,
+          sessionsWithLead: ov.sessionsWithLead || 0,
         },
       },
     });

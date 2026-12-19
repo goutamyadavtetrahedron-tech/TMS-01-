@@ -62,9 +62,6 @@ import { AppDispatch } from '@/lib/store/store';
 import SectionRichEditor from '@/components/admin/SectionRichEditor';
 import { stripHtmlAndMarkdown } from '@/lib/richTextRenderer';
 
-const ADMIN_EMAIL = (process.env.NEXT_PUBLIC_ADMIN_EMAIL || '').trim();
-const ADMIN_PASSWORD = (process.env.NEXT_PUBLIC_ADMIN_PASSWORD || '').trim();
-
 const styles = {
   container: {
     maxWidth: '1280px',
@@ -2115,9 +2112,7 @@ export default function AdminBlogDashboard() {
   const blogs = useSelector(selectBlogs);
   const loading = useSelector(selectBlogsLoading);
 
-  // Use refs to persist savedEmail and savedPass across renders
   const [savedEmail, setSavedEmail] = useState<string>('');
-  const [savedPass, setSavedPass] = useState<string>('');
 
   const handleSort = (field: 'date' | 'views' | 'title') => {
     if (sortBy === field) {
@@ -2173,41 +2168,58 @@ export default function AdminBlogDashboard() {
   };
 
 
-  // Check server session & localStorage for admin login
+  const showToast = React.useCallback((type: Toast['type'], message: string) => {
+    const id = Math.random().toString(36).slice(2);
+    setToasts(prev => [...prev, { id, message, type }]);
+    setTimeout(() => setToasts(prev => prev.filter(t => t.id !== id)), 3500);
+  }, []);
+
+  const fetchInitialBadges = React.useCallback(async () => {
+    try {
+      const res = await fetch('/api/leads?limit=1');
+      if (!res.ok) return;
+      const json = await res.json();
+      if (json?.success && json.summary) {
+        setLeadBadges({
+          newBusinessLeads: json.summary.newBusinessLeads || 0,
+          newApplications: json.summary.newApplications || 0,
+        });
+      }
+    } catch {}
+  }, []);
+
+  const handleUnauthorized = React.useCallback(() => {
+    setIsLoggedIn(false);
+    setLoginError('Your session expired. Please sign in again.');
+    showToast('error', 'Session expired. Please sign in again.');
+  }, [showToast]);
+
+  // Verify HttpOnly server session on mount & purge any legacy plaintext password from localStorage
   useEffect(() => {
-    const email = typeof window !== 'undefined' ? localStorage.getItem('tetra_admin_email') : '';
-    const pass = typeof window !== 'undefined' ? localStorage.getItem('tetra_admin_pass') : '';
-    setSavedEmail(email || '');
-    setSavedPass(pass || '');
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('tetra_admin_pass');
+      setSavedEmail(localStorage.getItem('tetra_admin_email') || '');
+    }
 
     const initAuth = async () => {
       try {
         const res = await fetch('/api/admin/auth');
         const json = await res.json();
         if (json?.authenticated) {
+          if (json.email) {
+            setSavedEmail(json.email);
+            if (typeof window !== 'undefined') {
+              localStorage.setItem('tetra_admin_email', json.email);
+            }
+          }
           setIsLoggedIn(true);
           dispatch(fetchBlogs({}));
-          return;
+          fetchInitialBadges();
         }
       } catch {}
-
-      if (email && pass && email === ADMIN_EMAIL && pass === ADMIN_PASSWORD) {
-        try {
-          const loginRes = await fetch('/api/admin/auth', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, password: pass }),
-          });
-          if (loginRes.ok) {
-            setIsLoggedIn(true);
-            dispatch(fetchBlogs({}));
-          }
-        } catch {}
-      }
     };
     initAuth();
-    // eslint-disable-next-line
-  }, [dispatch]);
+  }, [dispatch, fetchInitialBadges]);
 
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -2226,15 +2238,17 @@ export default function AdminBlogDashboard() {
       const json = await res.json();
 
       if (res.ok && json.authenticated) {
+        const authedEmail = json.email || loginEmail.trim();
         if (typeof window !== 'undefined') {
-          localStorage.setItem('tetra_admin_email', json.email || loginEmail.trim());
-          localStorage.setItem('tetra_admin_pass', loginPassword);
+          localStorage.setItem('tetra_admin_email', authedEmail);
+          localStorage.removeItem('tetra_admin_pass');
         }
-        setSavedEmail(json.email || loginEmail.trim());
-        setSavedPass(loginPassword);
+        setSavedEmail(authedEmail);
+        setLoginPassword('');
         setIsLoggedIn(true);
         showToast('success', 'Logged in successfully! Welcome back.');
         dispatch(fetchBlogs({}));
+        fetchInitialBadges();
       } else {
         setLoginError(json.error || 'Invalid email or password. Please verify your credentials.');
         showToast('error', 'Invalid credentials');
@@ -2256,15 +2270,8 @@ export default function AdminBlogDashboard() {
       localStorage.removeItem('tetra_admin_pass');
     }
     setSavedEmail('');
-    setSavedPass('');
     setIsLoggedIn(false);
   };
-
-  function showToast(type: Toast['type'], message: string) {
-    const id = Math.random().toString(36).slice(2);
-    setToasts(prev => [...prev, { id, message, type }]);
-    setTimeout(() => setToasts(prev => prev.filter(t => t.id !== id)), 3500);
-  }
 
   // Create blog (single or batch)
   const normalizeImage = (img: any) => {
@@ -2908,7 +2915,7 @@ export default function AdminBlogDashboard() {
 
           <div className="adm-nav-user-pill">
             <div className="adm-user-avatar">A</div>
-            <span className="adm-user-email">{savedEmail || ADMIN_EMAIL || 'Admin'}</span>
+            <span className="adm-user-email">{savedEmail || 'Admin'}</span>
           </div>
 
           <button
@@ -2985,11 +2992,11 @@ export default function AdminBlogDashboard() {
         </div>
 
         {activeModule === 'leads' ? (
-          <LeadsTab mode="leads" showToast={showToast} onSummaryUpdate={setLeadBadges} />
+          <LeadsTab key="leads" mode="leads" showToast={showToast} onUnauthorized={handleUnauthorized} onSummaryUpdate={setLeadBadges} />
         ) : activeModule === 'applications' ? (
-          <LeadsTab mode="applications" showToast={showToast} onSummaryUpdate={setLeadBadges} />
+          <LeadsTab key="applications" mode="applications" showToast={showToast} onUnauthorized={handleUnauthorized} onSummaryUpdate={setLeadBadges} />
         ) : activeModule === 'analytics' ? (
-          <AnalyticsTab showToast={showToast} />
+          <AnalyticsTab showToast={showToast} onUnauthorized={handleUnauthorized} />
         ) : (
           <>
         {/* Title & Quick CTA Row */}

@@ -1,8 +1,12 @@
 // app/api/blogs/upload/route.ts
 import { NextRequest, NextResponse } from 'next/server';
 import cloudinary from '@/lib/cloudinary';
+import { requireAdminSession, unauthorizedResponse } from '@/lib/adminAuth';
 
 export async function POST(request: NextRequest) {
+  const session = await requireAdminSession(request);
+  if (!session) return unauthorizedResponse();
+
   try {
     const formData = await request.formData();
     const file = formData.get('file') as File | null;

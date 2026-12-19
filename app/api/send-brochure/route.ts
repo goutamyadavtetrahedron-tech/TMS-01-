@@ -3,10 +3,18 @@ import { processLeadSubmission } from '@/lib/leadService';
 
 export async function POST(req: Request) {
   try {
-    const data = await req.json();
+    const data = await req.json().catch(() => null);
+    if (!data || typeof data !== 'object') {
+      return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 });
+    }
     const { name, email, mobile, company, designation } = data;
 
-    if (!name || !email || !mobile || !company) {
+    if (
+      typeof name !== 'string' || !name.trim() ||
+      typeof email !== 'string' || !email.trim() ||
+      typeof mobile !== 'string' || !mobile.trim() ||
+      typeof company !== 'string' || !company.trim()
+    ) {
       return NextResponse.json(
         { error: 'Missing required fields.' },
         { status: 400 }

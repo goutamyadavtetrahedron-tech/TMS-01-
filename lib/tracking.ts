@@ -8,11 +8,52 @@ const JOURNEY_KEY = 'tetra_journey';
 const PREFILL_EMAIL_KEY = 'tetra_prefill_email';
 const SESSION_IDLE_MS = 30 * 60 * 1000; // 30 minutes
 
+// Module-level live engagement state so form submissions capture up-to-the-second metrics
+let liveState = {
+  path: '',
+  activeStartMs: 0,
+  maxScrollPct: 0,
+};
+
 function generateId(): string {
   if (typeof crypto !== 'undefined' && crypto.randomUUID) {
     return crypto.randomUUID();
   }
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function getExternalReferrer(): string {
+  if (typeof window === 'undefined' || !document.referrer) return '';
+  try {
+    const refOrigin = new URL(document.referrer).origin;
+    if (refOrigin === window.location.origin) return '';
+    return document.referrer;
+  } catch {
+    return '';
+  }
+}
+
+export function setLiveEngagementState(path: string, activeStartMs: number, maxScrollPct: number) {
+  liveState = { path, activeStartMs, maxScrollPct };
+}
+
+export function updateLiveMaxScroll(pct: number) {
+  if (pct > liveState.maxScrollPct) {
+    liveState.maxScrollPct = pct;
+  }
+}
+
+export function snapshotCurrentPageEngagement() {
+  if (typeof window === 'undefined' || !liveState.path || liveState.path.startsWith('/dashboard')) {
+    return;
+  }
+  const now = Date.now();
+  const deltaSec =
+    liveState.activeStartMs > 0 && document.visibilityState === 'visible'
+      ? Math.max(0, Math.round((now - liveState.activeStartMs) / 1000))
+      : 0;
+  if (deltaSec > 0) liveState.activeStartMs = now;
+  updateJourneyPage(liveState.path, document.title || '', deltaSec, liveState.maxScrollPct);
 }
 
 export function getVisitorId(): string {
@@ -38,6 +79,9 @@ export function getSessionId(): string {
     if (!sid || (lastTs && now - lastTs > SESSION_IDLE_MS)) {
       sid = generateId();
       sessionStorage.setItem(SESSION_KEY, sid);
+      // Clear stale journey and attribution when a session rotates
+      sessionStorage.removeItem(JOURNEY_KEY);
+      sessionStorage.removeItem(ATTR_KEY);
     }
     sessionStorage.setItem(SESSION_TS_KEY, String(now));
     return sid;
@@ -49,22 +93,27 @@ export function getSessionId(): string {
 export function captureInitialAttribution() {
   if (typeof window === 'undefined') return null;
   try {
-    const existing = sessionStorage.getItem(ATTR_KEY);
-    if (existing) {
-      return JSON.parse(existing);
-    }
     const params = new URLSearchParams(window.location.search);
+    const hasNewCampaign = Boolean(
+      params.get('utm_source') || params.get('gclid') || params.get('fbclid')
+    );
+
+    const existingRaw = sessionStorage.getItem(ATTR_KEY);
+    if (existingRaw && !hasNewCampaign) {
+      return JSON.parse(existingRaw);
+    }
+
     const attr = {
-      landingPage: window.location.pathname + window.location.search,
-      referrer: document.referrer || '',
+      landingPage: (window.location.pathname + window.location.search).slice(0, 400),
+      referrer: getExternalReferrer().slice(0, 400),
       utm: {
-        source: params.get('utm_source') || '',
-        medium: params.get('utm_medium') || '',
-        campaign: params.get('utm_campaign') || '',
-        term: params.get('utm_term') || '',
-        content: params.get('utm_content') || '',
-        gclid: params.get('gclid') || '',
-        fbclid: params.get('fbclid') || '',
+        source: (params.get('utm_source') || '').slice(0, 120),
+        medium: (params.get('utm_medium') || '').slice(0, 120),
+        campaign: (params.get('utm_campaign') || '').slice(0, 120),
+        term: (params.get('utm_term') || '').slice(0, 120),
+        content: (params.get('utm_content') || '').slice(0, 120),
+        gclid: (params.get('gclid') || '').slice(0, 180),
+        fbclid: (params.get('fbclid') || '').slice(0, 180),
       },
     };
     sessionStorage.setItem(ATTR_KEY, JSON.stringify(attr));
@@ -93,21 +142,23 @@ export function updateJourneyPage(
   if (typeof window === 'undefined') return;
   try {
     const journey = getJourney();
+    const safeTitle = (title || '').slice(0, 80);
+    const safePath = (path || '/').slice(0, 300);
     const last = journey[journey.length - 1];
-    if (last && last.path === path) {
-      last.durationSec = (last.durationSec || 0) + durationDeltaSec;
-      last.scrollDepthPct = Math.max(last.scrollDepthPct || 0, scrollDepthPct);
-      if (title) last.title = title;
+    if (last && last.path === safePath) {
+      last.durationSec = (last.durationSec || 0) + Math.max(0, durationDeltaSec);
+      last.scrollDepthPct = Math.max(last.scrollDepthPct || 0, Math.min(100, scrollDepthPct));
+      if (safeTitle) last.title = safeTitle;
     } else {
       journey.push({
-        path,
-        title,
+        path: safePath,
+        title: safeTitle,
         enteredAt: new Date().toISOString(),
-        durationSec: durationDeltaSec,
-        scrollDepthPct,
+        durationSec: Math.max(0, durationDeltaSec),
+        scrollDepthPct: Math.min(100, Math.max(0, scrollDepthPct)),
       });
     }
-    sessionStorage.setItem(JOURNEY_KEY, JSON.stringify(journey.slice(-30)));
+    sessionStorage.setItem(JOURNEY_KEY, JSON.stringify(journey.slice(-20)));
   } catch {
     // ignore storage errors
   }
@@ -115,10 +166,11 @@ export function updateJourneyPage(
 
 export function getTrackingContext() {
   if (typeof window === 'undefined') return {};
-  const visitorId = getVisitorId();
   const sessionId = getSessionId();
+  const visitorId = getVisitorId();
+  snapshotCurrentPageEngagement();
   const attr = captureInitialAttribution() || {};
-  const journey = getJourney();
+  const journey = getJourney().slice(-20);
   const current = journey[journey.length - 1];
 
   const totalTimeOnSiteSec = journey.reduce(
@@ -130,7 +182,7 @@ export function getTrackingContext() {
     visitorId,
     sessionId,
     landingPage: attr.landingPage || window.location.pathname,
-    referrer: attr.referrer || document.referrer || '',
+    referrer: attr.referrer || getExternalReferrer(),
     utm: attr.utm || {},
     device: {
       screenWidth: window.innerWidth,
@@ -156,8 +208,8 @@ export function trackEvent(
   const path = details.path || window.location.pathname;
   if (path.startsWith('/dashboard')) return;
 
-  const visitorId = getVisitorId();
   const sessionId = getSessionId();
+  const visitorId = getVisitorId();
   const attr = captureInitialAttribution() || {};
 
   const payload = JSON.stringify({
@@ -167,11 +219,11 @@ export function trackEvent(
         sessionId,
         eventType,
         path,
-        title: document.title || '',
-        label: details.label || '',
+        title: (document.title || '').slice(0, 160),
+        label: (details.label || '').slice(0, 200),
         metadata: details.metadata || {},
         landingPage: attr.landingPage || path,
-        referrer: attr.referrer || document.referrer || '',
+        referrer: attr.referrer || getExternalReferrer(),
         utm: attr.utm || {},
         device: {
           screenWidth: window.innerWidth,
@@ -184,20 +236,43 @@ export function trackEvent(
   });
 
   try {
+    let sent = false;
     if (navigator.sendBeacon) {
       const blob = new Blob([payload], { type: 'application/json' });
-      navigator.sendBeacon('/api/analytics', blob);
-    } else {
+      sent = navigator.sendBeacon('/api/analytics', blob);
+    }
+    if (!sent) {
       fetch('/api/analytics', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: payload,
-        keepalive: true,
+        keepalive: payload.length < 60000,
       }).catch(() => {});
     }
   } catch {
     // ignore network errors
   }
+}
+
+export function submitNewsletterEmail(email: string, formSource: string) {
+  if (typeof window === 'undefined') return Promise.resolve(null);
+  const trimmed = (email || '').trim();
+  if (!trimmed) return Promise.resolve(null);
+
+  return fetch('/api/newsletter', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    keepalive: true,
+    body: JSON.stringify({
+      email: trimmed,
+      formSource,
+      pageUrl: window.location.href,
+      pagePath: window.location.pathname,
+      pageTitle: document.title,
+      referrer: getExternalReferrer(),
+      tracking: getTrackingContext(),
+    }),
+  }).catch(() => null);
 }
 
 export function savePreFilledEmail(email: string) {

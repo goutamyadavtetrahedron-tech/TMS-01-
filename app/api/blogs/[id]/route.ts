@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import connectDB from '@/lib/mongodb';
 import Blog from '@/models/Blog';
 import cloudinary from '@/lib/cloudinary';
+import { requireAdminSession, unauthorizedResponse } from '@/lib/adminAuth';
 
 // GET blog by id or slug
 export async function GET(
@@ -64,6 +65,9 @@ export async function PUT(
   req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const session = await requireAdminSession(req as any);
+  if (!session) return unauthorizedResponse();
+
   try {
     await connectDB();
 
@@ -310,6 +314,9 @@ export async function DELETE(
   req: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const session = await requireAdminSession(req as any);
+  if (!session) return unauthorizedResponse();
+
   try {
     await connectDB();
 

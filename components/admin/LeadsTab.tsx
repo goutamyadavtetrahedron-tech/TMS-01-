@@ -22,6 +22,7 @@ import LeadDetailDrawer from './LeadDetailDrawer';
 interface LeadsTabProps {
   mode: 'leads' | 'applications';
   showToast: (type: 'success' | 'error' | 'info', message: string) => void;
+  onUnauthorized?: () => void;
   onSummaryUpdate?: (summary: { newBusinessLeads: number; newApplications: number }) => void;
 }
 
@@ -33,7 +34,7 @@ const STATUS_BADGE_STYLES: Record<string, { bg: string; color: string }> = {
   Lost: { bg: '#f1f5f9', color: '#64748b' },
 };
 
-export default function LeadsTab({ mode, showToast, onSummaryUpdate }: LeadsTabProps) {
+export default function LeadsTab({ mode, showToast, onUnauthorized, onSummaryUpdate }: LeadsTabProps) {
   const [leads, setLeads] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('all');
@@ -41,6 +42,7 @@ export default function LeadsTab({ mode, showToast, onSummaryUpdate }: LeadsTabP
     mode === 'applications' ? 'apply' : 'contact,brochure,newsletter'
   );
   const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(20);
   const [total, setTotal] = useState(0);
@@ -49,19 +51,28 @@ export default function LeadsTab({ mode, showToast, onSummaryUpdate }: LeadsTabP
   const [selectedLeadId, setSelectedLeadId] = useState<string | null>(null);
 
   const showToastRef = useRef(showToast);
+  const onUnauthorizedRef = useRef(onUnauthorized);
   const onSummaryUpdateRef = useRef(onSummaryUpdate);
+  const abortRef = useRef<AbortController | null>(null);
+
   useEffect(() => {
     showToastRef.current = showToast;
+    onUnauthorizedRef.current = onUnauthorized;
     onSummaryUpdateRef.current = onSummaryUpdate;
-  }, [showToast, onSummaryUpdate]);
+  }, [showToast, onUnauthorized, onSummaryUpdate]);
 
   useEffect(() => {
-    setTypeFilter(mode === 'applications' ? 'apply' : 'contact,brochure,newsletter');
-    setStatusFilter('all');
-    setPage(1);
-  }, [mode]);
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search.trim());
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [search]);
 
   const fetchLeads = useCallback(async () => {
+    if (abortRef.current) abortRef.current.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+
     setLoading(true);
     try {
       const params = new URLSearchParams({
@@ -70,10 +81,18 @@ export default function LeadsTab({ mode, showToast, onSummaryUpdate }: LeadsTabP
         page: String(page),
         limit: String(limit),
       });
-      if (search.trim()) params.set('search', search.trim());
+      if (debouncedSearch) params.set('search', debouncedSearch);
 
-      const res = await fetch(`/api/leads?${params.toString()}`);
+      const res = await fetch(`/api/leads?${params.toString()}`, {
+        signal: controller.signal,
+      });
+      if (res.status === 401) {
+        onUnauthorizedRef.current?.();
+        return;
+      }
       const json = await res.json();
+      if (controller.signal.aborted) return;
+
       if (json.success) {
         setLeads(json.data || []);
         setTotal(json.pagination?.total || 0);
@@ -88,15 +107,22 @@ export default function LeadsTab({ mode, showToast, onSummaryUpdate }: LeadsTabP
       } else {
         showToastRef.current('error', json.error || 'Failed to load leads');
       }
-    } catch {
-      showToastRef.current('error', 'Failed to load leads');
+    } catch (err: any) {
+      if (err?.name !== 'AbortError') {
+        showToastRef.current('error', 'Failed to load leads');
+      }
     } finally {
-      setLoading(false);
+      if (!controller.signal.aborted) {
+        setLoading(false);
+      }
     }
-  }, [typeFilter, statusFilter, search, page, limit]);
+  }, [typeFilter, statusFilter, debouncedSearch, page, limit]);
 
   useEffect(() => {
     fetchLeads();
+    return () => {
+      if (abortRef.current) abortRef.current.abort();
+    };
   }, [fetchLeads]);
 
   const handleQuickStatusChange = async (id: string, newStatus: string) => {
@@ -106,15 +132,19 @@ export default function LeadsTab({ mode, showToast, onSummaryUpdate }: LeadsTabP
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: newStatus }),
       });
+      if (res.status === 401) {
+        onUnauthorizedRef.current?.();
+        return;
+      }
       const json = await res.json();
       if (json.success) {
-        showToast('success', `Status updated to ${newStatus}`);
+        showToastRef.current('success', `Status updated to ${newStatus}`);
         fetchLeads();
       } else {
-        showToast('error', json.error || 'Failed to update status');
+        showToastRef.current('error', json.error || 'Failed to update status');
       }
     } catch {
-      showToast('error', 'Failed to update status');
+      showToastRef.current('error', 'Failed to update status');
     }
   };
 
@@ -122,25 +152,58 @@ export default function LeadsTab({ mode, showToast, onSummaryUpdate }: LeadsTabP
     if (!window.confirm('Delete this record permanently?')) return;
     try {
       const res = await fetch(`/api/leads/${id}`, { method: 'DELETE' });
+      if (res.status === 401) {
+        onUnauthorizedRef.current?.();
+        return;
+      }
       const json = await res.json();
       if (json.success) {
-        showToast('success', 'Record deleted');
+        showToastRef.current('success', 'Record deleted');
+        if (selectedLeadId === id) setSelectedLeadId(null);
         fetchLeads();
       } else {
-        showToast('error', json.error || 'Delete failed');
+        showToastRef.current('error', json.error || 'Delete failed');
       }
     } catch {
-      showToast('error', 'Delete failed');
+      showToastRef.current('error', 'Delete failed');
     }
   };
 
-  const handleExportCsv = () => {
-    const params = new URLSearchParams({
-      leadType: typeFilter,
-      status: statusFilter,
-    });
-    if (search.trim()) params.set('search', search.trim());
-    window.location.href = `/api/leads/export?${params.toString()}`;
+  const handleExportCsv = async () => {
+    try {
+      const params = new URLSearchParams({
+        leadType: typeFilter,
+        status: statusFilter,
+      });
+      if (debouncedSearch) params.set('search', debouncedSearch);
+
+      const res = await fetch(`/api/leads/export?${params.toString()}`);
+      if (res.status === 401) {
+        onUnauthorizedRef.current?.();
+        return;
+      }
+      if (!res.ok) {
+        showToastRef.current('error', 'Failed to export CSV');
+        return;
+      }
+      const truncated = res.headers.get('X-Export-Truncated') === 'true';
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `tetrahedron-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      if (truncated) {
+        showToastRef.current('info', 'Export capped at the latest 5,000 rows. Narrow filters for more.');
+      } else {
+        showToastRef.current('success', 'CSV exported successfully');
+      }
+    } catch {
+      showToastRef.current('error', 'CSV export failed');
+    }
   };
 
   const totalAll = Object.values(statusCounts).reduce((a, b) => a + b, 0);
@@ -511,6 +574,7 @@ export default function LeadsTab({ mode, showToast, onSummaryUpdate }: LeadsTabP
         onClose={() => setSelectedLeadId(null)}
         onUpdated={fetchLeads}
         onDeleted={() => fetchLeads()}
+        onUnauthorized={onUnauthorized}
         showToast={showToast}
       />
     </div>

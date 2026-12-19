@@ -5,6 +5,7 @@ import {
   signSessionToken,
   verifyAdminCredentials,
 } from '@/lib/adminAuth';
+import { checkRateLimit, extractClientContext } from '@/lib/trackingServer';
 
 export async function GET(request: NextRequest) {
   const session = await requireAdminSession(request);
@@ -19,9 +20,29 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    const email = (body?.email || '').trim();
-    const password = body?.password || '';
+    const clientCtx = extractClientContext(request);
+    const allowed = checkRateLimit(
+      `auth:${clientCtx.geo.ipHash || 'anon'}`,
+      10,
+      15 * 60 * 1000
+    );
+    if (!allowed) {
+      return NextResponse.json(
+        { success: false, error: 'Too many sign-in attempts. Please wait 15 minutes and try again.' },
+        { status: 429 }
+      );
+    }
+
+    const body = await request.json().catch(() => null);
+    if (!body || typeof body.email !== 'string' || typeof body.password !== 'string') {
+      return NextResponse.json(
+        { success: false, error: 'Email and password are required.' },
+        { status: 400 }
+      );
+    }
+
+    const email = body.email.trim();
+    const password = body.password;
 
     if (!email || !password) {
       return NextResponse.json(

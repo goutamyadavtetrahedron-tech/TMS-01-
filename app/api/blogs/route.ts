@@ -4,6 +4,7 @@ import connectDB from '@/lib/mongodb';
 import Blog from '@/models/Blog';
 import cloudinary from '@/lib/cloudinary';
 import { blogValidationSchema } from '@/lib/validations';
+import { requireAdminSession, unauthorizedResponse } from '@/lib/adminAuth';
 
 export async function GET(request: NextRequest) {
   try {
@@ -61,6 +62,9 @@ function isImageFile(file: File): boolean {
 }
 
 export async function POST(request: NextRequest) {
+  const session = await requireAdminSession(request);
+  if (!session) return unauthorizedResponse();
+
   try {
     await connectDB();
 

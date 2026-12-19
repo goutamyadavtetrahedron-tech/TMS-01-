@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   X,
   Mail,
@@ -18,6 +18,8 @@ import {
   MessageSquare,
   History,
   Navigation,
+  CheckCircle2,
+  Layers,
 } from 'lucide-react';
 
 interface LeadDetailDrawerProps {
@@ -25,6 +27,7 @@ interface LeadDetailDrawerProps {
   onClose: () => void;
   onUpdated: () => void;
   onDeleted: (id: string) => void;
+  onUnauthorized?: () => void;
   showToast: (type: 'success' | 'error' | 'info', message: string) => void;
 }
 
@@ -36,6 +39,7 @@ export default function LeadDetailDrawer({
   onClose,
   onUpdated,
   onDeleted,
+  onUnauthorized,
   showToast,
 }: LeadDetailDrawerProps) {
   const [loading, setLoading] = useState(false);
@@ -45,6 +49,32 @@ export default function LeadDetailDrawer({
   const [noteText, setNoteText] = useState('');
   const [saving, setSaving] = useState(false);
 
+  const showToastRef = useRef(showToast);
+  const onUnauthorizedRef = useRef(onUnauthorized);
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    showToastRef.current = showToast;
+    onUnauthorizedRef.current = onUnauthorized;
+    onCloseRef.current = onClose;
+  }, [showToast, onUnauthorized, onClose]);
+
+  useEffect(() => {
+    if (!leadId) {
+      setLead(null);
+      return;
+    }
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onCloseRef.current();
+    };
+    window.addEventListener('keydown', handleKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', handleKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [leadId]);
+
   useEffect(() => {
     if (!leadId) {
       setLead(null);
@@ -53,19 +83,25 @@ export default function LeadDetailDrawer({
     let cancelled = false;
     setLoading(true);
     fetch(`/api/leads/${leadId}`)
-      .then((r) => r.json())
+      .then(async (r) => {
+        if (r.status === 401) {
+          onUnauthorizedRef.current?.();
+          return null;
+        }
+        return r.json();
+      })
       .then((res) => {
-        if (cancelled) return;
+        if (cancelled || !res) return;
         if (res.success) {
           setLead(res.data);
           setRelatedLeads(res.relatedLeads || []);
           setVisitorSessions(res.visitorSessions || []);
         } else {
-          showToast('error', res.error || 'Failed to load lead details');
+          showToastRef.current('error', res.error || 'Failed to load lead details');
         }
       })
       .catch(() => {
-        if (!cancelled) showToast('error', 'Failed to load lead details');
+        if (!cancelled) showToastRef.current('error', 'Failed to load lead details');
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -73,7 +109,7 @@ export default function LeadDetailDrawer({
     return () => {
       cancelled = true;
     };
-  }, [leadId, showToast]);
+  }, [leadId]);
 
   if (!leadId) return null;
 
@@ -86,16 +122,20 @@ export default function LeadDetailDrawer({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
+      if (res.status === 401) {
+        onUnauthorizedRef.current?.();
+        return;
+      }
       const json = await res.json();
       if (json.success) {
         setLead(json.data);
-        showToast('success', successMsg);
+        showToastRef.current('success', successMsg);
         onUpdated();
       } else {
-        showToast('error', json.error || 'Update failed');
+        showToastRef.current('error', json.error || 'Update failed');
       }
     } catch {
-      showToast('error', 'Network error while updating');
+      showToastRef.current('error', 'Network error while updating');
     } finally {
       setSaving(false);
     }
@@ -115,22 +155,27 @@ export default function LeadDetailDrawer({
     setSaving(true);
     try {
       const res = await fetch(`/api/leads/${lead._id}`, { method: 'DELETE' });
+      if (res.status === 401) {
+        onUnauthorizedRef.current?.();
+        return;
+      }
       const json = await res.json();
       if (json.success) {
-        showToast('success', 'Lead deleted');
+        showToastRef.current('success', 'Lead deleted');
         onDeleted(lead._id);
         onClose();
       } else {
-        showToast('error', json.error || 'Delete failed');
+        showToastRef.current('error', json.error || 'Delete failed');
       }
     } catch {
-      showToast('error', 'Failed to delete lead');
+      showToastRef.current('error', 'Failed to delete lead');
     } finally {
       setSaving(false);
     }
   };
 
   const cleanWa = (lead?.mobile || '').replace(/\D/g, '');
+  const waNumber = cleanWa.length === 10 ? `91${cleanWa}` : cleanWa;
 
   return (
     <div
@@ -219,6 +264,7 @@ export default function LeadDetailDrawer({
             <button
               type="button"
               onClick={onClose}
+              aria-label="Close drawer"
               style={{
                 padding: '6px 10px',
                 borderRadius: 8,
@@ -291,9 +337,9 @@ export default function LeadDetailDrawer({
                     <span>{lead.mobile}</span>
                   </a>
                 )}
-                {cleanWa.length >= 10 && (
+                {waNumber.length >= 10 && (
                   <a
-                    href={`https://wa.me/${cleanWa}`}
+                    href={`https://wa.me/${waNumber}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
@@ -312,6 +358,56 @@ export default function LeadDetailDrawer({
                     <ExternalLink size={13} />
                     <span>WhatsApp</span>
                   </a>
+                )}
+              </div>
+
+              {/* Email Delivery Status */}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  padding: '8px 12px',
+                  borderRadius: 8,
+                  fontSize: 12,
+                  background:
+                    lead.leadType === 'newsletter'
+                      ? '#f8fafc'
+                      : lead.emailSent
+                      ? '#f0fdf4'
+                      : '#fef2f2',
+                  color:
+                    lead.leadType === 'newsletter'
+                      ? '#475569'
+                      : lead.emailSent
+                      ? '#15803d'
+                      : '#b91c1c',
+                  border: `1px solid ${
+                    lead.leadType === 'newsletter'
+                      ? '#e2e8f0'
+                      : lead.emailSent
+                      ? '#bbf7d0'
+                      : '#fecaca'
+                  }`,
+                }}
+              >
+                {lead.leadType === 'newsletter' ? (
+                  <>
+                    <CheckCircle2 size={14} />
+                    <span>Notification email: N/A (stored in DB only)</span>
+                  </>
+                ) : lead.emailSent ? (
+                  <>
+                    <CheckCircle2 size={14} />
+                    <span>Notification email sent successfully</span>
+                  </>
+                ) : (
+                  <>
+                    <AlertCircle size={14} />
+                    <span>
+                      Email delivery failed{lead.emailError ? `: ${lead.emailError}` : ''}
+                    </span>
+                  </>
                 )}
               </div>
 
@@ -389,7 +485,7 @@ export default function LeadDetailDrawer({
                   {lead.role && <div><strong>Applied Role:</strong> {lead.role}</div>}
                   {lead.brochureName && <div><strong>Brochure:</strong> {lead.brochureName}</div>}
                   {lead.serviceInterest && <div><strong>Interest:</strong> {lead.serviceInterest}</div>}
-                  {lead.linkedin && (
+                  {lead.linkedin && /^https?:\/\//i.test(lead.linkedin) && (
                     <div>
                       <strong>LinkedIn:</strong>{' '}
                       <a href={lead.linkedin} target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb' }}>
@@ -471,6 +567,24 @@ export default function LeadDetailDrawer({
                 </div>
               )}
 
+              {/* Multi-Session History */}
+              {visitorSessions.length > 1 && (
+                <div style={{ border: '1px solid #e2e8f0', borderRadius: 10, padding: 14 }}>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: '#0f172a', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <Layers size={14} color="#2563eb" />
+                    <span>Visitor Sessions ({visitorSessions.length})</span>
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                    {visitorSessions.map((vs: any) => (
+                      <div key={vs._id} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#475569', background: '#f8fafc', padding: '6px 8px', borderRadius: 6 }}>
+                        <span>{new Date(vs.startedAt).toLocaleDateString()} · <code>{vs.landingPage}</code></span>
+                        <span>{vs.pageCount}p · {vs.totalDurationSec}s</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {/* Related Previous Leads */}
               {relatedLeads.length > 0 && (
                 <div style={{ border: '1px solid #fde68a', background: '#fffbeb', borderRadius: 10, padding: 14 }}>
@@ -542,6 +656,26 @@ export default function LeadDetailDrawer({
                   ))}
                 </div>
               </div>
+
+              {/* Status History Audit Log */}
+              {lead.statusHistory?.length > 0 && (
+                <div style={{ border: '1px solid #e2e8f0', borderRadius: 10, padding: 14 }}>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: '#0f172a', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <History size={14} color="#2563eb" />
+                    <span>Status History</span>
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+                    {lead.statusHistory.slice().reverse().map((sh: any, idx: number) => (
+                      <div key={idx} style={{ fontSize: 12, color: '#475569', display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                        <span><strong>{sh.status}</strong>{sh.note ? ` — ${sh.note}` : ''}</span>
+                        <span style={{ fontSize: 11, color: '#64748b', whiteSpace: 'nowrap' }}>
+                          {new Date(sh.changedAt).toLocaleString()}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </>
           )}
         </div>

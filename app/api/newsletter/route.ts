@@ -3,8 +3,8 @@ import { processLeadSubmission } from '@/lib/leadService';
 
 export async function POST(req: Request) {
   try {
-    const data = await req.json();
-    const email = (data?.email || '').trim();
+    const data = await req.json().catch(() => null);
+    const email = typeof data?.email === 'string' ? data.email.trim() : '';
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json(

@@ -26,11 +26,11 @@ export default function ContactForm({
   });
 
   useEffect(() => {
-    const prefilled = initialEmail || consumePreFilledEmail();
+    const prefilled = initialEmail || (compact ? consumePreFilledEmail() : "");
     if (prefilled) {
       setFormData((prev) => ({ ...prev, email: prev.email || prefilled }));
     }
-  }, [initialEmail]);
+  }, [initialEmail, compact]);
 
   const [focusedField, setFocusedField] = useState(null);
   const [errors, setErrors] = useState({});
@@ -95,6 +95,7 @@ export default function ContactForm({
 
       if (res.ok) {
         trackEvent("form_submit", { label: payload.formSource });
+        hasStartedRef.current = false;
         setModal({ open: true, message: "Thank you! Your inquiry has been submitted successfully.", success: true });
         setFormData({ name: "", company: "", email: "", mobile: "", requirements: "" });
         if (onSuccess) onSuccess();

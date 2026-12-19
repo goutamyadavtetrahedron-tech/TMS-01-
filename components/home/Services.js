@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { getTrackingContext, trackEvent } from "@/lib/tracking";
 
@@ -36,6 +36,8 @@ export default function IndustriesSection() {
   });
   const [modal, setModal] = useState({ open: false, message: '', success: false });
   const [loading, setLoading] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+  const hasStartedRef = useRef(false);
 
   useEffect(() => {
     if (selectedIndustry) {
@@ -54,6 +56,8 @@ export default function IndustriesSection() {
 
   useEffect(() => {
     if (selectedIndustry) {
+      hasStartedRef.current = false;
+      trackEvent("modal_open", { label: `Industry Modal: ${selectedIndustry?.text || ""}` });
       document.body.style.overflow = 'hidden';
 
       const handleKeyDown = (e) => {
@@ -80,6 +84,7 @@ export default function IndustriesSection() {
     try {
       const payload = {
         ...formData,
+        _hp: honeypot,
         formSource: "Home Services Industry Modal",
         serviceInterest: selectedIndustry?.text || "",
         pageUrl: typeof window !== "undefined" ? window.location.href : "",
@@ -108,7 +113,7 @@ export default function IndustriesSection() {
       setModal({ open: true, message: 'Failed to submit form.', success: false });
     }
     setLoading(false);
-    setTimeout(() => setModal({ ...modal, open: false }), 3000);
+    setTimeout(() => setModal((prev) => ({ ...prev, open: false })), 3000);
   }
 
   return (
@@ -396,6 +401,12 @@ export default function IndustriesSection() {
 
             <form
               onSubmit={handleModalFormSubmit}
+              onFocus={() => {
+                if (!hasStartedRef.current) {
+                  hasStartedRef.current = true;
+                  trackEvent("form_start", { label: `Industry Modal: ${selectedIndustry?.text || ""}` });
+                }
+              }}
               style={{
                 display: "flex",
                 flexDirection: "column",
@@ -403,6 +414,7 @@ export default function IndustriesSection() {
                 gap: "16px",
               }}
             >
+              <input type="text" name="website_url" value={honeypot} onChange={e => setHoneypot(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", opacity: 0 }} />
               <h3
                 style={{
                   fontSize: "24px",

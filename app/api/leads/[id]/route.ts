@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import mongoose from 'mongoose';
 import connectDB from '@/lib/mongodb';
 import Lead from '@/models/Lead';
 import VisitorSession from '@/models/VisitorSession';
@@ -15,6 +16,12 @@ export async function GET(
   try {
     await connectDB();
     const { id } = await params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return NextResponse.json(
+        { success: false, error: 'Invalid lead ID' },
+        { status: 400 }
+      );
+    }
 
     const lead = await Lead.findById(id).lean();
     if (!lead) {
@@ -69,6 +76,12 @@ export async function PATCH(
   try {
     await connectDB();
     const { id } = await params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return NextResponse.json(
+        { success: false, error: 'Invalid lead ID' },
+        { status: 400 }
+      );
+    }
     const body = await request.json();
 
     const { error, value } = leadUpdateSchema.validate(body);
@@ -129,6 +142,12 @@ export async function DELETE(
   try {
     await connectDB();
     const { id } = await params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return NextResponse.json(
+        { success: false, error: 'Invalid lead ID' },
+        { status: 400 }
+      );
+    }
     const deleted = await Lead.findByIdAndDelete(id);
     if (!deleted) {
       return NextResponse.json(

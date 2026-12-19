@@ -23,7 +23,11 @@ function getSessionSecret(): string {
   const explicit = (process.env.ADMIN_SESSION_SECRET || '').trim();
   if (explicit) return explicit;
   const { password } = getConfiguredAdminCredentials();
-  const seed = `${password}:${process.env.MONGODB_URI || 'tetra-fallback-secret'}`;
+  const mongoUri = (process.env.MONGODB_URI || '').trim();
+  if (process.env.NODE_ENV === 'production' && !password && !mongoUri) {
+    throw new Error('ADMIN_SESSION_SECRET must be configured in production.');
+  }
+  const seed = `${password}:${mongoUri || 'dev-only-secret'}`;
   return crypto.createHash('sha256').update(seed).digest('hex');
 }
 

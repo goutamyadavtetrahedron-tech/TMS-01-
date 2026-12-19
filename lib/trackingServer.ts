@@ -4,7 +4,16 @@ import { NextRequest } from 'next/server';
 const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
 
 const BOT_UA_REGEX =
-  /bot|crawl|spider|slurp|mediapartners|bingpreview|facebookexternalhit|whatsapp|telegrambot|twitterbot|linkedinbot|headlesschrome|phantomjs|puppeteer|playwright|python-requests|curl|wget|axios|postmanruntime/i;
+  /bot\b|crawl|spider|slurp|mediapartners|bingpreview|facebookexternalhit|telegrambot|twitterbot|linkedinbot|headlesschrome|phantomjs|puppeteer|playwright|python-requests|curl\/|wget\/|axios\/|postmanruntime|whatsapp\/\d.*preview/i;
+
+function safeDecode(val: string | null): string {
+  if (!val) return '';
+  try {
+    return decodeURIComponent(val);
+  } catch {
+    return val;
+  }
+}
 
 export function isBotUserAgent(ua: string): boolean {
   if (!ua || ua.trim().length < 8) return true;
@@ -83,17 +92,11 @@ export function extractClientContext(req: Request | NextRequest) {
   const ip = extractClientIp(req);
   const parsedUa = parseUserAgent(ua);
 
-  const country = decodeURIComponent(
-    req.headers.get('x-vercel-ip-country') ||
-      req.headers.get('cf-ipcountry') ||
-      ''
+  const country = safeDecode(
+    req.headers.get('x-vercel-ip-country') || req.headers.get('cf-ipcountry')
   );
-  const region = decodeURIComponent(
-    req.headers.get('x-vercel-ip-country-region') || ''
-  );
-  const city = decodeURIComponent(
-    req.headers.get('x-vercel-ip-city') || ''
-  );
+  const region = safeDecode(req.headers.get('x-vercel-ip-country-region'));
+  const city = safeDecode(req.headers.get('x-vercel-ip-city'));
 
   return {
     isBot: parsedUa.type === 'bot',
@@ -118,6 +121,12 @@ export function checkRateLimit(
   windowMs: number
 ): boolean {
   const now = Date.now();
+  if (rateLimitStore.size > 2000) {
+    for (const [k, v] of rateLimitStore.entries()) {
+      if (now > v.resetAt) rateLimitStore.delete(k);
+    }
+  }
+
   const entry = rateLimitStore.get(key);
   if (!entry || now > entry.resetAt) {
     rateLimitStore.set(key, { count: 1, resetAt: now + windowMs });

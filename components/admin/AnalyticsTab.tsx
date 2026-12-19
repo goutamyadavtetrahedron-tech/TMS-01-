@@ -19,22 +19,29 @@ import {
 
 interface AnalyticsTabProps {
   showToast: (type: 'success' | 'error' | 'info', message: string) => void;
+  onUnauthorized?: () => void;
 }
 
-export default function AnalyticsTab({ showToast }: AnalyticsTabProps) {
+export default function AnalyticsTab({ showToast, onUnauthorized }: AnalyticsTabProps) {
   const [range, setRange] = useState<'7d' | '30d' | '90d' | 'all'>('30d');
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState<any>(null);
 
   const showToastRef = useRef(showToast);
+  const onUnauthorizedRef = useRef(onUnauthorized);
   useEffect(() => {
     showToastRef.current = showToast;
-  }, [showToast]);
+    onUnauthorizedRef.current = onUnauthorized;
+  }, [showToast, onUnauthorized]);
 
   const fetchAnalytics = useCallback(async () => {
     setLoading(true);
     try {
       const res = await fetch(`/api/analytics?range=${range}`);
+      if (res.status === 401) {
+        onUnauthorizedRef.current?.();
+        return;
+      }
       const json = await res.json();
       if (json.success) {
         setData(json.data);
@@ -64,6 +71,7 @@ export default function AnalyticsTab({ showToast }: AnalyticsTabProps) {
 
   const dailySeries: any[] = data?.dailySeries || [];
   const maxViews = Math.max(1, ...dailySeries.map((d) => d.pageViews || 0));
+  const maxLeads = Math.max(1, ...dailySeries.map((d) => d.leads || 0));
 
   const funnel = data?.formFunnel || {
     sessions: 0,
@@ -185,30 +193,33 @@ export default function AnalyticsTab({ showToast }: AnalyticsTabProps) {
             <div style={{ width: '100%', overflowX: 'auto' }}>
               <svg viewBox="0 0 600 180" style={{ width: '100%', height: 180, display: 'block' }}>
                 {dailySeries.map((d, i) => {
-                  const barWidth = Math.max(6, Math.floor(540 / dailySeries.length) - 4);
-                  const x = 30 + i * (540 / dailySeries.length);
-                  const hViews = Math.max(2, Math.round((d.pageViews / maxViews) * 130));
-                  const hLeads = Math.min(130, d.leads * 12);
+                  const slotWidth = 540 / dailySeries.length;
+                  const barWidth = Math.min(26, Math.max(3, Math.floor(slotWidth / 2) - 2));
+                  const groupWidth = barWidth * 2 + 2;
+                  const x = 30 + i * slotWidth + (slotWidth - groupWidth) / 2;
+                  const hViews = d.pageViews > 0 ? Math.max(3, Math.round((d.pageViews / maxViews) * 130)) : 0;
+                  const hLeads = d.leads > 0 ? Math.max(3, Math.round((d.leads / maxLeads) * 130)) : 0;
                   return (
                     <g key={d.date}>
-                      <rect
-                        x={x}
-                        y={150 - hViews}
-                        width={barWidth}
-                        height={hViews}
-                        rx={3}
-                        fill="#3b82f6"
-                        opacity={0.85}
-                      >
-                        <title>{`${d.date}: ${d.pageViews} views, ${d.leads} leads`}</title>
-                      </rect>
-                      {d.leads > 0 && (
+                      <title>{`${d.date}: ${d.pageViews} views, ${d.leads} leads, ${d.microConversions || 0} click intents`}</title>
+                      {hViews > 0 && (
                         <rect
                           x={x}
+                          y={150 - hViews}
+                          width={barWidth}
+                          height={hViews}
+                          rx={2}
+                          fill="#3b82f6"
+                          opacity={0.9}
+                        />
+                      )}
+                      {hLeads > 0 && (
+                        <rect
+                          x={x + barWidth + 2}
                           y={150 - hLeads}
                           width={barWidth}
                           height={hLeads}
-                          rx={3}
+                          rx={2}
                           fill="#16a34a"
                         />
                       )}
@@ -216,8 +227,18 @@ export default function AnalyticsTab({ showToast }: AnalyticsTabProps) {
                   );
                 })}
                 <line x1="24" y1="150" x2="580" y2="150" stroke="#e2e8f0" strokeWidth="1" />
-                <text x="30" y="168" fontSize="10" fill="#64748b">{dailySeries[0]?.date}</text>
-                <text x="515" y="168" fontSize="10" fill="#64748b">{dailySeries[dailySeries.length - 1]?.date}</text>
+                {dailySeries.length === 1 ? (
+                  <text x="300" y="168" textAnchor="middle" fontSize="10" fill="#64748b">
+                    {dailySeries[0]?.date}
+                  </text>
+                ) : (
+                  <>
+                    <text x="30" y="168" fontSize="10" fill="#64748b">{dailySeries[0]?.date}</text>
+                    <text x="570" y="168" textAnchor="end" fontSize="10" fill="#64748b">
+                      {dailySeries[dailySeries.length - 1]?.date}
+                    </text>
+                  </>
+                )}
               </svg>
             </div>
           )}

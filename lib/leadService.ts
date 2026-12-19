@@ -13,6 +13,7 @@ import {
   formatAdminEmailText,
   getDynamicEmailSubject,
   getDynamicSenderName,
+  sanitizeHeader,
 } from '@/lib/emailHelper';
 
 interface ProcessLeadOptions {
@@ -23,6 +24,19 @@ interface ProcessLeadOptions {
   userEmailSubject?: string;
   userEmailText?: string;
   userEmailHtml?: string;
+}
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function safeStr(val: unknown, maxLen: number): string {
+  if (typeof val !== 'string') return '';
+  return val.trim().slice(0, maxLen);
+}
+
+function clampNum(val: unknown, min: number, max: number): number {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return min;
+  return Math.min(max, Math.max(min, n));
 }
 
 function getDefaultPriority(leadType: LeadType): LeadPriority {
@@ -36,6 +50,9 @@ function createTransporter() {
     host: process.env.SMTP_HOST,
     port: Number(process.env.SMTP_PORT) || 587,
     secure: Number(process.env.SMTP_PORT) === 465,
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 12000,
     auth: {
       user: process.env.SMTP_USER,
       pass: process.env.SMTP_PASS || process.env.SMTP_PASSWORD,
@@ -49,13 +66,21 @@ export async function processLeadSubmission(
   options: ProcessLeadOptions
 ) {
   // 1. Honeypot spam check
-  if (rawData._hp || rawData.website_url) {
+  if (rawData?._hp || rawData?.website_url) {
     return { success: true, ignored: true, leadId: null };
+  }
+
+  // 2. Validate email format
+  const email = safeStr(rawData?.email, 254).toLowerCase();
+  if (!email || !EMAIL_REGEX.test(email)) {
+    const err = new Error('Please provide a valid email address.');
+    (err as any).status = 400;
+    throw err;
   }
 
   const clientCtx = extractClientContext(req);
 
-  // 2. Rate limiting (10 submissions per 10 minutes per IP hash)
+  // 3. Rate limiting (10 submissions per 10 minutes per IP hash)
   const allowed = checkRateLimit(
     `lead:${clientCtx.geo.ipHash || 'anon'}`,
     10,
@@ -69,21 +94,23 @@ export async function processLeadSubmission(
 
   await connectDB();
 
-  const tracking = rawData.tracking || {};
-  const email = (rawData.email || '').trim().toLowerCase();
-  const mobile = (rawData.mobile || '').trim();
+  const tracking =
+    rawData?.tracking && typeof rawData.tracking === 'object'
+      ? rawData.tracking
+      : {};
+  const mobile = safeStr(rawData?.mobile, 30);
   const mobileNormalized = normalizeMobile(mobile);
-  const visitorId = (tracking.visitorId || rawData.visitorId || '').trim();
-  const sessionId = (tracking.sessionId || rawData.sessionId || '').trim();
-  const pagePath = (rawData.pagePath || tracking.pagePath || '').trim();
-  const formSource = (rawData.formSource || rawData.pageSource || '').trim();
+  const visitorId = safeStr(tracking.visitorId || rawData?.visitorId, 100);
+  const sessionId = safeStr(tracking.sessionId || rawData?.sessionId, 100);
+  const pagePath = safeStr(rawData?.pagePath || tracking.pagePath, 500);
+  const formSource = safeStr(rawData?.formSource || rawData?.pageSource, 160);
   const serviceInterest = inferServiceInterest(
     pagePath,
     formSource,
-    rawData.serviceInterest || rawData.selectedIndustry
+    safeStr(rawData?.serviceInterest || rawData?.selectedIndustry, 120)
   );
 
-  // 3. Repeat-lead detection
+  // 4. Repeat-lead detection (exclude same-session newsletter so modal upgrade isn't flagged repeat)
   const orConditions: any[] = [];
   if (email) orConditions.push({ email });
   if (mobileNormalized && mobileNormalized.length >= 8) {
@@ -91,68 +118,123 @@ export async function processLeadSubmission(
   }
   if (visitorId) orConditions.push({ visitorId });
 
-  const previousLeadCount =
-    orConditions.length > 0
-      ? await Lead.countDocuments({ $or: orConditions })
-      : 0;
+  let repeatQuery: Record<string, any> =
+    orConditions.length > 0 ? { $or: orConditions } : {};
+  if (options.leadType === 'contact' && sessionId) {
+    repeatQuery = {
+      $and: [
+        repeatQuery,
+        {
+          $nor: [{ sessionId, leadType: 'newsletter' }],
+        },
+      ],
+    };
+  }
 
-  // 4. Create Lead document
+  const previousLeadCount =
+    orConditions.length > 0 ? await Lead.countDocuments(repeatQuery) : 0;
+
+  // Sanitize engagement snapshot & page journey
+  const rawJourney = Array.isArray(tracking.engagementSnapshot?.pageJourney)
+    ? tracking.engagementSnapshot.pageJourney.slice(-20)
+    : [];
+  const pageJourney = rawJourney
+    .filter((p: any) => p && typeof p.path === 'string')
+    .map((p: any) => ({
+      path: safeStr(p.path, 300),
+      title: safeStr(p.title, 120),
+      enteredAt:
+        p.enteredAt && !isNaN(new Date(p.enteredAt).getTime())
+          ? new Date(p.enteredAt)
+          : new Date(),
+      durationSec: clampNum(p.durationSec, 0, 86400),
+      scrollDepthPct: clampNum(p.scrollDepthPct, 0, 100),
+    }));
+
+  const name = safeStr(rawData?.name, 120);
+  const company = safeStr(rawData?.company, 160);
+  const designation = safeStr(rawData?.designation, 120);
+  const requirements = safeStr(rawData?.requirements || rawData?.message, 5000);
+  const role = safeStr(rawData?.role, 160);
+  const linkedin = safeStr(rawData?.linkedin, 500);
+  const coverLetter = safeStr(rawData?.coverLetter, 5000);
+  const brochureName = safeStr(rawData?.brochureName, 200);
+  const pageUrl = safeStr(rawData?.pageUrl, 1000);
+  const pageTitle = safeStr(rawData?.pageTitle, 250);
+  const referrer = safeStr(rawData?.referrer || tracking.referrer, 500);
+  const landingPage = safeStr(tracking.landingPage, 500);
+
+  // 5. Create Lead document
   const leadDoc = await Lead.create({
     leadType: options.leadType,
     status: 'New',
     priority: getDefaultPriority(options.leadType),
-    name: (rawData.name || '').trim(),
+    name,
     email,
     mobile,
     mobileNormalized,
-    company: (rawData.company || '').trim(),
-    designation: (rawData.designation || '').trim(),
-    requirements: (rawData.requirements || rawData.message || '').trim(),
-    role: (rawData.role || '').trim(),
-    linkedin: (rawData.linkedin || '').trim(),
-    coverLetter: (rawData.coverLetter || '').trim(),
-    brochureName: (rawData.brochureName || '').trim(),
+    company,
+    designation,
+    requirements,
+    role,
+    linkedin,
+    coverLetter,
+    brochureName,
     formSource,
     serviceInterest,
 
     visitorId,
     sessionId,
-    pageUrl: (rawData.pageUrl || '').trim(),
+    pageUrl,
     pagePath,
-    pageTitle: (rawData.pageTitle || '').trim(),
-    referrer: (rawData.referrer || tracking.referrer || '').trim(),
-    landingPage: (tracking.landingPage || '').trim(),
+    pageTitle,
+    referrer,
+    landingPage,
 
     utm: {
-      source: tracking.utm?.source || '',
-      medium: tracking.utm?.medium || '',
-      campaign: tracking.utm?.campaign || '',
-      term: tracking.utm?.term || '',
-      content: tracking.utm?.content || '',
-      gclid: tracking.utm?.gclid || '',
-      fbclid: tracking.utm?.fbclid || '',
+      source: safeStr(tracking.utm?.source, 150),
+      medium: safeStr(tracking.utm?.medium, 150),
+      campaign: safeStr(tracking.utm?.campaign, 150),
+      term: safeStr(tracking.utm?.term, 150),
+      content: safeStr(tracking.utm?.content, 150),
+      gclid: safeStr(tracking.utm?.gclid, 200),
+      fbclid: safeStr(tracking.utm?.fbclid, 200),
     },
 
     device: {
       type: clientCtx.device.type,
       browser: clientCtx.device.browser,
       os: clientCtx.device.os,
-      screenWidth: tracking.device?.screenWidth,
-      screenHeight: tracking.device?.screenHeight,
-      language: tracking.device?.language || '',
-      timezone: tracking.device?.timezone || '',
+      screenWidth: clampNum(tracking.device?.screenWidth, 0, 10000) || undefined,
+      screenHeight: clampNum(tracking.device?.screenHeight, 0, 10000) || undefined,
+      language: safeStr(tracking.device?.language, 40),
+      timezone: safeStr(tracking.device?.timezone, 80),
     },
 
     geo: clientCtx.geo,
 
     engagementSnapshot: {
-      pagesVisitedCount: tracking.engagementSnapshot?.pagesVisitedCount || 0,
-      totalTimeOnSiteSec: tracking.engagementSnapshot?.totalTimeOnSiteSec || 0,
-      currentPageTimeSec: tracking.engagementSnapshot?.currentPageTimeSec || 0,
-      maxScrollDepthPct: tracking.engagementSnapshot?.maxScrollDepthPct || 0,
-      pageJourney: Array.isArray(tracking.engagementSnapshot?.pageJourney)
-        ? tracking.engagementSnapshot.pageJourney.slice(-30)
-        : [],
+      pagesVisitedCount: clampNum(
+        tracking.engagementSnapshot?.pagesVisitedCount || pageJourney.length,
+        0,
+        1000
+      ),
+      totalTimeOnSiteSec: clampNum(
+        tracking.engagementSnapshot?.totalTimeOnSiteSec,
+        0,
+        86400
+      ),
+      currentPageTimeSec: clampNum(
+        tracking.engagementSnapshot?.currentPageTimeSec,
+        0,
+        86400
+      ),
+      maxScrollDepthPct: clampNum(
+        tracking.engagementSnapshot?.maxScrollDepthPct,
+        0,
+        100
+      ),
+      pageJourney,
     },
 
     isRepeatLead: previousLeadCount > 0,
@@ -160,7 +242,7 @@ export async function processLeadSubmission(
     statusHistory: [{ status: 'New', changedAt: new Date(), note: 'Lead submitted' }],
   });
 
-  // 5. Link lead to VisitorSession if sessionId exists
+  // 6. Link lead to VisitorSession if sessionId exists
   if (sessionId) {
     VisitorSession.updateOne(
       { sessionId },
@@ -168,12 +250,26 @@ export async function processLeadSubmission(
     ).catch((e) => console.error('VisitorSession link error:', e));
   }
 
-  // 6. Send emails if configured
+  // 7. Send emails if configured
   if (options.sendAdminEmail || options.sendUserEmail) {
     try {
       const transporter = createTransporter();
       const emailPayload = {
-        ...rawData,
+        name,
+        company,
+        designation,
+        email,
+        mobile,
+        requirements,
+        role,
+        linkedin,
+        coverLetter,
+        brochureName,
+        pageUrl,
+        pagePath,
+        pageTitle,
+        referrer,
+        submissionTime: safeStr(rawData?.submissionTime, 60),
         formType: options.leadType,
         utm: leadDoc.utm,
         device: leadDoc.device,
@@ -182,7 +278,7 @@ export async function processLeadSubmission(
         isRepeatLead: leadDoc.isRepeatLead,
         pagesVisitedCount: leadDoc.engagementSnapshot?.pagesVisitedCount,
       };
-      const senderName = getDynamicSenderName(emailPayload);
+      const senderName = sanitizeHeader(getDynamicSenderName(emailPayload));
       const rawFrom = process.env.SMTP_FROM || process.env.SMTP_USER;
       const fromHeader =
         rawFrom && !rawFrom.includes('<')
@@ -198,7 +294,7 @@ export async function processLeadSubmission(
           await transporter.sendMail({
             from: fromHeader,
             to: adminTo,
-            subject: getDynamicEmailSubject(emailPayload),
+            subject: sanitizeHeader(getDynamicEmailSubject(emailPayload)),
             text: formatAdminEmailText(emailPayload),
             html: formatAdminEmailHtml(emailPayload),
           });
@@ -209,7 +305,7 @@ export async function processLeadSubmission(
         await transporter.sendMail({
           from: fromHeader,
           to: email,
-          subject: options.userEmailSubject,
+          subject: sanitizeHeader(options.userEmailSubject),
           text: options.userEmailText || '',
           html: options.userEmailHtml || '',
         });
@@ -222,7 +318,7 @@ export async function processLeadSubmission(
         { _id: leadDoc._id },
         {
           emailSent: false,
-          emailError: emailErr?.message || 'Email delivery failed',
+          emailError: safeStr(emailErr?.message || 'Email delivery failed', 300),
         }
       );
     }

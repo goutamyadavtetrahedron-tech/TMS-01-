@@ -1,31 +1,45 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import {
   captureInitialAttribution,
+  setLiveEngagementState,
   trackEvent,
   updateJourneyPage,
+  updateLiveMaxScroll,
 } from '@/lib/tracking';
 
 export default function SiteTracker() {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
 
-  const activeStartRef = useRef<number>(Date.now());
+  const activeStartRef = useRef<number>(0);
   const maxScrollRef = useRef<number>(0);
+  const lastFlushedScrollRef = useRef<number>(0);
   const currentPathRef = useRef<string>('');
+
+  const computeScrollPct = () => {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (docHeight <= 0) return 100;
+    return Math.min(100, Math.round((window.scrollY / docHeight) * 100));
+  };
 
   const flushEngagement = () => {
     const path = currentPathRef.current;
     if (!path || path.startsWith('/dashboard')) return;
 
     const now = Date.now();
-    const deltaSec = Math.max(0, Math.round((now - activeStartRef.current) / 1000));
-    activeStartRef.current = now;
+    const deltaSec =
+      activeStartRef.current > 0
+        ? Math.max(0, Math.round((now - activeStartRef.current) / 1000))
+        : 0;
+    activeStartRef.current = document.visibilityState === 'visible' ? now : 0;
 
-    if (deltaSec > 0 || maxScrollRef.current > 0) {
+    const scrollIncreased = maxScrollRef.current > lastFlushedScrollRef.current;
+    if (deltaSec > 0 || scrollIncreased) {
+      lastFlushedScrollRef.current = maxScrollRef.current;
       updateJourneyPage(path, document.title || '', deltaSec, maxScrollRef.current);
+      setLiveEngagementState(path, activeStartRef.current, maxScrollRef.current);
       trackEvent('page_engagement', {
         path,
         metadata: {
@@ -36,24 +50,28 @@ export default function SiteTracker() {
     }
   };
 
-  // Route change tracking
+  // Route change tracking (pathname only to avoid duplicate page_view on query changes)
   useEffect(() => {
     if (!pathname || pathname.startsWith('/dashboard')) return;
 
-    // Flush previous page engagement before switching
     if (currentPathRef.current && currentPathRef.current !== pathname) {
       flushEngagement();
     }
 
-    currentPathRef.current = pathname;
-    activeStartRef.current = Date.now();
-    maxScrollRef.current = 0;
+    const startMs = document.visibilityState === 'visible' ? Date.now() : 0;
+    const initialScroll = computeScrollPct();
 
+    currentPathRef.current = pathname;
+    activeStartRef.current = startMs;
+    maxScrollRef.current = initialScroll;
+    lastFlushedScrollRef.current = 0;
+
+    setLiveEngagementState(pathname, startMs, initialScroll);
     captureInitialAttribution();
-    updateJourneyPage(pathname, document.title || '', 0, 0);
+    updateJourneyPage(pathname, document.title || '', 0, initialScroll);
     trackEvent('page_view', { path: pathname });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname, searchParams]);
+  }, [pathname]);
 
   // Scroll depth, visibility pause, and global click delegation
   useEffect(() => {
@@ -64,16 +82,10 @@ export default function SiteTracker() {
       if (scrollTicking) return;
       scrollTicking = true;
       requestAnimationFrame(() => {
-        const docHeight =
-          document.documentElement.scrollHeight - window.innerHeight;
-        if (docHeight > 0) {
-          const pct = Math.min(
-            100,
-            Math.round((window.scrollY / docHeight) * 100)
-          );
-          if (pct > maxScrollRef.current) {
-            maxScrollRef.current = pct;
-          }
+        const pct = computeScrollPct();
+        if (pct > maxScrollRef.current) {
+          maxScrollRef.current = pct;
+          updateLiveMaxScroll(pct);
         }
         scrollTicking = false;
       });
@@ -84,6 +96,7 @@ export default function SiteTracker() {
         flushEngagement();
       } else {
         activeStartRef.current = Date.now();
+        setLiveEngagementState(currentPathRef.current, activeStartRef.current, maxScrollRef.current);
       }
     };
 

@@ -1,3 +1,7 @@
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 export function buildLeadFilter(searchParams: URLSearchParams) {
   const filter: Record<string, any> = {};
   const leadType = searchParams.get('leadType');
@@ -8,7 +12,7 @@ export function buildLeadFilter(searchParams: URLSearchParams) {
   const repeatOnly = searchParams.get('repeatOnly');
   const dateFrom = searchParams.get('dateFrom');
   const dateTo = searchParams.get('dateTo');
-  const search = (searchParams.get('search') || '').trim();
+  const rawSearch = (searchParams.get('search') || '').trim().slice(0, 100);
 
   if (leadType && leadType !== 'all') {
     const types = leadType.split(',').map((t) => t.trim()).filter(Boolean);
@@ -30,16 +34,24 @@ export function buildLeadFilter(searchParams: URLSearchParams) {
     filter.isRepeatLead = true;
   }
   if (dateFrom || dateTo) {
-    filter.createdAt = {};
-    if (dateFrom) filter.createdAt.$gte = new Date(dateFrom);
+    const createdAt: Record<string, Date> = {};
+    if (dateFrom) {
+      const start = new Date(dateFrom);
+      if (!isNaN(start.getTime())) createdAt.$gte = start;
+    }
     if (dateTo) {
       const end = new Date(dateTo);
-      end.setHours(23, 59, 59, 999);
-      filter.createdAt.$lte = end;
+      if (!isNaN(end.getTime())) {
+        end.setHours(23, 59, 59, 999);
+        createdAt.$lte = end;
+      }
+    }
+    if (Object.keys(createdAt).length > 0) {
+      filter.createdAt = createdAt;
     }
   }
-  if (search) {
-    const regex = { $regex: search, $options: 'i' };
+  if (rawSearch) {
+    const regex = { $regex: escapeRegex(rawSearch), $options: 'i' };
     filter.$or = [
       { name: regex },
       { email: regex },
