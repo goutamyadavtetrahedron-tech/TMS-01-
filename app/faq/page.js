@@ -3,6 +3,7 @@
 import ModernLayout from "@/components/layout/ModernLayout";
 import { useState } from "react";
 import ContactFormModal from "@/components/ContactFormModal";
+import { getTrackingContext, savePreFilledEmail, trackEvent } from "@/lib/tracking";
 import { ChevronDown, ArrowRight } from "lucide-react";
 
 const LEFT_FAQS = [
@@ -134,6 +135,25 @@ export default function FaqPage() {
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
+                  const emailVal = e.target.email?.value?.trim();
+                  if (emailVal) {
+                    savePreFilledEmail(emailVal);
+                    trackEvent("form_submit", { label: "FAQ Subscribe" });
+                    fetch("/api/newsletter", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      keepalive: true,
+                      body: JSON.stringify({
+                        email: emailVal,
+                        formSource: "FAQ CTA Subscribe",
+                        pageUrl: typeof window !== "undefined" ? window.location.href : "",
+                        pagePath: typeof window !== "undefined" ? window.location.pathname : "",
+                        pageTitle: typeof window !== "undefined" ? document.title : "",
+                        referrer: typeof window !== "undefined" ? document.referrer : "",
+                        tracking: getTrackingContext(),
+                      }),
+                    }).catch(() => {});
+                  }
                   openModal("Subscribe Us");
                 }}
                 className="flex flex-col sm:flex-row gap-3 max-w-xl"

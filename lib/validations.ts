@@ -41,3 +41,13 @@ export const blogValidationSchema = Joi.object({
   metaDescription: Joi.string().allow('').optional(),
   imageAlt: Joi.string().allow('').optional(),
 }).unknown(true);
+
+export const leadUpdateSchema = Joi.object({
+  status: Joi.string()
+    .valid('New', 'Contacted', 'Qualified', 'Converted', 'Lost')
+    .optional(),
+  priority: Joi.string().valid('low', 'medium', 'high').optional(),
+  note: Joi.string().trim().min(1).max(2000).optional(),
+  author: Joi.string().trim().max(100).optional(),
+}).min(1);
+

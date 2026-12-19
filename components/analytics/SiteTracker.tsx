@@ -1,0 +1,134 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+import { usePathname, useSearchParams } from 'next/navigation';
+import {
+  captureInitialAttribution,
+  trackEvent,
+  updateJourneyPage,
+} from '@/lib/tracking';
+
+export default function SiteTracker() {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const activeStartRef = useRef<number>(Date.now());
+  const maxScrollRef = useRef<number>(0);
+  const currentPathRef = useRef<string>('');
+
+  const flushEngagement = () => {
+    const path = currentPathRef.current;
+    if (!path || path.startsWith('/dashboard')) return;
+
+    const now = Date.now();
+    const deltaSec = Math.max(0, Math.round((now - activeStartRef.current) / 1000));
+    activeStartRef.current = now;
+
+    if (deltaSec > 0 || maxScrollRef.current > 0) {
+      updateJourneyPage(path, document.title || '', deltaSec, maxScrollRef.current);
+      trackEvent('page_engagement', {
+        path,
+        metadata: {
+          durationDeltaSec: deltaSec,
+          scrollDepthPct: maxScrollRef.current,
+        },
+      });
+    }
+  };
+
+  // Route change tracking
+  useEffect(() => {
+    if (!pathname || pathname.startsWith('/dashboard')) return;
+
+    // Flush previous page engagement before switching
+    if (currentPathRef.current && currentPathRef.current !== pathname) {
+      flushEngagement();
+    }
+
+    currentPathRef.current = pathname;
+    activeStartRef.current = Date.now();
+    maxScrollRef.current = 0;
+
+    captureInitialAttribution();
+    updateJourneyPage(pathname, document.title || '', 0, 0);
+    trackEvent('page_view', { path: pathname });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, searchParams]);
+
+  // Scroll depth, visibility pause, and global click delegation
+  useEffect(() => {
+    if (pathname?.startsWith('/dashboard')) return;
+
+    let scrollTicking = false;
+    const onScroll = () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        const docHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        if (docHeight > 0) {
+          const pct = Math.min(
+            100,
+            Math.round((window.scrollY / docHeight) * 100)
+          );
+          if (pct > maxScrollRef.current) {
+            maxScrollRef.current = pct;
+          }
+        }
+        scrollTicking = false;
+      });
+    };
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        flushEngagement();
+      } else {
+        activeStartRef.current = Date.now();
+      }
+    };
+
+    const onPageHide = () => {
+      flushEngagement();
+    };
+
+    const onDocumentClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest?.('a') as HTMLAnchorElement | null;
+      if (!anchor) return;
+
+      const href = anchor.getAttribute('href') || '';
+      if (!href) return;
+
+      if (href.startsWith('tel:')) {
+        trackEvent('phone_click', { label: href.replace('tel:', '') });
+      } else if (href.startsWith('mailto:')) {
+        trackEvent('email_click', { label: href.replace('mailto:', '') });
+      } else if (href.includes('wa.me') || href.includes('api.whatsapp.com')) {
+        trackEvent('whatsapp_click', { label: href });
+      } else if (
+        href.includes('linkedin.com') ||
+        href.includes('facebook.com') ||
+        href.includes('instagram.com') ||
+        href.includes('x.com') ||
+        href.includes('twitter.com')
+      ) {
+        trackEvent('social_click', { label: href });
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('pagehide', onPageHide);
+    document.addEventListener('click', onDocumentClick, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('pagehide', onPageHide);
+      document.removeEventListener('click', onDocumentClick);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
+
+  return null;
+}

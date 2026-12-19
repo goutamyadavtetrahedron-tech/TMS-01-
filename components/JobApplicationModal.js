@@ -1,12 +1,14 @@
 "use client";
 import { useEffect, useRef } from "react";
 import JobApplicationForm from "./JobApplicationForm";
+import { trackEvent } from "@/lib/tracking";
 
 export default function JobApplicationModal({ open, onClose, buttonText }) {
   const backdropRef = useRef(null);
 
   useEffect(() => {
     if (!open) return;
+    trackEvent("modal_open", { label: `Job Application: ${buttonText || "Career"}` });
 
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {

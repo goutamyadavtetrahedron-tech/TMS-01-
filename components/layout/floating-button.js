@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { FaWhatsapp, FaArrowUp } from 'react-icons/fa';
+import { trackEvent } from '@/lib/tracking';
 
 const FloatingButton = () => {
     const pathname = usePathname();
@@ -39,6 +40,7 @@ const FloatingButton = () => {
 
     // WhatsApp contact function
     const openWhatsApp = () => {
+        trackEvent('whatsapp_click', { label: 'Floating WhatsApp Button' });
         const phoneNumber = '+91-8984189814';
         const message = 'Hello! I would like to know more about your services.';
         const whatsappUrl = `https://wa.me/${phoneNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;

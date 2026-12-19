@@ -1,12 +1,14 @@
 "use client";
 import { useEffect, useRef } from "react";
 import ContactForm from "./ContactForm";
+import { trackEvent } from "@/lib/tracking";
 
 export default function ContactFormModal({ open, onClose, buttonText }) {
   const backdropRef = useRef(null);
 
   useEffect(() => {
     if (!open) return;
+    trackEvent("modal_open", { label: buttonText || "ContactFormModal" });
 
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
@@ -108,7 +110,7 @@ export default function ContactFormModal({ open, onClose, buttonText }) {
         </button>
 
         <div style={{ padding: 0 }}>
-          <ContactForm buttonText={buttonText} onSuccess={onClose} compact={true} style={{ border: "none", boxShadow: "none" }} />
+          <ContactForm buttonText={buttonText} formSource={`Modal: ${buttonText || "Quick Support"}`} onSuccess={onClose} compact={true} style={{ border: "none", boxShadow: "none" }} />
         </div>
       </div>
     </div>

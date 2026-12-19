@@ -1,9 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
+import { getTrackingContext, trackEvent } from "@/lib/tracking";
 
 export default function JobApplicationForm({ onSuccess, onError, buttonText = "Apply Now", style = {} }) {
   const router = useRouter();
+  const hasStartedRef = useRef(false);
+  const [honeypot, setHoneypot] = useState("");
 
   const [formData, setFormData] = useState({
     name: "",
@@ -39,6 +42,10 @@ export default function JobApplicationForm({ onSuccess, onError, buttonText = "A
   };
 
   const handleInputChange = (e) => {
+    if (!hasStartedRef.current) {
+      hasStartedRef.current = true;
+      trackEvent("form_start", { label: `Job Application: ${buttonText}` });
+    }
     setFormData({ ...formData, [e.target.name]: e.target.value });
     if (errors[e.target.name]) {
       setErrors((prev) => ({ ...prev, [e.target.name]: null }));
@@ -52,12 +59,15 @@ export default function JobApplicationForm({ onSuccess, onError, buttonText = "A
     try {
       const payload = {
         ...formData,
+        _hp: honeypot,
         role: buttonText,
+        formSource: `Career: ${buttonText}`,
         pageUrl: typeof window !== "undefined" ? window.location.href : "",
         pagePath: typeof window !== "undefined" ? window.location.pathname : "",
         pageTitle: typeof window !== "undefined" ? document.title : "",
         referrer: typeof window !== "undefined" ? document.referrer : "",
         submissionTime: new Date().toISOString(),
+        tracking: getTrackingContext(),
       };
 
       const res = await fetch("/api/apply", {
@@ -67,6 +77,7 @@ export default function JobApplicationForm({ onSuccess, onError, buttonText = "A
       });
 
       if (res.ok) {
+        trackEvent("form_submit", { label: `Job Application: ${buttonText}` });
         setModal({ open: true, message: "Application submitted successfully!", success: true });
         setFormData({ name: "", email: "", mobile: "", linkedin: "", coverLetter: "" });
         if (onSuccess) onSuccess();
@@ -74,10 +85,12 @@ export default function JobApplicationForm({ onSuccess, onError, buttonText = "A
           router.push("/thankyou");
         }, 1500);
       } else {
+        trackEvent("form_error", { label: `Job Application: ${buttonText}` });
         setModal({ open: true, message: "Failed to submit application. Please try again.", success: false });
         if (onError) onError();
       }
     } catch (err) {
+      trackEvent("form_error", { label: `Job Application: ${buttonText}` });
       setModal({ open: true, message: "An error occurred. Please check your connection.", success: false });
       if (onError) onError();
     }
@@ -147,6 +160,16 @@ export default function JobApplicationForm({ onSuccess, onError, buttonText = "A
 
         {/* Form Inputs with Icons */}
         <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+          <input
+            type="text"
+            name="website_url"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", opacity: 0 }}
+          />
           {/* Full Name */}
           <div style={{ position: "relative" }}>
             <span

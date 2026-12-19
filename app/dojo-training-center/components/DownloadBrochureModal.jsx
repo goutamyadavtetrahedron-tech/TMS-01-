@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { getTrackingContext, trackEvent } from "@/lib/tracking";
 import {
   X,
   Download,
@@ -38,6 +39,7 @@ export default function DownloadBrochureModal({
       setErrors({});
       return;
     }
+    trackEvent("modal_open", { label: "DOJO Training Center Brochure" });
 
     const handleKeyDown = (e) => {
       if (e.key === "Escape") onClose();
@@ -99,6 +101,25 @@ export default function DownloadBrochureModal({
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!validate()) return;
+
+    // Non-blocking lead capture with keepalive so PDF download is instant
+    trackEvent("brochure_download", { label: "DOJO Training Center Brochure" });
+    fetch("/api/send-brochure", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        ...formData,
+        formSource: "DOJO Training Center Brochure Modal",
+        brochureName: "DOJO Training Center Brochure",
+        pageUrl: typeof window !== "undefined" ? window.location.href : "",
+        pagePath: typeof window !== "undefined" ? window.location.pathname : "",
+        pageTitle: typeof window !== "undefined" ? document.title : "",
+        referrer: typeof window !== "undefined" ? document.referrer : "",
+        submissionTime: new Date().toISOString(),
+        tracking: getTrackingContext(),
+      }),
+    }).catch(() => {});
 
     // Instantly trigger PDF download with zero network delay
     triggerDownload();

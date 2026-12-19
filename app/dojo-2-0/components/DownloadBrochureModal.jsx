@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { getTrackingContext, trackEvent } from "@/lib/tracking";
 import {
   X,
   Download,
@@ -49,6 +50,7 @@ export default function DownloadBrochureModal({
   useEffect(() => {
     if (open) {
       document.body.style.overflow = "hidden";
+      trackEvent("modal_open", { label: "DOJO 2.0 Brochure" });
     } else {
       document.body.style.overflow = "";
       // Reset state after transition
@@ -78,8 +80,15 @@ export default function DownloadBrochureModal({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
+          formSource: "DOJO 2.0 Brochure Modal",
           pageSource: "DOJO 2.0 Page (/dojo-2-0)",
           brochureName: "Tetrahedron DOJO 2.0 Technical Specification Brochure",
+          pageUrl: typeof window !== "undefined" ? window.location.href : "",
+          pagePath: typeof window !== "undefined" ? window.location.pathname : "",
+          pageTitle: typeof window !== "undefined" ? document.title : "",
+          referrer: typeof window !== "undefined" ? document.referrer : "",
+          submissionTime: new Date().toISOString(),
+          tracking: getTrackingContext(),
         }),
       });
 
@@ -87,6 +96,7 @@ export default function DownloadBrochureModal({
         throw new Error("Failed to process request. Please try again.");
       }
 
+      trackEvent("brochure_download", { label: "DOJO 2.0 Brochure" });
       setDownloadSuccess(true);
 
       // Trigger actual download of brochure PDF

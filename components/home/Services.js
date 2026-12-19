@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import { getTrackingContext, trackEvent } from "@/lib/tracking";
 
 const industries = [
   { text: "Automotive", image: "/assets/images/industries/automotive-manufacturing.webp" },
@@ -79,11 +80,14 @@ export default function IndustriesSection() {
     try {
       const payload = {
         ...formData,
+        formSource: "Home Services Industry Modal",
+        serviceInterest: selectedIndustry?.text || "",
         pageUrl: typeof window !== "undefined" ? window.location.href : "",
         pagePath: typeof window !== "undefined" ? window.location.pathname : "",
         pageTitle: typeof window !== "undefined" ? document.title : "",
         referrer: typeof window !== "undefined" ? document.referrer : "",
         submissionTime: new Date().toISOString(),
+        tracking: getTrackingContext(),
       };
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -91,13 +95,16 @@ export default function IndustriesSection() {
         body: JSON.stringify(payload)
       });
       if (res.ok) {
+        trackEvent("form_submit", { label: `Industry Modal: ${selectedIndustry?.text || ""}` });
         setModal({ open: true, message: 'Form submitted successfully!', success: true });
         setSelectedIndustry(null);
         setFormData({ name: '', company: '', email: '', mobile: '', requirements: '' });
       } else {
+        trackEvent("form_error", { label: `Industry Modal: ${selectedIndustry?.text || ""}` });
         setModal({ open: true, message: 'Failed to submit form.', success: false });
       }
     } catch (err) {
+      trackEvent("form_error", { label: `Industry Modal: ${selectedIndustry?.text || ""}` });
       setModal({ open: true, message: 'Failed to submit form.', success: false });
     }
     setLoading(false);

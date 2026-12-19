@@ -1,9 +1,10 @@
 // app/providers/ReduxProvider.tsx
 'use client';
 
-import { ReactNode, useEffect } from 'react';
+import { ReactNode, Suspense, useEffect } from 'react';
 import { Provider } from 'react-redux';
 import { store } from '@/lib/store/store';
+import SiteTracker from '@/components/analytics/SiteTracker';
 
 interface ReduxProviderProps {
   children: ReactNode;
@@ -18,5 +19,12 @@ export default function ReduxProvider({ children }: ReduxProviderProps) {
     }
   }, []);
 
-  return <Provider store={store}>{children}</Provider>;
+  return (
+    <Provider store={store}>
+      <Suspense fallback={null}>
+        <SiteTracker />
+      </Suspense>
+      {children}
+    </Provider>
+  );
 }

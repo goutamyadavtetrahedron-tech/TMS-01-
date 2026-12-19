@@ -43,7 +43,12 @@ import {
   ArrowUpDown,
   Calendar,
   BookOpen,
+  Users,
+  Briefcase,
+  BarChart3,
 } from 'lucide-react';
+import LeadsTab from '@/components/admin/LeadsTab';
+import AnalyticsTab from '@/components/admin/AnalyticsTab';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   fetchBlogs,
@@ -2100,6 +2105,11 @@ export default function AdminBlogDashboard() {
   const [pageSize, setPageSize] = useState<number>(10);
   const [sortBy, setSortBy] = useState<'date' | 'views' | 'title'>('date');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
+  const [activeModule, setActiveModule] = useState<'blogs' | 'leads' | 'applications' | 'analytics'>('blogs');
+  const [leadBadges, setLeadBadges] = useState<{ newBusinessLeads: number; newApplications: number }>({
+    newBusinessLeads: 0,
+    newApplications: 0,
+  });
 
   const dispatch = useDispatch<AppDispatch>();
   const blogs = useSelector(selectBlogs);
@@ -2163,16 +2173,39 @@ export default function AdminBlogDashboard() {
   };
 
 
-  // Check localStorage for admin login
+  // Check server session & localStorage for admin login
   useEffect(() => {
     const email = typeof window !== 'undefined' ? localStorage.getItem('tetra_admin_email') : '';
     const pass = typeof window !== 'undefined' ? localStorage.getItem('tetra_admin_pass') : '';
     setSavedEmail(email || '');
     setSavedPass(pass || '');
-    if (email === ADMIN_EMAIL && pass === ADMIN_PASSWORD) {
-      setIsLoggedIn(true);
-      dispatch(fetchBlogs({}));
-    }
+
+    const initAuth = async () => {
+      try {
+        const res = await fetch('/api/admin/auth');
+        const json = await res.json();
+        if (json?.authenticated) {
+          setIsLoggedIn(true);
+          dispatch(fetchBlogs({}));
+          return;
+        }
+      } catch {}
+
+      if (email && pass && email === ADMIN_EMAIL && pass === ADMIN_PASSWORD) {
+        try {
+          const loginRes = await fetch('/api/admin/auth', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password: pass }),
+          });
+          if (loginRes.ok) {
+            setIsLoggedIn(true);
+            dispatch(fetchBlogs({}));
+          }
+        } catch {}
+      }
+    };
+    initAuth();
     // eslint-disable-next-line
   }, [dispatch]);
 
@@ -2181,38 +2214,43 @@ export default function AdminBlogDashboard() {
     setLoginError('');
     setIsLoggingIn(true);
 
-    // Natural micro-delay for smooth tactile feedback
-    await new Promise((res) => setTimeout(res, 200));
+    try {
+      const res = await fetch('/api/admin/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: loginEmail.trim(),
+          password: loginPassword,
+        }),
+      });
+      const json = await res.json();
 
-    const trimmedEmail = loginEmail.trim().toLowerCase();
-    const targetEmail = ADMIN_EMAIL.trim().toLowerCase();
-
-    if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {
-      setLoginError('Admin credentials are not configured in environment variables (.env.local).');
-      showToast('error', 'Credentials not configured');
-      setIsLoggingIn(false);
-      return;
-    }
-
-    if (trimmedEmail === targetEmail && loginPassword === ADMIN_PASSWORD) {
-      if (typeof window !== 'undefined') {
-        localStorage.setItem('tetra_admin_email', ADMIN_EMAIL);
-        localStorage.setItem('tetra_admin_pass', ADMIN_PASSWORD);
+      if (res.ok && json.authenticated) {
+        if (typeof window !== 'undefined') {
+          localStorage.setItem('tetra_admin_email', json.email || loginEmail.trim());
+          localStorage.setItem('tetra_admin_pass', loginPassword);
+        }
+        setSavedEmail(json.email || loginEmail.trim());
+        setSavedPass(loginPassword);
+        setIsLoggedIn(true);
+        showToast('success', 'Logged in successfully! Welcome back.');
+        dispatch(fetchBlogs({}));
+      } else {
+        setLoginError(json.error || 'Invalid email or password. Please verify your credentials.');
+        showToast('error', 'Invalid credentials');
       }
-      setSavedEmail(ADMIN_EMAIL);
-      setSavedPass(ADMIN_PASSWORD);
-      setIsLoggedIn(true);
-      showToast('success', 'Logged in successfully! Welcome back.');
-      dispatch(fetchBlogs({}));
-    } else {
-      setLoginError('Invalid email or password. Please verify your credentials.');
-      showToast('error', 'Invalid credentials');
+    } catch {
+      setLoginError('Unable to reach authentication server.');
+      showToast('error', 'Login failed');
     }
     setIsLoggingIn(false);
   };
 
   // Logout
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/admin/auth', { method: 'DELETE' });
+    } catch {}
     if (typeof window !== 'undefined') {
       localStorage.removeItem('tetra_admin_email');
       localStorage.removeItem('tetra_admin_pass');
@@ -2886,6 +2924,74 @@ export default function AdminBlogDashboard() {
 
       {/* Main Container */}
       <main className="adm-main-container">
+        {/* Module Switcher Tabs */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 8,
+            marginBottom: 22,
+            borderBottom: '1px solid #e2e8f0',
+            paddingBottom: 12,
+            flexWrap: 'wrap',
+          }}
+        >
+          {[
+            { id: 'blogs', label: 'Blogs', icon: <FileText size={15} /> },
+            { id: 'leads', label: 'Leads', icon: <Users size={15} />, badge: leadBadges.newBusinessLeads },
+            { id: 'applications', label: 'Job Applications', icon: <Briefcase size={15} />, badge: leadBadges.newApplications },
+            { id: 'analytics', label: 'Analytics', icon: <BarChart3 size={15} /> },
+          ].map((tab) => {
+            const isActive = activeModule === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveModule(tab.id as any)}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 7,
+                  padding: '8px 16px',
+                  borderRadius: 9,
+                  border: isActive ? '1px solid #0f172a' : '1px solid #e2e8f0',
+                  background: isActive ? '#0f172a' : '#ffffff',
+                  color: isActive ? '#ffffff' : '#475569',
+                  fontSize: 13.5,
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  transition: 'all 0.15s ease',
+                }}
+              >
+                {tab.icon}
+                <span>{tab.label}</span>
+                {typeof tab.badge === 'number' && tab.badge > 0 && (
+                  <span
+                    style={{
+                      padding: '1px 6px',
+                      borderRadius: 9999,
+                      fontSize: 11,
+                      fontWeight: 700,
+                      background: isActive ? '#3b82f6' : '#eff6ff',
+                      color: isActive ? '#ffffff' : '#1d4ed8',
+                    }}
+                  >
+                    {tab.badge}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {activeModule === 'leads' ? (
+          <LeadsTab mode="leads" showToast={showToast} onSummaryUpdate={setLeadBadges} />
+        ) : activeModule === 'applications' ? (
+          <LeadsTab mode="applications" showToast={showToast} onSummaryUpdate={setLeadBadges} />
+        ) : activeModule === 'analytics' ? (
+          <AnalyticsTab showToast={showToast} />
+        ) : (
+          <>
         {/* Title & Quick CTA Row */}
         <div className="adm-title-row">
           <div>
@@ -3340,6 +3446,8 @@ export default function AdminBlogDashboard() {
             </div>
           </div>
         </div>
+          </>
+        )}
       </main>
 
       {/* Create / Edit Blog Modal */}
@@ -3397,7 +3505,7 @@ export default function AdminBlogDashboard() {
       <Toasts toasts={toasts} remove={(id) => setToasts(prev => prev.filter(t => t.id !== id))} />
 
       {/* Scoped Styles for Admin Dashboard */}
-      <style jsx>{`
+      <style jsx global>{`
         #admin-cms-dashboard-root {
           min-height: 100vh !important;
           background: #f8fafc !important;

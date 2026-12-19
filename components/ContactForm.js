@@ -1,23 +1,36 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import { getTrackingContext, trackEvent, consumePreFilledEmail } from "@/lib/tracking";
 
 export default function ContactForm({
   onSuccess,
   onError,
   buttonText = "Submit",
+  formSource = "",
+  serviceInterest = "",
+  initialEmail = "",
   style = {},
   compact = false,
 }) {
   const router = useRouter();
+  const hasStartedRef = useRef(false);
+  const [honeypot, setHoneypot] = useState("");
 
   const [formData, setFormData] = useState({
     name: "",
     company: "",
-    email: "",
+    email: initialEmail || "",
     mobile: "",
     requirements: "",
   });
+
+  useEffect(() => {
+    const prefilled = initialEmail || consumePreFilledEmail();
+    if (prefilled) {
+      setFormData((prev) => ({ ...prev, email: prev.email || prefilled }));
+    }
+  }, [initialEmail]);
 
   const [focusedField, setFocusedField] = useState(null);
   const [errors, setErrors] = useState({});
@@ -45,6 +58,10 @@ export default function ContactForm({
   };
 
   const handleInputChange = (e) => {
+    if (!hasStartedRef.current) {
+      hasStartedRef.current = true;
+      trackEvent("form_start", { label: formSource || buttonText || "ContactForm" });
+    }
     setFormData({ ...formData, [e.target.name]: e.target.value });
     if (errors[e.target.name]) {
       setErrors((prev) => ({ ...prev, [e.target.name]: null }));
@@ -59,11 +76,15 @@ export default function ContactForm({
     try {
       const payload = {
         ...formData,
+        _hp: honeypot,
+        formSource: formSource || (compact ? `Modal: ${buttonText}` : `Inline: ${buttonText}`),
+        serviceInterest,
         pageUrl: typeof window !== "undefined" ? window.location.href : "",
         pagePath: typeof window !== "undefined" ? window.location.pathname : "",
         pageTitle: typeof window !== "undefined" ? document.title : "",
         referrer: typeof window !== "undefined" ? document.referrer : "",
         submissionTime: new Date().toISOString(),
+        tracking: getTrackingContext(),
       };
 
       const res = await fetch("/api/contact", {
@@ -73,6 +94,7 @@ export default function ContactForm({
       });
 
       if (res.ok) {
+        trackEvent("form_submit", { label: payload.formSource });
         setModal({ open: true, message: "Thank you! Your inquiry has been submitted successfully.", success: true });
         setFormData({ name: "", company: "", email: "", mobile: "", requirements: "" });
         if (onSuccess) onSuccess();
@@ -80,10 +102,12 @@ export default function ContactForm({
           router.push("/thankyou");
         }, 1500);
       } else {
+        trackEvent("form_error", { label: payload.formSource });
         setModal({ open: true, message: "Failed to submit inquiry. Please try again.", success: false });
         if (onError) onError();
       }
     } catch (err) {
+      trackEvent("form_error", { label: formSource || buttonText });
       setModal({ open: true, message: "An error occurred. Please check your connection.", success: false });
       if (onError) onError();
     }
@@ -166,6 +190,16 @@ export default function ContactForm({
 
         {/* Form Inputs with SVG Icons */}
         <div style={{ display: "flex", flexDirection: "column", gap: compact ? "10px" : "13px" }}>
+          <input
+            type="text"
+            name="website_url"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", opacity: 0 }}
+          />
           {/* Full Name */}
           <div style={{ position: "relative" }}>
             <span

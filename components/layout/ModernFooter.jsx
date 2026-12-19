@@ -14,6 +14,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import ContactFormModal from "@/components/ContactFormModal";
+import { getTrackingContext, savePreFilledEmail, trackEvent } from "@/lib/tracking";
 
 export default function ModernFooter() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -32,6 +33,25 @@ export default function ModernFooter() {
 
   const handleNewsletterSubmit = (e) => {
     e.preventDefault();
+    const trimmed = (email || "").trim();
+    if (trimmed) {
+      savePreFilledEmail(trimmed);
+      trackEvent("form_submit", { label: "Footer Quick Email" });
+      fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        keepalive: true,
+        body: JSON.stringify({
+          email: trimmed,
+          formSource: "Footer Quick Email",
+          pageUrl: typeof window !== "undefined" ? window.location.href : "",
+          pagePath: typeof window !== "undefined" ? window.location.pathname : "",
+          pageTitle: typeof window !== "undefined" ? document.title : "",
+          referrer: typeof window !== "undefined" ? document.referrer : "",
+          tracking: getTrackingContext(),
+        }),
+      }).catch(() => {});
+    }
     openModal("Quick Support");
   };
 

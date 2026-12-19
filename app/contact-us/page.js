@@ -3,13 +3,15 @@
 import ModernLayout from "@/components/layout/ModernLayout";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { MapPin, Phone, Mail, ArrowRight } from "lucide-react";
+import { getTrackingContext, trackEvent } from "@/lib/tracking";
 
 export default function ContactUsPage() {
   const router = useRouter();
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const hasStartedRef = useRef(false);
 
   async function handleContactThreeSubmit(e) {
     e.preventDefault();
@@ -24,11 +26,14 @@ export default function ContactUsPage() {
       email: email,
       mobile: form.Phone.value,
       message: form.message.value,
+      _hp: form.website_url?.value || "",
+      formSource: "Contact Us Page",
       pageUrl: typeof window !== "undefined" ? window.location.href : "",
       pagePath: typeof window !== "undefined" ? window.location.pathname : "",
       pageTitle: typeof window !== "undefined" ? document.title : "",
       referrer: typeof window !== "undefined" ? document.referrer : "",
       submissionTime: new Date().toISOString(),
+      tracking: getTrackingContext(),
     };
 
     try {
@@ -46,8 +51,10 @@ export default function ContactUsPage() {
       }
 
       await response.json();
+      trackEvent("form_submit", { label: "Contact Us Page" });
       router.push("/thankyou");
     } catch (error) {
+      trackEvent("form_error", { label: "Contact Us Page" });
       console.error("Error submitting form:", error);
       setErrors((prev) => ({
         ...prev,
@@ -181,8 +188,15 @@ export default function ContactUsPage() {
 
           <form
             onSubmit={handleContactThreeSubmit}
+            onFocus={() => {
+              if (!hasStartedRef.current) {
+                hasStartedRef.current = true;
+                trackEvent("form_start", { label: "Contact Us Page" });
+              }
+            }}
             className="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8 lg:p-10 space-y-6"
           >
+            <input type="text" name="website_url" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               <div>
                 <input
