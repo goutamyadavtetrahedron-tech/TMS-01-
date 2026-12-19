@@ -105,7 +105,16 @@ export async function POST(request: NextRequest) {
       }
 
       const path = safeStr(String(ev.path), 500);
-      if (!path || path.startsWith('/dashboard')) continue;
+      const lowerPath = path.toLowerCase();
+      if (
+        !path ||
+        lowerPath === '/dashboard' ||
+        lowerPath.startsWith('/dashboard/') ||
+        lowerPath === '/admin' ||
+        lowerPath.startsWith('/admin/')
+      ) {
+        continue;
+      }
 
       const sessionId = safeStr(String(ev.sessionId), 100);
       const visitorId = safeStr(String(ev.visitorId), 100);
@@ -269,8 +278,12 @@ export async function GET(request: NextRequest) {
       dailyEvents,
       dailyLeads,
       topPagesAgg,
+      leadsByPageAgg,
+      leadsByServiceAgg,
+      leadsBySourceAgg,
       sourcesAgg,
       devicesAgg,
+      browsersAgg,
       geoAgg,
       socialClicksCount,
     ] = await Promise.all([
@@ -344,6 +357,11 @@ export async function GET(request: NextRequest) {
         { $match: sessionMatch },
         { $unwind: '$pages' },
         {
+          $match: {
+            'pages.path': { $not: /^\/(dashboard|admin)(\/|$)/i },
+          },
+        },
+        {
           $group: {
             _id: '$pages.path',
             views: { $sum: '$pages.views' },
@@ -354,6 +372,22 @@ export async function GET(request: NextRequest) {
         },
         { $sort: { views: -1 } },
         { $limit: 15 },
+      ]),
+      Lead.aggregate([
+        { $match: leadMatch },
+        { $group: { _id: '$pagePath', count: { $sum: 1 } } },
+      ]),
+      Lead.aggregate([
+        { $match: { ...leadMatch, serviceInterest: { $ne: '' } } },
+        { $group: { _id: '$serviceInterest', count: { $sum: 1 } } },
+        { $sort: { count: -1 } },
+        { $limit: 10 },
+      ]),
+      Lead.aggregate([
+        { $match: { ...leadMatch, formSource: { $ne: '' } } },
+        { $group: { _id: '$formSource', count: { $sum: 1 } } },
+        { $sort: { count: -1 } },
+        { $limit: 10 },
       ]),
       VisitorSession.aggregate([
         { $match: sessionMatch },
@@ -376,6 +410,12 @@ export async function GET(request: NextRequest) {
         { $match: sessionMatch },
         { $group: { _id: '$device.type', count: { $sum: 1 } } },
         { $sort: { count: -1 } },
+      ]),
+      VisitorSession.aggregate([
+        { $match: sessionMatch },
+        { $group: { _id: '$device.browser', count: { $sum: 1 } } },
+        { $sort: { count: -1 } },
+        { $limit: 8 },
       ]),
       VisitorSession.aggregate([
         { $match: { ...sessionMatch, 'geo.country': { $ne: '' } } },
@@ -486,6 +526,11 @@ export async function GET(request: NextRequest) {
       .sort((a, b) => b.sessions - a.sessions)
       .slice(0, 12);
 
+    const leadsByPageMap = new Map<string, number>();
+    leadsByPageAgg.forEach((item: any) => {
+      if (item._id) leadsByPageMap.set(item._id, item.count);
+    });
+
     return NextResponse.json({
       success: true,
       data: {
@@ -501,17 +546,31 @@ export async function GET(request: NextRequest) {
           conversionRate,
         },
         dailySeries,
-        topPages: topPagesAgg.map((p: any) => ({
-          path: p._id,
-          views: p.views,
-          sessions: p.sessions,
-          avgDurationSec: Math.round(p.avgDurationSec || 0),
-          avgScrollPct: Math.round(p.avgScrollPct || 0),
-        })),
+        topPages: topPagesAgg.map((p: any) => {
+          const pageLeads = leadsByPageMap.get(p._id) || 0;
+          return {
+            path: p._id,
+            views: p.views,
+            sessions: p.sessions,
+            avgDurationSec: Math.round(p.avgDurationSec || 0),
+            avgScrollPct: Math.round(p.avgScrollPct || 0),
+            leads: pageLeads,
+            convRate:
+              p.sessions > 0
+                ? Math.min(100, Number(((pageLeads / p.sessions) * 100).toFixed(1)))
+                : 0,
+          };
+        }),
+        leadsByService: leadsByServiceAgg.map((x: any) => ({ name: x._id, count: x.count })),
+        leadsBySource: leadsBySourceAgg.map((x: any) => ({ name: x._id, count: x.count })),
         trafficSources,
         devices: devicesAgg.map((d: any) => ({
           type: d._id || 'unknown',
           count: d.count,
+        })),
+        browsers: browsersAgg.map((b: any) => ({
+          name: b._id || 'Unknown',
+          count: b.count,
         })),
         geography: geoAgg.map((g: any) => ({
           country: g._id?.country || 'Unknown',

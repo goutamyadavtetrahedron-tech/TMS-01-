@@ -2896,17 +2896,31 @@ export default function AdminBlogDashboard() {
           <div className="adm-nav-divider" />
           <div className="adm-nav-badge">
             <ShieldCheck size={13} strokeWidth={2.5} />
-            <span>Blog Studio CMS</span>
+            <span>
+              {activeModule === 'blogs'
+                ? 'Blog Studio CMS'
+                : activeModule === 'leads'
+                ? 'Leads & CRM'
+                : activeModule === 'applications'
+                ? 'Careers ATS'
+                : 'Site Analytics'}
+            </span>
           </div>
         </div>
 
         <div className="adm-nav-right">
           <a
-            href="/blog"
+            href={
+              activeModule === 'applications'
+                ? '/career'
+                : activeModule === 'blogs'
+                ? '/blog'
+                : '/'
+            }
             target="_blank"
             rel="noopener noreferrer"
             className="adm-nav-site-btn"
-            title="Open live blogs directory on website"
+            title="Open live page on website"
           >
             <Globe size={14} />
             <span>View Live Site</span>
@@ -2914,7 +2928,7 @@ export default function AdminBlogDashboard() {
           </a>
 
           <div className="adm-nav-user-pill">
-            <div className="adm-user-avatar">A</div>
+            <div className="adm-user-avatar">{(savedEmail || 'A').charAt(0).toUpperCase()}</div>
             <span className="adm-user-email">{savedEmail || 'Admin'}</span>
           </div>
 
@@ -3068,7 +3082,9 @@ export default function AdminBlogDashboard() {
               ) : (
                 <span className="adm-kpi-val">{stats.drafts}</span>
               )}
-              <span className="adm-kpi-name">Drafts</span>
+              <span className="adm-kpi-name">
+                Drafts{stats.inReview > 0 ? ` · ${stats.inReview} in review` : ''}
+              </span>
             </div>
           </div>
 
@@ -3803,6 +3819,8 @@ export default function AdminBlogDashboard() {
           display: flex !important;
           align-items: center !important;
           gap: 10px !important;
+          flex: 1 1 320px !important;
+          justify-content: flex-end !important;
         }
 
         .adm-search-box {
@@ -3814,7 +3832,9 @@ export default function AdminBlogDashboard() {
           border-radius: 8px !important;
           padding: 0 12px !important;
           height: 38px !important;
-          width: 290px !important;
+          flex: 1 1 220px !important;
+          max-width: 360px !important;
+          min-width: 200px !important;
           transition: all 0.15s ease !important;
           box-sizing: border-box !important;
         }

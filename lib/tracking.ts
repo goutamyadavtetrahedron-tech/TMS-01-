@@ -8,6 +8,17 @@ const JOURNEY_KEY = 'tetra_journey';
 const PREFILL_EMAIL_KEY = 'tetra_prefill_email';
 const SESSION_IDLE_MS = 30 * 60 * 1000; // 30 minutes
 
+export function isExcludedTrackingPath(path: string): boolean {
+  if (!path) return true;
+  const lower = path.toLowerCase();
+  if (lower === '/dashboard' || lower.startsWith('/dashboard/')) return true;
+  if (lower === '/admin' || lower.startsWith('/admin/')) return true;
+  if (typeof document !== 'undefined') {
+    if (document.querySelector('[data-not-found="true"]')) return true;
+  }
+  return false;
+}
+
 // Module-level live engagement state so form submissions capture up-to-the-second metrics
 let liveState = {
   path: '',
@@ -44,7 +55,7 @@ export function updateLiveMaxScroll(pct: number) {
 }
 
 export function snapshotCurrentPageEngagement() {
-  if (typeof window === 'undefined' || !liveState.path || liveState.path.startsWith('/dashboard')) {
+  if (typeof window === 'undefined' || isExcludedTrackingPath(liveState.path)) {
     return;
   }
   const now = Date.now();
@@ -206,7 +217,7 @@ export function trackEvent(
 ) {
   if (typeof window === 'undefined') return;
   const path = details.path || window.location.pathname;
-  if (path.startsWith('/dashboard')) return;
+  if (isExcludedTrackingPath(path)) return;
 
   const sessionId = getSessionId();
   const visitorId = getVisitorId();

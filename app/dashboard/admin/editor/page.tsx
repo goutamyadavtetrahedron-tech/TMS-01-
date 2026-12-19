@@ -56,9 +56,6 @@ import {
 } from '@/lib/store/blogSlice';
 import { AppDispatch } from '@/lib/store/store';
 
-const ADMIN_EMAIL = (process.env.NEXT_PUBLIC_ADMIN_EMAIL || '').trim();
-const ADMIN_PASSWORD = (process.env.NEXT_PUBLIC_ADMIN_PASSWORD || '').trim();
-
 const SUGGESTED_CATEGORIES = [
   'Operational Excellence',
   'Industry 4.0 & Smart Factory',
@@ -305,21 +302,31 @@ Before selecting a material transport platform, evaluate your plant floor stabil
     setTimeout(() => setToastMessage(null), 3500);
   };
 
-  // 1. Verify Authentication
+  // 1. Verify Authentication via HttpOnly session cookie
   useEffect(() => {
-    const email = typeof window !== 'undefined' ? localStorage.getItem('tetra_admin_email') : '';
-    const pass = typeof window !== 'undefined' ? localStorage.getItem('tetra_admin_pass') : '';
-
-    if (email === ADMIN_EMAIL && pass === ADMIN_PASSWORD) {
-      setIsAuthenticated(true);
-      if (!blogs || blogs.length === 0) {
-        dispatch(fetchBlogs({}));
+    let cancelled = false;
+    const verify = async () => {
+      try {
+        const res = await fetch('/api/admin/auth');
+        const json = await res.json();
+        if (cancelled) return;
+        if (json?.authenticated) {
+          setIsAuthenticated(true);
+          dispatch(fetchBlogs({}));
+        } else {
+          router.replace('/dashboard/admin');
+        }
+      } catch {
+        if (!cancelled) router.replace('/dashboard/admin');
+      } finally {
+        if (!cancelled) setIsAuthChecking(false);
       }
-    } else {
-      router.push('/dashboard/admin');
-    }
-    setIsAuthChecking(false);
-  }, [dispatch, router, blogs]);
+    };
+    verify();
+    return () => {
+      cancelled = true;
+    };
+  }, [dispatch, router]);
 
   // 2. Load Existing Blog if editId is provided
   useEffect(() => {

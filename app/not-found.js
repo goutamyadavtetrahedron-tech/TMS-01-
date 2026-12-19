@@ -7,7 +7,7 @@ import { ArrowLeft, Compass, PhoneCall } from "lucide-react";
 export default function Error404() {
   return (
     <ModernLayout breadcrumbTitle="404 - Page Not Found">
-      <div className="modern-page">
+      <div className="modern-page" data-not-found="true">
         <section className="py-16 sm:py-24 px-4 sm:px-6 bg-gradient-to-b from-slate-50 to-white">
           <div className="max-w-3xl mx-auto text-center">
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-50 text-[#ff5e14] border border-orange-200 mb-5">

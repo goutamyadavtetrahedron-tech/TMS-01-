@@ -16,6 +16,9 @@ import {
   Mail,
   Phone,
   RefreshCw,
+  ArrowUpDown,
+  ExternalLink,
+  RotateCcw,
 } from 'lucide-react';
 import LeadDetailDrawer from './LeadDetailDrawer';
 
@@ -34,13 +37,33 @@ const STATUS_BADGE_STYLES: Record<string, { bg: string; color: string }> = {
   Lost: { bg: '#f1f5f9', color: '#64748b' },
 };
 
+function getDateRangeBounds(preset: string): { dateFrom?: string; dateTo?: string } {
+  if (preset === 'all') return {};
+  const now = new Date();
+  const to = now.toISOString().slice(0, 10);
+  if (preset === 'today') return { dateFrom: to, dateTo: to };
+  const days = preset === '7d' ? 7 : preset === '30d' ? 30 : preset === '90d' ? 90 : 0;
+  if (!days) return {};
+  const from = new Date(now.getTime() - (days - 1) * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 10);
+  return { dateFrom: from, dateTo: to };
+}
+
 export default function LeadsTab({ mode, showToast, onUnauthorized, onSummaryUpdate }: LeadsTabProps) {
+  const defaultTypeFilter = mode === 'applications' ? 'apply' : 'contact,brochure,newsletter';
+
   const [leads, setLeads] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('all');
-  const [typeFilter, setTypeFilter] = useState(
-    mode === 'applications' ? 'apply' : 'contact,brochure,newsletter'
-  );
+  const [typeFilter, setTypeFilter] = useState(defaultTypeFilter);
+  const [datePreset, setDatePreset] = useState('all');
+  const [sourceFilter, setSourceFilter] = useState('all');
+  const [serviceFilter, setServiceFilter] = useState('all');
+  const [priorityFilter, setPriorityFilter] = useState('all');
+  const [repeatOnly, setRepeatOnly] = useState(false);
+  const [sortBy, setSortBy] = useState<'createdAt' | 'name' | 'status' | 'priority'>('createdAt');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [page, setPage] = useState(1);
@@ -48,6 +71,12 @@ export default function LeadsTab({ mode, showToast, onUnauthorized, onSummaryUpd
   const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [statusCounts, setStatusCounts] = useState<Record<string, number>>({});
+  const [distinctRolesCount, setDistinctRolesCount] = useState(0);
+  const [filterOptions, setFilterOptions] = useState<{
+    sources: string[];
+    serviceInterests: string[];
+    roles: string[];
+  }>({ sources: [], serviceInterests: [], roles: [] });
   const [selectedLeadId, setSelectedLeadId] = useState<string | null>(null);
 
   const showToastRef = useRef(showToast);
@@ -68,6 +97,39 @@ export default function LeadsTab({ mode, showToast, onUnauthorized, onSummaryUpd
     return () => clearTimeout(timer);
   }, [search]);
 
+  const hasActiveFilters =
+    statusFilter !== 'all' ||
+    typeFilter !== defaultTypeFilter ||
+    datePreset !== 'all' ||
+    sourceFilter !== 'all' ||
+    serviceFilter !== 'all' ||
+    priorityFilter !== 'all' ||
+    repeatOnly ||
+    Boolean(debouncedSearch);
+
+  const clearAllFilters = () => {
+    setStatusFilter('all');
+    setTypeFilter(defaultTypeFilter);
+    setDatePreset('all');
+    setSourceFilter('all');
+    setServiceFilter('all');
+    setPriorityFilter('all');
+    setRepeatOnly(false);
+    setSearch('');
+    setDebouncedSearch('');
+    setPage(1);
+  };
+
+  const handleSort = (field: 'createdAt' | 'name' | 'status' | 'priority') => {
+    if (sortBy === field) {
+      setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setSortBy(field);
+      setSortOrder(field === 'name' ? 'asc' : 'desc');
+    }
+    setPage(1);
+  };
+
   const fetchLeads = useCallback(async () => {
     if (abortRef.current) abortRef.current.abort();
     const controller = new AbortController();
@@ -75,13 +137,22 @@ export default function LeadsTab({ mode, showToast, onUnauthorized, onSummaryUpd
 
     setLoading(true);
     try {
+      const { dateFrom, dateTo } = getDateRangeBounds(datePreset);
       const params = new URLSearchParams({
         leadType: typeFilter,
         status: statusFilter,
         page: String(page),
         limit: String(limit),
+        sortBy,
+        sortOrder,
       });
       if (debouncedSearch) params.set('search', debouncedSearch);
+      if (sourceFilter !== 'all') params.set('source', sourceFilter);
+      if (serviceFilter !== 'all') params.set('serviceInterest', serviceFilter);
+      if (priorityFilter !== 'all') params.set('priority', priorityFilter);
+      if (repeatOnly) params.set('repeatOnly', 'true');
+      if (dateFrom) params.set('dateFrom', dateFrom);
+      if (dateTo) params.set('dateTo', dateTo);
 
       const res = await fetch(`/api/leads?${params.toString()}`, {
         signal: controller.signal,
@@ -98,6 +169,14 @@ export default function LeadsTab({ mode, showToast, onUnauthorized, onSummaryUpd
         setTotal(json.pagination?.total || 0);
         setTotalPages(json.pagination?.totalPages || 1);
         setStatusCounts(json.summary?.statusCounts || {});
+        setDistinctRolesCount(json.summary?.distinctRolesCount || 0);
+        if (json.filterOptions) {
+          setFilterOptions({
+            sources: json.filterOptions.sources || [],
+            serviceInterests: json.filterOptions.serviceInterests || [],
+            roles: json.filterOptions.roles || [],
+          });
+        }
         if (onSummaryUpdateRef.current && json.summary) {
           onSummaryUpdateRef.current({
             newBusinessLeads: json.summary.newBusinessLeads || 0,
@@ -116,7 +195,20 @@ export default function LeadsTab({ mode, showToast, onUnauthorized, onSummaryUpd
         setLoading(false);
       }
     }
-  }, [typeFilter, statusFilter, debouncedSearch, page, limit]);
+  }, [
+    typeFilter,
+    statusFilter,
+    datePreset,
+    sourceFilter,
+    serviceFilter,
+    priorityFilter,
+    repeatOnly,
+    sortBy,
+    sortOrder,
+    debouncedSearch,
+    page,
+    limit,
+  ]);
 
   useEffect(() => {
     fetchLeads();
@@ -171,11 +263,18 @@ export default function LeadsTab({ mode, showToast, onUnauthorized, onSummaryUpd
 
   const handleExportCsv = async () => {
     try {
+      const { dateFrom, dateTo } = getDateRangeBounds(datePreset);
       const params = new URLSearchParams({
         leadType: typeFilter,
         status: statusFilter,
       });
       if (debouncedSearch) params.set('search', debouncedSearch);
+      if (sourceFilter !== 'all') params.set('source', sourceFilter);
+      if (serviceFilter !== 'all') params.set('serviceInterest', serviceFilter);
+      if (priorityFilter !== 'all') params.set('priority', priorityFilter);
+      if (repeatOnly) params.set('repeatOnly', 'true');
+      if (dateFrom) params.set('dateFrom', dateFrom);
+      if (dateTo) params.set('dateTo', dateTo);
 
       const res = await fetch(`/api/leads/export?${params.toString()}`);
       if (res.status === 401) {
@@ -191,7 +290,7 @@ export default function LeadsTab({ mode, showToast, onUnauthorized, onSummaryUpd
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `tetrahedron-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `tetrahedron-${mode}-${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -275,25 +374,34 @@ export default function LeadsTab({ mode, showToast, onUnauthorized, onSummaryUpd
           </div>
           <div>
             <span className="adm-kpi-val">{qualifiedOrConverted}</span>
-            <span className="adm-kpi-name">Qualified / Converted</span>
+            <span className="adm-kpi-name">
+              {mode === 'applications' ? 'Shortlisted / Hired' : 'Qualified / Converted'}
+            </span>
           </div>
         </div>
 
         <div className="adm-kpi-card">
           <div className="adm-kpi-icon" style={{ background: '#f0fdf4', color: '#16a34a' }}>
-            <CheckCircle2 size={20} />
+            {mode === 'applications' ? <Briefcase size={20} /> : <CheckCircle2 size={20} />}
           </div>
           <div>
             <span className="adm-kpi-val">
-              {totalAll > 0 ? `${Math.round(((statusCounts.Converted || 0) / totalAll) * 100)}%` : '0%'}
+              {mode === 'applications'
+                ? distinctRolesCount
+                : totalAll > 0
+                ? `${Math.round(((statusCounts.Converted || 0) / totalAll) * 100)}%`
+                : '0%'}
             </span>
-            <span className="adm-kpi-name">Conversion Rate</span>
+            <span className="adm-kpi-name">
+              {mode === 'applications' ? 'Distinct Roles Applied' : 'Conversion Rate'}
+            </span>
           </div>
         </div>
       </div>
 
       {/* Table Panel */}
       <div className="adm-table-panel">
+        {/* Primary Toolbar */}
         <div className="adm-table-toolbar">
           <div className="adm-filter-tabs">
             {['all', 'New', 'Contacted', 'Qualified', 'Converted', 'Lost'].map((st) => (
@@ -317,7 +425,11 @@ export default function LeadsTab({ mode, showToast, onUnauthorized, onSummaryUpd
             <div className="adm-search-box">
               <Search size={15} className="adm-search-icon" />
               <input
-                placeholder="Search name, email, company, page..."
+                placeholder={
+                  mode === 'applications'
+                    ? 'Search name, email, role, page...'
+                    : 'Search name, email, company, page...'
+                }
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);
@@ -329,6 +441,7 @@ export default function LeadsTab({ mode, showToast, onUnauthorized, onSummaryUpd
                 <button
                   onClick={() => setSearch('')}
                   className="adm-search-clear-btn"
+                  title="Clear search"
                 >
                   <X size={13} />
                 </button>
@@ -353,30 +466,210 @@ export default function LeadsTab({ mode, showToast, onUnauthorized, onSummaryUpd
           </div>
         </div>
 
+        {/* Secondary Advanced Filter Strip */}
+        <div
+          style={{
+            padding: '10px 20px',
+            borderBottom: '1px solid #f1f5f9',
+            background: '#f8fafc',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 8,
+            flexWrap: 'wrap',
+          }}
+        >
+          <select
+            value={datePreset}
+            onChange={(e) => {
+              setDatePreset(e.target.value);
+              setPage(1);
+            }}
+            className="adm-select-page-size"
+            style={{ height: 32, padding: '0 8px' }}
+          >
+            <option value="all">All Time</option>
+            <option value="today">Today</option>
+            <option value="7d">Last 7 Days</option>
+            <option value="30d">Last 30 Days</option>
+            <option value="90d">Last 90 Days</option>
+          </select>
+
+          <select
+            value={priorityFilter}
+            onChange={(e) => {
+              setPriorityFilter(e.target.value);
+              setPage(1);
+            }}
+            className="adm-select-page-size"
+            style={{ height: 32, padding: '0 8px' }}
+          >
+            <option value="all">All Priorities</option>
+            <option value="high">High Priority</option>
+            <option value="medium">Medium Priority</option>
+            <option value="low">Low Priority</option>
+          </select>
+
+          {filterOptions.sources.length > 0 && (
+            <select
+              value={sourceFilter}
+              onChange={(e) => {
+                setSourceFilter(e.target.value);
+                setPage(1);
+              }}
+              className="adm-select-page-size"
+              style={{ height: 32, padding: '0 8px' }}
+            >
+              <option value="all">All UTM Sources</option>
+              {filterOptions.sources.map((src) => (
+                <option key={src} value={src}>
+                  UTM: {src}
+                </option>
+              ))}
+            </select>
+          )}
+
+          {mode === 'leads' && filterOptions.serviceInterests.length > 0 && (
+            <select
+              value={serviceFilter}
+              onChange={(e) => {
+                setServiceFilter(e.target.value);
+                setPage(1);
+              }}
+              className="adm-select-page-size"
+              style={{ height: 32, padding: '0 8px' }}
+            >
+              <option value="all">All Services</option>
+              {filterOptions.serviceInterests.map((svc) => (
+                <option key={svc} value={svc}>
+                  {svc}
+                </option>
+              ))}
+            </select>
+          )}
+
+          <button
+            type="button"
+            onClick={() => {
+              setRepeatOnly((v) => !v);
+              setPage(1);
+            }}
+            style={{
+              height: 32,
+              padding: '0 10px',
+              borderRadius: 6,
+              border: repeatOnly ? '1px solid #d97706' : '1px solid #cbd5e1',
+              background: repeatOnly ? '#fef3c7' : '#ffffff',
+              color: repeatOnly ? '#92400e' : '#475569',
+              fontSize: 12,
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            Repeat Only
+          </button>
+
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={clearAllFilters}
+              style={{
+                height: 32,
+                padding: '0 10px',
+                borderRadius: 6,
+                border: 'none',
+                background: 'transparent',
+                color: '#2563eb',
+                fontSize: 12,
+                fontWeight: 600,
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 4,
+                marginLeft: 'auto',
+              }}
+            >
+              <RotateCcw size={12} />
+              <span>Clear Filters</span>
+            </button>
+          )}
+        </div>
+
         <div className="adm-table-responsive">
           <table className="adm-data-table">
             <thead>
               <tr>
-                <th>{mode === 'applications' ? 'Applicant' : 'Contact'}</th>
+                <th onClick={() => handleSort('name')} style={{ cursor: 'pointer' }} title="Sort by name">
+                  <div className="adm-th-sortable">
+                    <span>{mode === 'applications' ? 'Applicant' : 'Contact'}</span>
+                    <ArrowUpDown size={11} color={sortBy === 'name' ? '#2563eb' : '#94a3b8'} />
+                  </div>
+                </th>
                 <th>{mode === 'applications' ? 'Applied Role' : 'Company & Source'}</th>
                 <th>Attribution</th>
-                <th>Status</th>
-                <th>Engagement</th>
-                <th>Received</th>
+                <th onClick={() => handleSort('status')} style={{ cursor: 'pointer' }} title="Sort by status">
+                  <div className="adm-th-sortable">
+                    <span>Status</span>
+                    <ArrowUpDown size={11} color={sortBy === 'status' ? '#2563eb' : '#94a3b8'} />
+                  </div>
+                </th>
+                <th>{mode === 'applications' ? 'LinkedIn' : 'Engagement'}</th>
+                <th onClick={() => handleSort('createdAt')} style={{ cursor: 'pointer' }} title="Sort by date">
+                  <div className="adm-th-sortable">
+                    <span>Received</span>
+                    <ArrowUpDown size={11} color={sortBy === 'createdAt' ? '#2563eb' : '#94a3b8'} />
+                  </div>
+                </th>
                 <th style={{ textAlign: 'right' }}>Actions</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={7} className="adm-empty-cell">
+                  <td colSpan={7} className="adm-empty-cell" style={{ color: '#64748b' }}>
                     Loading records...
                   </td>
                 </tr>
               ) : leads.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="adm-empty-cell">
-                    No records found matching your filters.
+                    {mode === 'applications' ? (
+                      <Briefcase size={28} style={{ margin: '0 auto 8px', color: '#94a3b8' }} />
+                    ) : (
+                      <Users size={28} style={{ margin: '0 auto 8px', color: '#94a3b8' }} />
+                    )}
+                    <div style={{ fontWeight: 600, color: '#334155', fontSize: 14 }}>
+                      {hasActiveFilters
+                        ? 'No records match your current filters.'
+                        : mode === 'applications'
+                        ? 'No job applications yet.'
+                        : 'No leads yet.'}
+                    </div>
+                    <div style={{ fontSize: 12.5, color: '#64748b', marginTop: 4 }}>
+                      {hasActiveFilters
+                        ? 'Try clearing your search or adjusting filter selections.'
+                        : mode === 'applications'
+                        ? 'Applications submitted from the /career page will appear here automatically.'
+                        : 'Submissions from Contact, Brochure Download, and Newsletter forms will appear here automatically.'}
+                    </div>
+                    {hasActiveFilters && (
+                      <button
+                        type="button"
+                        onClick={clearAllFilters}
+                        style={{
+                          marginTop: 12,
+                          padding: '6px 14px',
+                          borderRadius: 7,
+                          border: '1px solid #cbd5e1',
+                          background: '#ffffff',
+                          color: '#0f172a',
+                          fontSize: 12.5,
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        Clear All Filters
+                      </button>
+                    )}
                   </td>
                 </tr>
               ) : (
@@ -469,13 +762,39 @@ export default function LeadsTab({ mode, showToast, onUnauthorized, onSummaryUpd
                         </select>
                       </td>
 
-                      <td>
-                        <div style={{ fontSize: 12, color: '#334155' }}>
-                          {l.engagementSnapshot?.pagesVisitedCount || 0} pages
-                        </div>
-                        <div style={{ fontSize: 11, color: '#64748b' }}>
-                          {l.engagementSnapshot?.totalTimeOnSiteSec || 0}s on site
-                        </div>
+                      <td onClick={(e) => mode === 'applications' && e.stopPropagation()}>
+                        {mode === 'applications' ? (
+                          l.linkedin && /^https?:\/\//i.test(l.linkedin) ? (
+                            <a
+                              href={l.linkedin}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: 4,
+                                fontSize: 12,
+                                fontWeight: 600,
+                                color: '#2563eb',
+                                textDecoration: 'none',
+                              }}
+                            >
+                              <span>Profile</span>
+                              <ExternalLink size={11} />
+                            </a>
+                          ) : (
+                            <span style={{ color: '#94a3b8', fontSize: 12 }}>—</span>
+                          )
+                        ) : (
+                          <>
+                            <div style={{ fontSize: 12, color: '#334155' }}>
+                              {l.engagementSnapshot?.pagesVisitedCount || 0} pages
+                            </div>
+                            <div style={{ fontSize: 11, color: '#64748b' }}>
+                              {l.engagementSnapshot?.totalTimeOnSiteSec || 0}s on site
+                            </div>
+                          </>
+                        )}
                       </td>
 
                       <td>

@@ -35,7 +35,7 @@ export async function GET(request: NextRequest) {
       summaryMatch.leadType = types.length > 1 ? { $in: types } : types[0];
     }
 
-    const [leads, total, statusCounts, typeCounts, newBadges] = await Promise.all([
+    const [leads, total, statusCounts, typeCounts, newBadges, distinctSources, distinctServices, distinctRoles] = await Promise.all([
       Lead.find(filter)
         .sort({ [sortField]: sortOrder })
         .skip((page - 1) * limit)
@@ -53,6 +53,9 @@ export async function GET(request: NextRequest) {
         { $match: { status: 'New' } },
         { $group: { _id: '$leadType', count: { $sum: 1 } } },
       ]),
+      Lead.distinct('utm.source', { 'utm.source': { $nin: ['', null] } }),
+      Lead.distinct('serviceInterest', { serviceInterest: { $nin: ['', null] } }),
+      Lead.distinct('role', { leadType: 'apply', role: { $nin: ['', null] } }),
     ]);
 
     const statusMap: Record<string, number> = {
@@ -101,6 +104,12 @@ export async function GET(request: NextRequest) {
         newBusinessLeads:
           newBadgeMap.contact + newBadgeMap.brochure + newBadgeMap.newsletter,
         newApplications: newBadgeMap.apply,
+        distinctRolesCount: distinctRoles.length,
+      },
+      filterOptions: {
+        sources: distinctSources.sort(),
+        serviceInterests: distinctServices.sort(),
+        roles: distinctRoles.sort(),
       },
     });
   } catch (error: any) {

@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import {
   captureInitialAttribution,
+  isExcludedTrackingPath,
   setLiveEngagementState,
   trackEvent,
   updateJourneyPage,
@@ -26,7 +27,7 @@ export default function SiteTracker() {
 
   const flushEngagement = () => {
     const path = currentPathRef.current;
-    if (!path || path.startsWith('/dashboard')) return;
+    if (isExcludedTrackingPath(path)) return;
 
     const now = Date.now();
     const deltaSec =
@@ -52,7 +53,7 @@ export default function SiteTracker() {
 
   // Route change tracking (pathname only to avoid duplicate page_view on query changes)
   useEffect(() => {
-    if (!pathname || pathname.startsWith('/dashboard')) return;
+    if (!pathname || isExcludedTrackingPath(pathname)) return;
 
     if (currentPathRef.current && currentPathRef.current !== pathname) {
       flushEngagement();
@@ -69,13 +70,20 @@ export default function SiteTracker() {
     setLiveEngagementState(pathname, startMs, initialScroll);
     captureInitialAttribution();
     updateJourneyPage(pathname, document.title || '', 0, initialScroll);
-    trackEvent('page_view', { path: pathname });
+
+    // Defer page_view slightly so not-found marker is mounted before firing
+    const timer = setTimeout(() => {
+      if (!isExcludedTrackingPath(pathname)) {
+        trackEvent('page_view', { path: pathname });
+      }
+    }, 50);
+    return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
   // Scroll depth, visibility pause, and global click delegation
   useEffect(() => {
-    if (pathname?.startsWith('/dashboard')) return;
+    if (isExcludedTrackingPath(pathname || '')) return;
 
     let scrollTicking = false;
     const onScroll = () => {

@@ -15,6 +15,7 @@ import {
   Share2,
   Monitor,
   Globe,
+  Layers,
 } from 'lucide-react';
 
 interface AnalyticsTabProps {
@@ -72,6 +73,19 @@ export default function AnalyticsTab({ showToast, onUnauthorized }: AnalyticsTab
   const dailySeries: any[] = data?.dailySeries || [];
   const maxViews = Math.max(1, ...dailySeries.map((d) => d.pageViews || 0));
   const maxLeads = Math.max(1, ...dailySeries.map((d) => d.leads || 0));
+  const yMid = Math.round(maxViews / 2);
+
+  const peakDay = dailySeries.reduce(
+    (best: any, curr: any) => ((curr.pageViews || 0) > (best?.pageViews || 0) ? curr : best),
+    null
+  );
+  const todayStats = dailySeries.length > 0 ? dailySeries[dailySeries.length - 1] : null;
+  const avgViewsPerDay =
+    dailySeries.length > 0
+      ? Math.round(
+          dailySeries.reduce((s, d) => s + (d.pageViews || 0), 0) / dailySeries.length
+        )
+      : 0;
 
   const funnel = data?.formFunnel || {
     sessions: 0,
@@ -176,72 +190,127 @@ export default function AnalyticsTab({ showToast, onUnauthorized }: AnalyticsTab
       {/* Daily Trend SVG Chart + Conversion Funnel */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 16, marginBottom: 20 }}>
         {/* Daily Trend Chart */}
-        <div className="adm-table-panel" style={{ padding: 20 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-            <strong style={{ fontSize: 14.5, color: '#0f172a' }}>Daily Traffic &amp; Leads</strong>
-            <div style={{ display: 'flex', gap: 12, fontSize: 11.5, color: '#64748b' }}>
-              <span><span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: '#2563eb', marginRight: 4 }} />Page Views</span>
-              <span><span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: '#16a34a', marginRight: 4 }} />Leads</span>
+        <div className="adm-table-panel" style={{ padding: 20, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
+              <strong style={{ fontSize: 14.5, color: '#0f172a' }}>Daily Traffic &amp; Leads</strong>
+              <div style={{ display: 'flex', gap: 12, fontSize: 11.5, color: '#64748b' }}>
+                <span><span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: '#2563eb', marginRight: 4 }} />Page Views</span>
+                <span><span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: 2, background: '#16a34a', marginRight: 4 }} />Leads</span>
+              </div>
             </div>
+
+            {dailySeries.length === 0 ? (
+              <div style={{ padding: 40, textAlign: 'center', color: '#94a3b8', fontSize: 13 }}>
+                No traffic data recorded for this period yet.
+              </div>
+            ) : (
+              <div style={{ width: '100%', overflowX: 'auto' }}>
+                <svg viewBox="0 0 600 185" style={{ width: '100%', height: 195, display: 'block' }}>
+                  {/* Horizontal Gridlines & Y-Axis Labels */}
+                  {[
+                    { y: 20, label: maxViews },
+                    { y: 85, label: yMid },
+                    { y: 150, label: 0 },
+                  ].map((g) => (
+                    <g key={g.y}>
+                      <line
+                        x1="34"
+                        y1={g.y}
+                        x2="584"
+                        y2={g.y}
+                        stroke={g.y === 150 ? '#cbd5e1' : '#f1f5f9'}
+                        strokeWidth="1"
+                        strokeDasharray={g.y === 150 ? undefined : '4 4'}
+                      />
+                      <text x="28" y={g.y + 3} textAnchor="end" fontSize="9.5" fill="#94a3b8">
+                        {g.label}
+                      </text>
+                    </g>
+                  ))}
+
+                  {dailySeries.map((d, i) => {
+                    const slotWidth = 540 / dailySeries.length;
+                    const barWidth = Math.min(26, Math.max(3, Math.floor(slotWidth / 2) - 2));
+                    const groupWidth = barWidth * 2 + 2;
+                    const x = 38 + i * slotWidth + (slotWidth - groupWidth) / 2;
+                    const hViews = d.pageViews > 0 ? Math.max(3, Math.round((d.pageViews / maxViews) * 130)) : 0;
+                    const hLeads = d.leads > 0 ? Math.max(3, Math.round((d.leads / maxLeads) * 130)) : 0;
+                    return (
+                      <g key={d.date}>
+                        <title>{`${d.date}: ${d.pageViews} views, ${d.leads} leads, ${d.microConversions || 0} click intents`}</title>
+                        {hViews > 0 && (
+                          <rect
+                            x={x}
+                            y={150 - hViews}
+                            width={barWidth}
+                            height={hViews}
+                            rx={2}
+                            fill="#3b82f6"
+                            opacity={0.9}
+                          />
+                        )}
+                        {hLeads > 0 && (
+                          <rect
+                            x={x + barWidth + 2}
+                            y={150 - hLeads}
+                            width={barWidth}
+                            height={hLeads}
+                            rx={2}
+                            fill="#16a34a"
+                          />
+                        )}
+                      </g>
+                    );
+                  })}
+
+                  {dailySeries.length === 1 ? (
+                    <text x="308" y="170" textAnchor="middle" fontSize="10" fill="#64748b">
+                      {dailySeries[0]?.date}
+                    </text>
+                  ) : (
+                    <>
+                      <text x="38" y="170" fontSize="10" fill="#64748b">{dailySeries[0]?.date}</text>
+                      <text x="578" y="170" textAnchor="end" fontSize="10" fill="#64748b">
+                        {dailySeries[dailySeries.length - 1]?.date}
+                      </text>
+                    </>
+                  )}
+                </svg>
+              </div>
+            )}
           </div>
 
-          {dailySeries.length === 0 ? (
-            <div style={{ padding: 40, textAlign: 'center', color: '#94a3b8', fontSize: 13 }}>
-              No traffic data recorded for this period yet.
+          {/* Summary Stats Strip */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(3, 1fr)',
+              gap: 10,
+              marginTop: 14,
+              paddingTop: 14,
+              borderTop: '1px solid #f1f5f9',
+            }}
+          >
+            <div style={{ background: '#f8fafc', padding: '8px 10px', borderRadius: 8 }}>
+              <div style={{ fontSize: 10.5, color: '#64748b', fontWeight: 600 }}>Latest Day</div>
+              <div style={{ fontSize: 14, fontWeight: 700, color: '#0f172a' }}>
+                {todayStats ? `${todayStats.pageViews} views` : '—'}
+              </div>
             </div>
-          ) : (
-            <div style={{ width: '100%', overflowX: 'auto' }}>
-              <svg viewBox="0 0 600 180" style={{ width: '100%', height: 180, display: 'block' }}>
-                {dailySeries.map((d, i) => {
-                  const slotWidth = 540 / dailySeries.length;
-                  const barWidth = Math.min(26, Math.max(3, Math.floor(slotWidth / 2) - 2));
-                  const groupWidth = barWidth * 2 + 2;
-                  const x = 30 + i * slotWidth + (slotWidth - groupWidth) / 2;
-                  const hViews = d.pageViews > 0 ? Math.max(3, Math.round((d.pageViews / maxViews) * 130)) : 0;
-                  const hLeads = d.leads > 0 ? Math.max(3, Math.round((d.leads / maxLeads) * 130)) : 0;
-                  return (
-                    <g key={d.date}>
-                      <title>{`${d.date}: ${d.pageViews} views, ${d.leads} leads, ${d.microConversions || 0} click intents`}</title>
-                      {hViews > 0 && (
-                        <rect
-                          x={x}
-                          y={150 - hViews}
-                          width={barWidth}
-                          height={hViews}
-                          rx={2}
-                          fill="#3b82f6"
-                          opacity={0.9}
-                        />
-                      )}
-                      {hLeads > 0 && (
-                        <rect
-                          x={x + barWidth + 2}
-                          y={150 - hLeads}
-                          width={barWidth}
-                          height={hLeads}
-                          rx={2}
-                          fill="#16a34a"
-                        />
-                      )}
-                    </g>
-                  );
-                })}
-                <line x1="24" y1="150" x2="580" y2="150" stroke="#e2e8f0" strokeWidth="1" />
-                {dailySeries.length === 1 ? (
-                  <text x="300" y="168" textAnchor="middle" fontSize="10" fill="#64748b">
-                    {dailySeries[0]?.date}
-                  </text>
-                ) : (
-                  <>
-                    <text x="30" y="168" fontSize="10" fill="#64748b">{dailySeries[0]?.date}</text>
-                    <text x="570" y="168" textAnchor="end" fontSize="10" fill="#64748b">
-                      {dailySeries[dailySeries.length - 1]?.date}
-                    </text>
-                  </>
-                )}
-              </svg>
+            <div style={{ background: '#f8fafc', padding: '8px 10px', borderRadius: 8 }}>
+              <div style={{ fontSize: 10.5, color: '#64748b', fontWeight: 600 }}>Peak Day</div>
+              <div style={{ fontSize: 14, fontWeight: 700, color: '#0f172a' }}>
+                {peakDay && peakDay.pageViews > 0 ? `${peakDay.pageViews} (${peakDay.date.slice(5)})` : '—'}
+              </div>
             </div>
-          )}
+            <div style={{ background: '#f8fafc', padding: '8px 10px', borderRadius: 8 }}>
+              <div style={{ fontSize: 10.5, color: '#64748b', fontWeight: 600 }}>Avg Views / Day</div>
+              <div style={{ fontSize: 14, fontWeight: 700, color: '#0f172a' }}>
+                {avgViewsPerDay}
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Form Funnel & Micro-Conversions */}
@@ -323,11 +392,12 @@ export default function AnalyticsTab({ showToast, onUnauthorized }: AnalyticsTab
                   <th>Views</th>
                   <th>Avg Time</th>
                   <th>Avg Scroll</th>
+                  <th>Leads</th>
                 </tr>
               </thead>
               <tbody>
                 {(data?.topPages || []).length === 0 ? (
-                  <tr><td colSpan={4} className="adm-empty-cell">No page data yet.</td></tr>
+                  <tr><td colSpan={5} className="adm-empty-cell">No page data yet.</td></tr>
                 ) : (
                   (data?.topPages || []).map((p: any) => (
                     <tr key={p.path} className="adm-table-data-row">
@@ -335,6 +405,16 @@ export default function AnalyticsTab({ showToast, onUnauthorized }: AnalyticsTab
                       <td><strong>{p.views}</strong></td>
                       <td>{p.avgDurationSec}s</td>
                       <td>{p.avgScrollPct}%</td>
+                      <td>
+                        <strong style={{ color: p.leads > 0 ? '#16a34a' : '#64748b' }}>
+                          {p.leads || 0}
+                        </strong>
+                        {p.leads > 0 && (
+                          <span style={{ fontSize: 11, color: '#64748b', marginLeft: 4 }}>
+                            ({p.convRate}%)
+                          </span>
+                        )}
+                      </td>
                     </tr>
                   ))
                 )}
@@ -343,7 +423,7 @@ export default function AnalyticsTab({ showToast, onUnauthorized }: AnalyticsTab
           </div>
         </div>
 
-        {/* Traffic Sources, Devices & Geo */}
+        {/* Traffic Sources, Service Breakdown, Devices & Geo */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div className="adm-table-panel" style={{ padding: 20 }}>
             <strong style={{ fontSize: 14.5, color: '#0f172a', display: 'block', marginBottom: 12 }}>
@@ -365,11 +445,49 @@ export default function AnalyticsTab({ showToast, onUnauthorized }: AnalyticsTab
             )}
           </div>
 
+          {((data?.leadsByService || []).length > 0 || (data?.leadsBySource || []).length > 0) && (
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+              <div className="adm-table-panel" style={{ padding: 16 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
+                  <Layers size={14} color="#2563eb" />
+                  <strong style={{ fontSize: 13, color: '#0f172a' }}>Leads by Service</strong>
+                </div>
+                {(data?.leadsByService || []).length === 0 ? (
+                  <div style={{ fontSize: 12, color: '#94a3b8' }}>No lead data yet</div>
+                ) : (
+                  (data?.leadsByService || []).slice(0, 5).map((s: any) => (
+                    <div key={s.name} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, padding: '3px 0' }}>
+                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '75%' }}>{s.name}</span>
+                      <strong>{s.count}</strong>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              <div className="adm-table-panel" style={{ padding: 16 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
+                  <FileText size={14} color="#2563eb" />
+                  <strong style={{ fontSize: 13, color: '#0f172a' }}>Leads by Form</strong>
+                </div>
+                {(data?.leadsBySource || []).length === 0 ? (
+                  <div style={{ fontSize: 12, color: '#94a3b8' }}>No lead data yet</div>
+                ) : (
+                  (data?.leadsBySource || []).slice(0, 5).map((s: any) => (
+                    <div key={s.name} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, padding: '3px 0' }}>
+                      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '75%' }}>{s.name}</span>
+                      <strong>{s.count}</strong>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          )}
+
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
             <div className="adm-table-panel" style={{ padding: 16 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 }}>
                 <Monitor size={14} color="#2563eb" />
-                <strong style={{ fontSize: 13, color: '#0f172a' }}>Devices</strong>
+                <strong style={{ fontSize: 13, color: '#0f172a' }}>Devices &amp; Browsers</strong>
               </div>
               {(data?.devices || []).map((d: any) => (
                 <div key={d.type} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, padding: '3px 0', textTransform: 'capitalize' }}>
@@ -377,6 +495,16 @@ export default function AnalyticsTab({ showToast, onUnauthorized }: AnalyticsTab
                   <strong>{d.count}</strong>
                 </div>
               ))}
+              {(data?.browsers || []).length > 0 && (
+                <div style={{ borderTop: '1px solid #f1f5f9', marginTop: 6, paddingTop: 6 }}>
+                  {(data?.browsers || []).slice(0, 4).map((b: any) => (
+                    <div key={b.name} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11.5, color: '#64748b', padding: '2px 0' }}>
+                      <span>{b.name}</span>
+                      <span>{b.count}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="adm-table-panel" style={{ padding: 16 }}>
@@ -385,7 +513,12 @@ export default function AnalyticsTab({ showToast, onUnauthorized }: AnalyticsTab
                 <strong style={{ fontSize: 13, color: '#0f172a' }}>Top Locations</strong>
               </div>
               {(data?.geography || []).length === 0 ? (
-                <div style={{ fontSize: 12, color: '#94a3b8' }}>No geo data</div>
+                <div style={{ fontSize: 12, color: '#94a3b8', lineHeight: 1.4 }}>
+                  No geo data yet.
+                  <div style={{ fontSize: 11, marginTop: 4 }}>
+                    Populates automatically in production (Vercel / Cloudflare headers).
+                  </div>
+                </div>
               ) : (
                 (data?.geography || []).slice(0, 5).map((g: any, i: number) => (
                   <div key={i} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, padding: '3px 0' }}>

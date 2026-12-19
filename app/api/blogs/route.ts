@@ -18,15 +18,17 @@ export async function GET(request: NextRequest) {
     const featured = searchParams.get('featured');
 
     // Build filter object
+    const escapeRegex = (val: string) => val.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const filter: any = {};
     if (status) filter.status = status;
-    if (category) filter.category = new RegExp(category, 'i');
+    if (category) filter.category = new RegExp(escapeRegex(category.slice(0, 100)), 'i');
     if (featured !== null) filter.featured = featured === 'true';
 
     if (search) {
+      const safeSearch = escapeRegex(search.slice(0, 100));
       filter.$or = [
-        { title: { $regex: search, $options: 'i' } },
-        { 'sections.heading': { $regex: search, $options: 'i' } }
+        { title: { $regex: safeSearch, $options: 'i' } },
+        { 'sections.heading': { $regex: safeSearch, $options: 'i' } }
       ];
     }
 
