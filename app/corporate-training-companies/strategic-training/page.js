@@ -22,7 +22,7 @@ export default function Page() {
           {/* Image with overlay */}
           <div className="absolute top-0 left-0 w-full h-full z-0">
             <Image
-              src="/assets/images/backgrounds/corporate-training-program.png"
+              src="/assets/images/corporate-training/strategic-management-executive-training-india-hero.webp"
               alt="Banner"
               fill
               priority

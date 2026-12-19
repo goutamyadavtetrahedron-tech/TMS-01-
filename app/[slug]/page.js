@@ -941,6 +941,11 @@ export default function ServiceOrBlogPage({ params }) {
         // Check if background is a video
         const bgSource = data.heroBackgroundImage || data.img || data.image;
         const isVideo = bgSource && (bgSource.endsWith(".mp4") || bgSource.endsWith(".webm"));
+        const normalizedDescription = typeof data.bannerDescription === "string" ? data.bannerDescription.trim() : "";
+        const heroFeatures = Array.isArray(data.heroFeaturesList) ? data.heroFeaturesList : [];
+        const descriptionAlreadyInFeatures =
+          normalizedDescription.length > 0 &&
+          heroFeatures.some((feature) => typeof feature === "string" && feature.trim() === normalizedDescription);
 
         return (
           // Split Hero Section with Form (like manufacturing-operational-excellence-consulting)
@@ -988,7 +993,7 @@ export default function ServiceOrBlogPage({ params }) {
             />
 
             {/* Left Content Section */}
-            <div className="flex-1 flex flex-col justify-center relative z-10 px-6 py-10 lg:pl-[6vw] lg:pr-6">
+            <div className="flex-1 flex flex-col justify-center relative z-10 px-6 py-8 sm:py-10 lg:pl-[6vw] lg:pr-6">
               <h1 className="text-left text-3xl lg:text-[44px] mt-0 text-white font-bold">
                 {data.heroTitle || data.bannerTitle || data.title}
               </h1>
@@ -996,9 +1001,15 @@ export default function ServiceOrBlogPage({ params }) {
                 {data.heroSubtitle || data.bannerSubtitle}
               </p>
 
-              {isNonEmptyArray(data.heroFeaturesList) && (
-                <ul className="text-white text-base lg:text-xl mt-[18px] list-none p-0">
-                  {data.heroFeaturesList.map((feature, idx) => (
+              {normalizedDescription && !descriptionAlreadyInFeatures && (
+                <p className="text-white/90 text-base lg:text-lg leading-relaxed mt-3 sm:mt-[18px] max-w-xl">
+                  {data.bannerDescription}
+                </p>
+              )}
+
+              {isNonEmptyArray(heroFeatures) && (
+                <ul className="text-white text-base lg:text-xl mt-3 sm:mt-[18px] list-none p-0">
+                  {heroFeatures.map((feature, idx) => (
                     <li key={idx} className="flex items-center gap-2 mb-2"><Icons.CheckCircle size={20} className="text-blue-400" /> <span>{feature}</span></li>
                   ))}
                 </ul>

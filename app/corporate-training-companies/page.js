@@ -70,7 +70,7 @@ export default function Page() {
           {/* Image with overlay */}
           <div className="absolute top-0 left-0 w-full h-full z-0">
             <Image
-              src="/assets/images/backgrounds/corporate-training-program.png"
+              src="/assets/images/corporate-training/corporate-training-programs-india-hero.webp"
               alt="Banner"
               fill
               priority
@@ -146,35 +146,35 @@ export default function Page() {
                 title: "Delivered by Industry Experts",
                 description:
                   "Professional solution with proven results and exceptional support",
-                icon: "/assets/images/course/highlights1.jpg",
+                icon: "/assets/images/corporate-training/highlight-industry-experts-indian-trainer.webp",
               },
               {
                 id: 2,
                 title: "Customizable Training Modules",
                 description:
                   "Tailored solutions to fit your organizational needs",
-                icon: "/assets/images/course/highlights2.jpg",
+                icon: "/assets/images/corporate-training/highlight-customizable-training-modules.webp",
               },
               {
                 id: 3,
                 title: "Interactive Learning Sessions",
                 description:
                   "Engaging sessions for better understanding and retention",
-                icon: "/assets/images/course/highlights3.jpg",
+                icon: "/assets/images/corporate-training/highlight-interactive-learning-workshop.webp",
               },
               {
                 id: 4,
                 title: "Certification & Recognition",
                 description:
                   "Get certified with industry-recognized credentials",
-                icon: "/assets/images/course/highlights4.jpg",
+                icon: "/assets/images/corporate-training/highlight-certification-recognition-india.webp",
               },
               {
                 id: 5,
                 title: "Comprehensive Course Material",
                 description:
                   "Detailed and structured content for in-depth learning",
-                icon: "/assets/images/course/highlights5.png",
+                icon: "/assets/images/corporate-training/highlight-comprehensive-course-material.webp",
               },
             ].map((item) => (
               <div key={item.id} className={styles.highlightCard}>

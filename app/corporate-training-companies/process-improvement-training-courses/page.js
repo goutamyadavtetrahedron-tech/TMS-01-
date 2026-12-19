@@ -62,8 +62,8 @@ export default function Page() {
           {/* Image with overlay */}
           <div className="absolute top-0 left-0 w-full h-full z-0">
             <Image
-              src="/assets/images/backgrounds/technical-training-program.png"
-              alt="Banner"
+              src="/assets/images/corporate-training/process-improvement-lean-training-india-hero.webp"
+              alt="Process Improvement Training Courses Banner"
               fill
               priority
               className="object-cover z-0"
@@ -180,35 +180,35 @@ export default function Page() {
                 title: "Instructor-led Training",
                 description:
                   "Instructor-led both in the classroom and virtual environment for technical learners.",
-                icon: "/assets/images/course/highlights1.jpg",
+                icon: "/assets/images/corporate-training/highlight-industry-experts-indian-trainer.webp",
               },
               {
                 id: 2,
                 title: "Self-paced eLearning",
                 description:
                   "Flexible eLearning, podcasts, videos, and mobile learning solutions.",
-                icon: "/assets/images/course/highlights2.jpg",
+                icon: "/assets/images/corporate-training/highlight-customizable-training-modules.webp",
               },
               {
                 id: 3,
                 title: "Game-based & Social Learning",
                 description:
                   "Engaging game-based learning and social learning experiences.",
-                icon: "/assets/images/course/highlights3.jpg",
+                icon: "/assets/images/corporate-training/highlight-interactive-learning-workshop.webp",
               },
               {
                 id: 4,
                 title: "Consultative Approach",
                 description:
                   "We ensure the preferred approach achieves your learning objectives within budget and timeframe.",
-                icon: "/assets/images/course/highlights4.jpg",
+                icon: "/assets/images/corporate-training/highlight-certification-recognition-india.webp",
               },
               {
                 id: 5,
                 title: "Expert Team",
                 description:
                   "Our team includes instructional designers, curriculum writers, graphic designers, and eLearning developers.",
-                icon: "/assets/images/course/highlights5.png",
+                icon: "/assets/images/corporate-training/highlight-comprehensive-course-material.webp",
               },
             ].map((item) => (
               <div
