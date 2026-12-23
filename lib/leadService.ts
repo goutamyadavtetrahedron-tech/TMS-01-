@@ -6,6 +6,7 @@ import {
   checkRateLimit,
   extractClientContext,
   inferServiceInterest,
+  lookupIpIntelligence,
   normalizeMobile,
 } from '@/lib/trackingServer';
 import {
@@ -164,6 +165,27 @@ export async function processLeadSubmission(
   const referrer = safeStr(rawData?.referrer || tracking.referrer, 500);
   const landingPage = safeStr(tracking.landingPage, 500);
 
+  // Enrich IP with ISP / ASN / postal / lat-lng (cached, 2.5s timeout, non-fatal)
+  const ipIntel = await lookupIpIntelligence(clientCtx.geo.ip).catch(() => null);
+  const geo = {
+    ip: clientCtx.geo.ip,
+    ipMasked: clientCtx.geo.ipMasked,
+    ipHash: clientCtx.geo.ipHash,
+    country: clientCtx.geo.country || ipIntel?.country || '',
+    region: clientCtx.geo.region || ipIntel?.region || '',
+    city: clientCtx.geo.city || ipIntel?.city || '',
+    postalCode: clientCtx.geo.postalCode || ipIntel?.postalCode || '',
+    latitude: clientCtx.geo.latitude ?? ipIntel?.latitude,
+    longitude: clientCtx.geo.longitude ?? ipIntel?.longitude,
+    ipTimezone: clientCtx.geo.ipTimezone || ipIntel?.timezone || '',
+    asn: clientCtx.geo.asn || ipIntel?.asn || '',
+    isp: ipIntel?.isp || '',
+    org: ipIntel?.org || '',
+  };
+
+  const devIn = tracking.device || {};
+  const netIn = tracking.network || {};
+
   // 5. Create Lead document
   const leadDoc = await Lead.create({
     leadType: options.leadType,
@@ -204,14 +226,45 @@ export async function processLeadSubmission(
     device: {
       type: clientCtx.device.type,
       browser: clientCtx.device.browser,
+      browserVersion: safeStr(devIn.browserVersion, 40) || clientCtx.device.browserVersion || '',
       os: clientCtx.device.os,
-      screenWidth: clampNum(tracking.device?.screenWidth, 0, 10000) || undefined,
-      screenHeight: clampNum(tracking.device?.screenHeight, 0, 10000) || undefined,
-      language: safeStr(tracking.device?.language, 40),
-      timezone: safeStr(tracking.device?.timezone, 80),
+      osVersion: safeStr(devIn.osVersion, 40) || clientCtx.device.osVersion || '',
+      architecture: safeStr(devIn.architecture, 40),
+      model: safeStr(devIn.model, 80),
+      platform: safeStr(devIn.platform, 60),
+      screenWidth: clampNum(devIn.screenWidth, 0, 10000) || undefined,
+      screenHeight: clampNum(devIn.screenHeight, 0, 10000) || undefined,
+      physicalScreenWidth: clampNum(devIn.physicalScreenWidth, 0, 20000) || undefined,
+      physicalScreenHeight: clampNum(devIn.physicalScreenHeight, 0, 20000) || undefined,
+      pixelRatio: clampNum(devIn.pixelRatio, 0, 10) || undefined,
+      colorDepth: clampNum(devIn.colorDepth, 0, 64) || undefined,
+      cpuCores: clampNum(devIn.cpuCores, 0, 512) || undefined,
+      deviceMemoryGb: clampNum(devIn.deviceMemoryGb, 0, 1024) || undefined,
+      maxTouchPoints: clampNum(devIn.maxTouchPoints, 0, 64),
+      colorScheme: safeStr(devIn.colorScheme, 20),
+      reducedMotion: typeof devIn.reducedMotion === 'boolean' ? devIn.reducedMotion : undefined,
+      cookiesEnabled: typeof devIn.cookiesEnabled === 'boolean' ? devIn.cookiesEnabled : undefined,
+      doNotTrack: safeStr(devIn.doNotTrack, 20),
+      language: safeStr(devIn.language, 40),
+      languages: Array.isArray(devIn.languages)
+        ? devIn.languages.slice(0, 5).map((l: unknown) => safeStr(l, 20)).filter(Boolean)
+        : [],
+      timezone: safeStr(devIn.timezone, 80),
+      timezoneOffsetMin:
+        typeof devIn.timezoneOffsetMin === 'number' && Number.isFinite(devIn.timezoneOffsetMin)
+          ? clampNum(devIn.timezoneOffsetMin, -900, 900)
+          : undefined,
     },
 
-    geo: clientCtx.geo,
+    network: {
+      type: safeStr(netIn.type, 30),
+      effectiveType: safeStr(netIn.effectiveType, 20),
+      downlinkMbps: clampNum(netIn.downlinkMbps, 0, 10000) || undefined,
+      rttMs: clampNum(netIn.rttMs, 0, 60000) || undefined,
+      saveData: typeof netIn.saveData === 'boolean' ? netIn.saveData : undefined,
+    },
+
+    geo,
 
     engagementSnapshot: {
       pagesVisitedCount: clampNum(

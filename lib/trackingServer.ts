@@ -2,6 +2,10 @@ import crypto from 'crypto';
 import { NextRequest } from 'next/server';
 
 const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
+const ipEnrichCache = new Map<
+  string,
+  { isp: string; org: string; asn: string; postalCode?: string; city?: string; region?: string; country?: string; latitude?: number; longitude?: number; timezone?: string; expiresAt: number }
+>();
 
 const BOT_UA_REGEX =
   /bot\b|crawl|spider|slurp|mediapartners|bingpreview|facebookexternalhit|telegrambot|twitterbot|linkedinbot|headlesschrome|phantomjs|puppeteer|playwright|python-requests|curl\/|wget\/|axios\/|postmanruntime|whatsapp\/\d.*preview/i;
@@ -15,6 +19,110 @@ function safeDecode(val: string | null): string {
   }
 }
 
+function parseOptionalNumber(val: string | null): number | undefined {
+  if (!val) return undefined;
+  const n = Number(val);
+  return Number.isFinite(n) ? n : undefined;
+}
+
+function isPrivateOrLocalIp(ip: string): boolean {
+  if (!ip) return true;
+  if (ip === '0.0.0.0' || ip === '127.0.0.1' || ip === '::1' || ip.startsWith('::ffff:127.')) {
+    return true;
+  }
+  if (ip.startsWith('10.') || ip.startsWith('192.168.') || ip.startsWith('169.254.')) {
+    return true;
+  }
+  const match172 = ip.match(/^172\.(\d+)\./);
+  if (match172) {
+    const second = Number(match172[1]);
+    if (second >= 16 && second <= 31) return true;
+  }
+  if (ip.startsWith('fc') || ip.startsWith('fd') || ip.startsWith('fe80:')) {
+    return true;
+  }
+  return false;
+}
+
+export async function lookupIpIntelligence(ip: string) {
+  if (isPrivateOrLocalIp(ip)) return null;
+  const cacheKey = hashIp(ip);
+  const cached = ipEnrichCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached;
+  }
+
+  // Prune cache if it grows large
+  if (ipEnrichCache.size > 500) {
+    const now = Date.now();
+    for (const [k, v] of ipEnrichCache.entries()) {
+      if (v.expiresAt <= now) ipEnrichCache.delete(k);
+    }
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 2500);
+  try {
+    const token = (process.env.IPINFO_TOKEN || '').trim();
+    const url = token
+      ? `https://ipinfo.io/${encodeURIComponent(ip)}/json?token=${encodeURIComponent(token)}`
+      : `https://ipapi.co/${encodeURIComponent(ip)}/json/`;
+    const res = await fetch(url, {
+      signal: controller.signal,
+      headers: { Accept: 'application/json' },
+    });
+    if (!res.ok) return null;
+    const data: any = await res.json();
+    if (data?.error || data?.bogon) return null;
+
+    let latitude: number | undefined;
+    let longitude: number | undefined;
+    if (typeof data.loc === 'string' && data.loc.includes(',')) {
+      const [latStr, lngStr] = data.loc.split(',');
+      latitude = parseOptionalNumber(latStr);
+      longitude = parseOptionalNumber(lngStr);
+    } else {
+      latitude = parseOptionalNumber(data.latitude != null ? String(data.latitude) : null);
+      longitude = parseOptionalNumber(data.longitude != null ? String(data.longitude) : null);
+    }
+
+    const orgRaw = typeof data.org === 'string' ? data.org.trim() : '';
+    const asnMatch = orgRaw.match(/^(AS\d+)\s*(.*)$/i);
+    const asn = typeof data.asn === 'string' ? data.asn.trim() : asnMatch ? asnMatch[1] : '';
+    const isp = asnMatch && asnMatch[2] ? asnMatch[2].trim() : orgRaw;
+
+    const result = {
+      isp,
+      org: orgRaw,
+      asn,
+      postalCode: typeof data.postal === 'string' ? data.postal.trim() : '',
+      city: typeof data.city === 'string' ? data.city.trim() : '',
+      region:
+        typeof data.region_code === 'string'
+          ? data.region_code.trim()
+          : typeof data.region === 'string'
+          ? data.region.trim()
+          : '',
+      country:
+        typeof data.country_code === 'string'
+          ? data.country_code.trim()
+          : typeof data.country === 'string'
+          ? data.country.trim()
+          : '',
+      latitude,
+      longitude,
+      timezone: typeof data.timezone === 'string' ? data.timezone.trim() : '',
+      expiresAt: Date.now() + 6 * 60 * 60 * 1000, // 6 hours
+    };
+    ipEnrichCache.set(cacheKey, result);
+    return result;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 export function isBotUserAgent(ua: string): boolean {
   if (!ua || ua.trim().length < 8) return true;
   return BOT_UA_REGEX.test(ua);
@@ -23,11 +131,21 @@ export function isBotUserAgent(ua: string): boolean {
 export function parseUserAgent(ua: string): {
   type: 'desktop' | 'mobile' | 'tablet' | 'bot' | 'unknown';
   browser: string;
+  browserVersion: string;
   os: string;
+  osVersion: string;
 } {
-  if (!ua) return { type: 'unknown', browser: 'Unknown', os: 'Unknown' };
+  if (!ua) {
+    return {
+      type: 'unknown',
+      browser: 'Unknown',
+      browserVersion: '',
+      os: 'Unknown',
+      osVersion: '',
+    };
+  }
   if (isBotUserAgent(ua)) {
-    return { type: 'bot', browser: 'Bot', os: 'Bot' };
+    return { type: 'bot', browser: 'Bot', browserVersion: '', os: 'Bot', osVersion: '' };
   }
 
   let type: 'desktop' | 'mobile' | 'tablet' = 'desktop';
@@ -38,20 +156,60 @@ export function parseUserAgent(ua: string): {
   }
 
   let browser = 'Other';
-  if (/edg\//i.test(ua)) browser = 'Edge';
-  else if (/opr\//i.test(ua) || /opera/i.test(ua)) browser = 'Opera';
-  else if (/chrome|crios/i.test(ua)) browser = 'Chrome';
-  else if (/safari/i.test(ua) && !/chrome|crios/i.test(ua)) browser = 'Safari';
-  else if (/firefox|fxios/i.test(ua)) browser = 'Firefox';
+  let browserVersion = '';
+  const edgeMatch = ua.match(/edg\/([\d.]+)/i);
+  const oprMatch = ua.match(/(?:opr|opera)\/([\d.]+)/i);
+  const chromeMatch = ua.match(/(?:chrome|crios)\/([\d.]+)/i);
+  const safariMatch = ua.match(/version\/([\d.]+).*safari/i);
+  const firefoxMatch = ua.match(/(?:firefox|fxios)\/([\d.]+)/i);
+
+  if (edgeMatch) {
+    browser = 'Edge';
+    browserVersion = edgeMatch[1];
+  } else if (oprMatch) {
+    browser = 'Opera';
+    browserVersion = oprMatch[1];
+  } else if (chromeMatch) {
+    browser = 'Chrome';
+    browserVersion = chromeMatch[1];
+  } else if (/safari/i.test(ua) && !/chrome|crios/i.test(ua)) {
+    browser = 'Safari';
+    browserVersion = safariMatch ? safariMatch[1] : '';
+  } else if (firefoxMatch) {
+    browser = 'Firefox';
+    browserVersion = firefoxMatch[1];
+  }
 
   let os = 'Other';
-  if (/windows nt/i.test(ua)) os = 'Windows';
-  else if (/iphone|ipad|ipod/i.test(ua)) os = 'iOS';
-  else if (/mac os x/i.test(ua)) os = 'macOS';
-  else if (/android/i.test(ua)) os = 'Android';
-  else if (/linux/i.test(ua)) os = 'Linux';
+  let osVersion = '';
+  const winMatch = ua.match(/windows nt ([\d.]+)/i);
+  const iosMatch = ua.match(/os ([\d_]+) like mac os x/i);
+  const macMatch = ua.match(/mac os x ([\d_]+)/i);
+  const androidMatch = ua.match(/android ([\d.]+)/i);
 
-  return { type, browser, os };
+  if (winMatch) {
+    os = 'Windows';
+    const ntMap: Record<string, string> = {
+      '10.0': '10/11',
+      '6.3': '8.1',
+      '6.2': '8',
+      '6.1': '7',
+    };
+    osVersion = ntMap[winMatch[1]] || winMatch[1];
+  } else if (/iphone|ipad|ipod/i.test(ua)) {
+    os = 'iOS';
+    osVersion = iosMatch ? iosMatch[1].replace(/_/g, '.') : '';
+  } else if (macMatch) {
+    os = 'macOS';
+    osVersion = macMatch[1].replace(/_/g, '.');
+  } else if (androidMatch) {
+    os = 'Android';
+    osVersion = androidMatch[1];
+  } else if (/linux/i.test(ua)) {
+    os = 'Linux';
+  }
+
+  return { type, browser, browserVersion, os, osVersion };
 }
 
 export function extractClientIp(req: Request | NextRequest): string {
@@ -97,20 +255,44 @@ export function extractClientContext(req: Request | NextRequest) {
   );
   const region = safeDecode(req.headers.get('x-vercel-ip-country-region'));
   const city = safeDecode(req.headers.get('x-vercel-ip-city'));
+  const postalCode = safeDecode(
+    req.headers.get('x-vercel-ip-postal-code') || req.headers.get('cf-postal-code')
+  );
+  const latitude = parseOptionalNumber(
+    req.headers.get('x-vercel-ip-latitude') || req.headers.get('cf-iplatitude')
+  );
+  const longitude = parseOptionalNumber(
+    req.headers.get('x-vercel-ip-longitude') || req.headers.get('cf-iplongitude')
+  );
+  const ipTimezone = safeDecode(
+    req.headers.get('x-vercel-ip-timezone') || req.headers.get('cf-timezone')
+  );
+  const asnRaw = safeDecode(req.headers.get('x-vercel-ip-as-number'));
+  const asn = asnRaw ? (asnRaw.startsWith('AS') ? asnRaw : `AS${asnRaw}`) : '';
 
   return {
     isBot: parsedUa.type === 'bot',
     device: {
       type: parsedUa.type,
       browser: parsedUa.browser,
+      browserVersion: parsedUa.browserVersion,
       os: parsedUa.os,
+      osVersion: parsedUa.osVersion,
     },
     geo: {
+      ip: isPrivateOrLocalIp(ip) ? ip : ip,
       ipMasked: maskIp(ip),
       ipHash: hashIp(ip),
       country,
       region,
       city,
+      postalCode,
+      latitude,
+      longitude,
+      ipTimezone,
+      asn,
+      isp: '',
+      org: '',
     },
   };
 }

@@ -9,6 +9,7 @@ import {
   trackEvent,
   updateJourneyPage,
   updateLiveMaxScroll,
+  warmHighEntropyHints,
 } from '@/lib/tracking';
 
 export default function SiteTracker() {
@@ -68,6 +69,7 @@ export default function SiteTracker() {
     lastFlushedScrollRef.current = 0;
 
     setLiveEngagementState(pathname, startMs, initialScroll);
+    warmHighEntropyHints();
     captureInitialAttribution();
     updateJourneyPage(pathname, document.title || '', 0, initialScroll);
 

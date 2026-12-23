@@ -26,6 +26,115 @@ let liveState = {
   maxScrollPct: 0,
 };
 
+// Cached high-entropy UA client hints (populated asynchronously on Chromium browsers)
+let highEntropyCache: {
+  osVersion?: string;
+  architecture?: string;
+  model?: string;
+  platform?: string;
+  browserVersion?: string;
+} = {};
+let highEntropyRequested = false;
+
+export function warmHighEntropyHints() {
+  if (typeof window === 'undefined' || highEntropyRequested) return;
+  highEntropyRequested = true;
+  try {
+    const uad = (navigator as any).userAgentData;
+    if (uad && typeof uad.getHighEntropyValues === 'function') {
+      uad
+        .getHighEntropyValues([
+          'platform',
+          'platformVersion',
+          'architecture',
+          'model',
+          'fullVersionList',
+        ])
+        .then((vals: any) => {
+          let osVersion = vals.platformVersion || '';
+          // On Windows, major platformVersion >= 13 maps to Windows 11
+          if (vals.platform === 'Windows' && osVersion) {
+            const major = parseInt(String(osVersion).split('.')[0], 10);
+            if (major >= 13) osVersion = '11';
+            else if (major > 0) osVersion = '10';
+          }
+          let browserVersion = '';
+          if (Array.isArray(vals.fullVersionList)) {
+            const preferred = vals.fullVersionList.find((b: any) =>
+              /chrome|edge|opera|brave/i.test(b?.brand || '')
+            );
+            browserVersion = preferred?.version || '';
+          }
+          highEntropyCache = {
+            platform: vals.platform || '',
+            osVersion,
+            architecture: vals.architecture || '',
+            model: vals.model || '',
+            browserVersion,
+          };
+        })
+        .catch(() => {});
+    }
+  } catch {
+    // ignore unsupported browsers
+  }
+}
+
+function collectDeviceDetails() {
+  if (typeof window === 'undefined') return {};
+  warmHighEntropyHints();
+  const nav = navigator as any;
+  const prefersDark =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const prefersReducedMotion =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let timezone = '';
+  try {
+    timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  } catch {}
+
+  return {
+    screenWidth: window.innerWidth,
+    screenHeight: window.innerHeight,
+    physicalScreenWidth: window.screen?.width,
+    physicalScreenHeight: window.screen?.height,
+    pixelRatio: Number(window.devicePixelRatio || 1),
+    colorDepth: window.screen?.colorDepth,
+    cpuCores: typeof nav.hardwareConcurrency === 'number' ? nav.hardwareConcurrency : undefined,
+    deviceMemoryGb: typeof nav.deviceMemory === 'number' ? nav.deviceMemory : undefined,
+    maxTouchPoints: typeof nav.maxTouchPoints === 'number' ? nav.maxTouchPoints : 0,
+    colorScheme: prefersDark ? 'dark' : 'light',
+    reducedMotion: prefersReducedMotion,
+    cookiesEnabled: typeof nav.cookieEnabled === 'boolean' ? nav.cookieEnabled : undefined,
+    doNotTrack: String(nav.doNotTrack || ''),
+    language: nav.language || '',
+    languages: Array.isArray(nav.languages) ? nav.languages.slice(0, 5) : [],
+    timezone,
+    timezoneOffsetMin: new Date().getTimezoneOffset(),
+    platform: highEntropyCache.platform || nav.platform || '',
+    osVersion: highEntropyCache.osVersion || '',
+    architecture: highEntropyCache.architecture || '',
+    model: highEntropyCache.model || '',
+    browserVersion: highEntropyCache.browserVersion || '',
+  };
+}
+
+function collectNetworkDetails() {
+  if (typeof window === 'undefined') return {};
+  const conn = (navigator as any).connection || (navigator as any).mozConnection || (navigator as any).webkitConnection;
+  if (!conn) return {};
+  return {
+    type: typeof conn.type === 'string' ? conn.type : '',
+    effectiveType: typeof conn.effectiveType === 'string' ? conn.effectiveType : '',
+    downlinkMbps: typeof conn.downlink === 'number' ? conn.downlink : undefined,
+    rttMs: typeof conn.rtt === 'number' ? conn.rtt : undefined,
+    saveData: typeof conn.saveData === 'boolean' ? conn.saveData : undefined,
+  };
+}
+
 function generateId(): string {
   if (typeof crypto !== 'undefined' && crypto.randomUUID) {
     return crypto.randomUUID();
@@ -195,12 +304,8 @@ export function getTrackingContext() {
     landingPage: attr.landingPage || window.location.pathname,
     referrer: attr.referrer || getExternalReferrer(),
     utm: attr.utm || {},
-    device: {
-      screenWidth: window.innerWidth,
-      screenHeight: window.innerHeight,
-      language: navigator.language || '',
-      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || '',
-    },
+    device: collectDeviceDetails(),
+    network: collectNetworkDetails(),
     engagementSnapshot: {
       pagesVisitedCount: journey.length,
       totalTimeOnSiteSec,
@@ -236,12 +341,8 @@ export function trackEvent(
         landingPage: attr.landingPage || path,
         referrer: attr.referrer || getExternalReferrer(),
         utm: attr.utm || {},
-        device: {
-          screenWidth: window.innerWidth,
-          screenHeight: window.innerHeight,
-          language: navigator.language || '',
-          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || '',
-        },
+        device: collectDeviceDetails(),
+        network: collectNetworkDetails(),
       },
     ],
   });

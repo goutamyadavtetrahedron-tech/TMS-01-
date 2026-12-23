@@ -28,16 +28,43 @@ export interface IVisitorSession extends Document {
   device?: {
     type?: string;
     browser?: string;
+    browserVersion?: string;
     os?: string;
+    osVersion?: string;
+    architecture?: string;
+    model?: string;
+    platform?: string;
     screenWidth?: number;
     screenHeight?: number;
+    physicalScreenWidth?: number;
+    physicalScreenHeight?: number;
+    pixelRatio?: number;
+    colorDepth?: number;
+    cpuCores?: number;
+    deviceMemoryGb?: number;
+    maxTouchPoints?: number;
+    colorScheme?: string;
     language?: string;
     timezone?: string;
   };
+  network?: {
+    type?: string;
+    effectiveType?: string;
+    downlinkMbps?: number;
+    rttMs?: number;
+    saveData?: boolean;
+  };
   geo?: {
+    ip?: string;
     country?: string;
     region?: string;
     city?: string;
+    postalCode?: string;
+    latitude?: number;
+    longitude?: number;
+    ipTimezone?: string;
+    asn?: string;
+    isp?: string;
     ipHash?: string;
   };
   startedAt: Date;
@@ -77,16 +104,43 @@ const VisitorSessionSchema = new Schema<IVisitorSession>(
     device: {
       type: { type: String, default: 'unknown' },
       browser: { type: String, default: 'Unknown' },
+      browserVersion: { type: String, default: '' },
       os: { type: String, default: 'Unknown' },
+      osVersion: { type: String, default: '' },
+      architecture: { type: String, default: '' },
+      model: { type: String, default: '' },
+      platform: { type: String, default: '' },
       screenWidth: { type: Number },
       screenHeight: { type: Number },
+      physicalScreenWidth: { type: Number },
+      physicalScreenHeight: { type: Number },
+      pixelRatio: { type: Number },
+      colorDepth: { type: Number },
+      cpuCores: { type: Number },
+      deviceMemoryGb: { type: Number },
+      maxTouchPoints: { type: Number },
+      colorScheme: { type: String, default: '' },
       language: { type: String, default: '' },
       timezone: { type: String, default: '' },
     },
+    network: {
+      type: { type: String, default: '' },
+      effectiveType: { type: String, default: '' },
+      downlinkMbps: { type: Number },
+      rttMs: { type: Number },
+      saveData: { type: Boolean },
+    },
     geo: {
+      ip: { type: String, default: '' },
       country: { type: String, default: '' },
       region: { type: String, default: '' },
       city: { type: String, default: '' },
+      postalCode: { type: String, default: '' },
+      latitude: { type: Number },
+      longitude: { type: Number },
+      ipTimezone: { type: String, default: '' },
+      asn: { type: String, default: '' },
+      isp: { type: String, default: '' },
       ipHash: { type: String, default: '' },
     },
     startedAt: { type: Date, default: Date.now, index: true },

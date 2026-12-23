@@ -64,19 +64,53 @@ export interface ILead extends Document {
   device?: {
     type?: string;
     browser?: string;
+    browserVersion?: string;
     os?: string;
+    osVersion?: string;
+    architecture?: string;
+    model?: string;
+    platform?: string;
     screenWidth?: number;
     screenHeight?: number;
+    physicalScreenWidth?: number;
+    physicalScreenHeight?: number;
+    pixelRatio?: number;
+    colorDepth?: number;
+    cpuCores?: number;
+    deviceMemoryGb?: number;
+    maxTouchPoints?: number;
+    colorScheme?: string;
+    reducedMotion?: boolean;
+    cookiesEnabled?: boolean;
+    doNotTrack?: string;
     language?: string;
+    languages?: string[];
     timezone?: string;
+    timezoneOffsetMin?: number;
+  };
+
+  network?: {
+    type?: string;
+    effectiveType?: string;
+    downlinkMbps?: number;
+    rttMs?: number;
+    saveData?: boolean;
   };
 
   geo?: {
+    ip?: string;
     ipMasked?: string;
     ipHash?: string;
     country?: string;
     region?: string;
     city?: string;
+    postalCode?: string;
+    latitude?: number;
+    longitude?: number;
+    ipTimezone?: string;
+    asn?: string;
+    isp?: string;
+    org?: string;
   };
 
   engagementSnapshot?: {
@@ -151,19 +185,53 @@ const LeadSchema = new Schema<ILead>(
     device: {
       type: { type: String, trim: true, default: 'unknown' },
       browser: { type: String, trim: true, default: 'Unknown' },
+      browserVersion: { type: String, trim: true, default: '' },
       os: { type: String, trim: true, default: 'Unknown' },
+      osVersion: { type: String, trim: true, default: '' },
+      architecture: { type: String, trim: true, default: '' },
+      model: { type: String, trim: true, default: '' },
+      platform: { type: String, trim: true, default: '' },
       screenWidth: { type: Number },
       screenHeight: { type: Number },
+      physicalScreenWidth: { type: Number },
+      physicalScreenHeight: { type: Number },
+      pixelRatio: { type: Number },
+      colorDepth: { type: Number },
+      cpuCores: { type: Number },
+      deviceMemoryGb: { type: Number },
+      maxTouchPoints: { type: Number },
+      colorScheme: { type: String, trim: true, default: '' },
+      reducedMotion: { type: Boolean },
+      cookiesEnabled: { type: Boolean },
+      doNotTrack: { type: String, trim: true, default: '' },
       language: { type: String, trim: true, default: '' },
+      languages: [{ type: String, trim: true }],
       timezone: { type: String, trim: true, default: '' },
+      timezoneOffsetMin: { type: Number },
+    },
+
+    network: {
+      type: { type: String, trim: true, default: '' },
+      effectiveType: { type: String, trim: true, default: '' },
+      downlinkMbps: { type: Number },
+      rttMs: { type: Number },
+      saveData: { type: Boolean },
     },
 
     geo: {
+      ip: { type: String, trim: true, default: '' },
       ipMasked: { type: String, trim: true, default: '' },
       ipHash: { type: String, trim: true, default: '' },
       country: { type: String, trim: true, default: '' },
       region: { type: String, trim: true, default: '' },
       city: { type: String, trim: true, default: '' },
+      postalCode: { type: String, trim: true, default: '' },
+      latitude: { type: Number },
+      longitude: { type: Number },
+      ipTimezone: { type: String, trim: true, default: '' },
+      asn: { type: String, trim: true, default: '' },
+      isp: { type: String, trim: true, default: '' },
+      org: { type: String, trim: true, default: '' },
     },
 
     engagementSnapshot: {
