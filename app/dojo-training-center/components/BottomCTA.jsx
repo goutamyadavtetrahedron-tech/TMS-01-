@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Calendar, Download } from "lucide-react";
+import { MessageSquare, Download } from "lucide-react";
 
 export default function BottomCTA({ onOpenConsultModal, onOpenBrochureModal }) {
   return (
@@ -24,8 +24,8 @@ export default function BottomCTA({ onOpenConsultModal, onOpenBrochureModal }) {
             onClick={onOpenConsultModal}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#ff5722] to-[#ff6f00] hover:from-[#f4511e] hover:to-[#ff5722] active:scale-[0.98] text-white font-semibold text-sm shadow-lg shadow-orange-950/40 hover:shadow-orange-900/60 hover:-translate-y-0.5 transition-all cursor-pointer border border-orange-400/30"
           >
-            <Calendar className="w-4 h-4 text-white shrink-0" />
-            <span>Schedule a Consultation</span>
+            <MessageSquare className="w-4 h-4 text-white shrink-0" />
+            <span>Book a Consultation</span>
           </button>
 
           {/* Secondary CTA - Matching Hero White Solid Button */}

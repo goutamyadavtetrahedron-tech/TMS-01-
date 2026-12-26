@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import {
-  Calendar,
+  MessageSquare,
   Maximize2,
   X,
   ArrowRight,
@@ -143,8 +143,8 @@ export default function DojoSetupJourney({ onOpenConsultModal }) {
             onClick={onOpenConsultModal}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#ff5722] to-[#ff6f00] hover:from-[#f4511e] hover:to-[#ff5722] text-white text-xs sm:text-sm font-semibold shadow-lg shadow-orange-950/20 hover:shadow-orange-900/40 transition-all cursor-pointer"
           >
-            <Calendar className="w-4 h-4" />
-            <span>Schedule a Consultation</span>
+            <MessageSquare className="w-4 h-4" />
+            <span>Book a Consultation</span>
           </button>
         </div>
 

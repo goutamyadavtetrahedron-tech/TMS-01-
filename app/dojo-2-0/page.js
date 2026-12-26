@@ -109,7 +109,7 @@ export default function Dojo2Page() {
         <ContactFormModal
           open={isContactModalOpen}
           onClose={handleCloseConsultModal}
-          buttonText="Schedule Consultation"
+          buttonText="Book a Consultation"
         />
 
         {/* Image Zoom Lightbox Modal */}

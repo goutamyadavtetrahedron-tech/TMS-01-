@@ -183,7 +183,7 @@ export default function OverviewSection({ onOpenModal }) {
             </div>
             <button
               type="button"
-              onClick={() => onOpenModal("Schedule an L1-L4 Matrix Consultation")}
+              onClick={() => onOpenModal("Book an L1-L4 Matrix Consultation")}
               className="shrink-0 px-6 py-3 rounded-xl bg-[#ff5722] hover:bg-[#f4511e] text-white text-sm font-bold shadow-md transition-all cursor-pointer"
             >
               Get Custom Matrix Blueprint

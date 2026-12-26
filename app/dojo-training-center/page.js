@@ -87,7 +87,7 @@ export default function DojoTrainingCenterPage() {
         <ContactFormModal
           open={isContactModalOpen}
           onClose={handleCloseConsultModal}
-          buttonText="Schedule Consultation"
+          buttonText="Book a Consultation"
         />
       </div>
     </ModernLayout>

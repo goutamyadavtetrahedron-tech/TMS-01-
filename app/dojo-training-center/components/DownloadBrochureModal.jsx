@@ -12,7 +12,7 @@ import {
   Mail,
   Phone,
   Briefcase,
-  Calendar,
+  MessageSquare,
 } from "lucide-react";
 
 export default function DownloadBrochureModal({
@@ -369,8 +369,8 @@ export default function DownloadBrochureModal({
                     }}
                     className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#001730] hover:bg-[#00254d] text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer"
                   >
-                    <Calendar className="w-4 h-4 text-orange-400" />
-                    <span>Schedule a Consultation</span>
+                    <MessageSquare className="w-4 h-4 text-orange-400" />
+                    <span>Book a Consultation</span>
                   </button>
 
                   <button

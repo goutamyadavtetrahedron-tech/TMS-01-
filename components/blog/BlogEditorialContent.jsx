@@ -163,7 +163,7 @@ export default function BlogEditorialContent({
           const ctaButtonText =
             cta.buttonText && !cta.buttonText.includes("?")
               ? cta.buttonText
-              : "Schedule a free consultation";
+              : "Book a Consultation";
 
           ctaElement = (
             <div
@@ -188,7 +188,7 @@ export default function BlogEditorialContent({
                 </div>
                 <button
                   type="button"
-                  onClick={() => onOpenConsultModal?.("Schedule a free consultation")}
+                  onClick={() => onOpenConsultModal?.("Book a Consultation")}
                   style={{ fontSize: "13.5px" }}
                   className="group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FF5E14] via-[#ff6a1a] to-[#ff7a29] hover:from-[#e04d00] hover:to-[#FF5E14] text-white text-[13.5px] font-bold px-6 py-3.5 shadow-[0_4px_16px_rgba(255,94,20,0.3)] hover:shadow-[0_6px_22px_rgba(255,94,20,0.45)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 whitespace-nowrap cursor-pointer border-0 leading-tight shrink-0 self-start md:self-center"
                 >

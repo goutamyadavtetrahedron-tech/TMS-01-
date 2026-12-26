@@ -77,16 +77,13 @@ export default function BlogAuthorCard({ author, onOpenConsultModal }) {
               </span>
               <button
                 type="button"
-                onClick={() => onOpenConsultModal("Schedule a free consultation")}
+                onClick={() => onOpenConsultModal("Book a Consultation")}
                 style={{ fontSize: "13.5px" }}
                 className="group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#001659] via-[#0a2368] to-[#001659] hover:from-[#FF5E14] hover:via-[#ff6f00] hover:to-[#e04d00] text-white text-[13.5px] font-bold px-5 py-3 shadow-[0_4px_16px_rgba(0,22,89,0.2)] hover:shadow-[0_6px_22px_rgba(255,94,20,0.35)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 whitespace-nowrap cursor-pointer border-0 leading-tight"
               >
-                <span>Schedule a free consultation</span>
+                <span>Book a Consultation</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
-              <span className="text-[11.5px] text-slate-400 font-medium">
-                Free 30-min strategy session • No obligation
-              </span>
             </div>
           )}
         </div>

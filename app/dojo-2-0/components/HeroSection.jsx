@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { Calendar, Download } from "lucide-react";
+import { MessageSquare, Download } from "lucide-react";
 
 export default function HeroSection({
   onOpenConsultModal,
@@ -155,8 +155,8 @@ export default function HeroSection({
                 id="hero-book-meeting-btn"
                 className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#ff5722] to-[#ff6f00] hover:from-[#f4511e] hover:to-[#ff5722] text-white font-semibold text-xs sm:text-[13px] shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 cursor-pointer border border-orange-400/30"
               >
-                <Calendar className="w-4 h-4 text-white shrink-0 group-hover:scale-110 transition-transform" />
-                <span>Schedule a Consultation</span>
+                <MessageSquare className="w-4 h-4 text-white shrink-0 group-hover:scale-110 transition-transform" />
+                <span>Book a Consultation</span>
               </button>
 
               <button

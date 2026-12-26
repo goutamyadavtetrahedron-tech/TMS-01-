@@ -131,7 +131,7 @@ export default function Page() {
                 You want to learn how to assess and report on ESG issues and how to align them with your sustainability strategy.
                 <br />
                 <span style={{ color: "#666" }}>
-                  (Stakeholders, investors, or regulators interested in ESG or sustainability performance; those seeking practical ESG insights and guidance and a free consultation.)
+                  (Stakeholders, investors, or regulators interested in ESG or sustainability performance; those seeking practical ESG insights and guidance and a consultation.)
                 </span>
               </li>
             </ul>

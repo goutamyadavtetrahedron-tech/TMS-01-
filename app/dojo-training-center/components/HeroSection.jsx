@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import {
-  Calendar,
+  MessageSquare,
   Download,
   Monitor,
   Glasses,
@@ -56,8 +56,8 @@ export default function HeroSection({ onOpenConsultModal, onOpenBrochureModal })
                 id="hero-book-meeting-btn"
                 className="group inline-flex items-center gap-2.5 px-6 sm:px-7 py-3 rounded-full bg-gradient-to-r from-[#ff5722] to-[#ff6f00] hover:from-[#f4511e] hover:to-[#ff5722] text-white font-semibold text-sm shadow-lg shadow-orange-950/40 hover:shadow-orange-900/60 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer border border-orange-400/30"
               >
-                <Calendar className="w-4 h-4 text-white shrink-0 group-hover:scale-110 transition-transform" />
-                <span>Schedule a Consultation</span>
+                <MessageSquare className="w-4 h-4 text-white shrink-0 group-hover:scale-110 transition-transform" />
+                <span>Book a Consultation</span>
               </button>
 
               <button
