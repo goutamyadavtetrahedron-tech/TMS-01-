@@ -90,7 +90,7 @@ export default function HomeClient() {
                                 Trusted By Leading Brands
                             </h2>
                             <p className="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto mt-2">
-                                Empowering 280+ top manufacturing organizations across 20+ diverse industry sectors in India.
+                                Empowering 300+ top manufacturing organizations across 20+ diverse industry sectors in India.
                             </p>
                         </div>
 
@@ -101,14 +101,14 @@ export default function HomeClient() {
                             
                             <img
                                 src="/assets/images/home_client.jpeg"
-                                alt="Trusted By Leading Brands - Hero, L&T, Hindalco, Carrier, and 280+ Enterprise Clients"
+                                alt="Trusted By Leading Brands - Hero, L&T, Hindalco, Carrier, and 300+ Enterprise Clients"
                                 className="w-full h-auto object-contain mx-auto rounded-xl transition-transform duration-300 group-hover:scale-[1.008]"
                             />
 
                             {/* Blue UI/UX Hover Action Bar */}
                             <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-left">
                                 <span className="text-xs sm:text-sm text-slate-500">
-                                    Partnering with <strong className="text-slate-800 font-semibold">280+ manufacturing plants</strong> nationwide.
+                                    Partnering with <strong className="text-slate-800 font-semibold">300+ manufacturing plants</strong> nationwide.
                                 </span>
                                 <Link 
                                     href="/our-clients/"

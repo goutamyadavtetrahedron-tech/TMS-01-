@@ -398,7 +398,7 @@ export default function AboutPage() {
                 </div>
                 <div className="hidden sm:block w-px h-10 bg-white/30" />
                 <div>
-                  <div className="text-3xl font-extrabold leading-none">250+</div>
+                  <div className="text-3xl font-extrabold leading-none">300+</div>
                   <div className="text-sm font-medium opacity-95 mt-1">
                     Happy Clients
                   </div>

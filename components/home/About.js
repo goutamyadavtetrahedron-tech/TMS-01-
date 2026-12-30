@@ -35,7 +35,7 @@ export default function About() {
             {/* Body Text: Increased Size & Comfortable Leading */}
             <div className="space-y-4 text-slate-700 text-base sm:text-lg lg:text-[18px] leading-relaxed mb-8">
               <p>
-                Tetrahedron provides manufacturing optimization consulting services. It is one of India&apos;s fastest-growing end-to-end solution providers to <strong className="font-semibold text-slate-900">280+ manufacturing companies</strong> across <strong className="font-semibold text-slate-900">20 different industry segments</strong>. TMS supports its customers in improving profitability and sustainability through 3 distinct service verticals.
+                Tetrahedron provides manufacturing optimization consulting services. It is one of India&apos;s fastest-growing end-to-end solution providers to <strong className="font-semibold text-slate-900">300+ manufacturing companies</strong> across <strong className="font-semibold text-slate-900">20 different industry segments</strong>. TMS supports its customers in improving profitability and sustainability through 3 distinct service verticals.
               </p>
               <p className="text-slate-600">
                 Manufacturing Management Consulting, Automation &amp; Industry 4.0, and Training &amp; Skill Development — by designing, developing, and implementing focused solutions.

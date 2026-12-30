@@ -361,6 +361,6 @@ export const opexFaqs = [
   {
     question: "Which are the best Manufacturing Operational Excellence consulting firms in India?",
     answer:
-      "Leading firms specializing in manufacturing excellence in India include Tetrahedron Manufacturing Services—known for hands-on shop-floor implementation across 280+ plants—alongside global strategy firms such as McKinsey and BCG.",
+      "Leading firms specializing in manufacturing excellence in India include Tetrahedron Manufacturing Services—known for hands-on shop-floor implementation across 300+ plants—alongside global strategy firms such as McKinsey and BCG.",
   },
 ];
